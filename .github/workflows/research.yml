@@ -17,8 +17,8 @@ jobs:
         with: { python-version: "3.11" }
       - name: Install
         run: |
-          sudo apt-get install -y -q poppler-utils >/dev/null
-          pip install -q -r requirements.txt
+          mkdir -p logs data
+          { sudo apt-get update -q && sudo apt-get install -y -q poppler-utils && pip install -q -r requirements.txt; } > logs/install.log 2>&1 || { tail -40 logs/install.log; exit 1; }
       - name: Run step
         env:
           FEC_API_KEY: ${{ secrets.FEC_API_KEY }}
@@ -26,6 +26,7 @@ jobs:
           mkdir -p logs
           STEP=$(head -1 jobs/research.txt)
           echo "step=$STEP started $(date -u)" > logs/research.log
+          set +e
           python -u -m research.run $STEP 2>&1 | tee -a logs/research.log
           echo "exit=${PIPESTATUS[0]} finished $(date -u)" >> logs/research.log
       - name: Commit results
@@ -33,6 +34,7 @@ jobs:
         run: |
           git config user.name "copytrader-bot"
           git config user.email "copytrader-bot@users.noreply.github.com"
+          mkdir -p logs data
           git add -A data logs
           git commit -q -m "research: $(head -1 jobs/research.txt) results [skip ci]" || echo "nothing to commit"
           git pull -q --rebase origin main && git push -q origin main
