@@ -13,5 +13,12 @@ if step == "ping":
         except Exception as e:
             print("ERR", e, u)
 else:
+    import traceback
+    bad = 0
     for s in step.split(","):
-        importlib.import_module(f"research.{s}").main()
+        print(f"===== {s} =====", flush=True)
+        try:
+            importlib.import_module(f"research.{s}").main()
+        except Exception:
+            traceback.print_exc(); bad = 1
+    sys.exit(bad)

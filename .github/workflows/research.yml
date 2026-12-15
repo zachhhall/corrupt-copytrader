@@ -22,6 +22,7 @@ jobs:
       - name: Run step
         env:
           FEC_API_KEY: ${{ secrets.FEC_API_KEY }}
+          HOUSE_LIMIT: ${{ vars.HOUSE_LIMIT }}
         run: |
           mkdir -p logs
           STEP=$(head -1 jobs/research.txt)
