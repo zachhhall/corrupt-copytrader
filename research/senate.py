@@ -5,8 +5,14 @@ from research.common import S, get, path
 BASE = "https://efdsearch.senate.gov"
 
 def session():
-    r = get(BASE + "/search/home/")
-    tok = BeautifulSoup(r.text, "lxml").find("input", {"name": "csrfmiddlewaretoken"})["value"]
+    for attempt in range(4):
+        r = get(BASE + "/search/home/")
+        el = BeautifulSoup(r.text, "lxml").find("input", {"name": "csrfmiddlewaretoken"})
+        if el is not None: break
+        time.sleep(10 * (attempt + 1))
+    else:
+        raise RuntimeError("Senate site did not return its agreement page (status %s)" % r.status_code)
+    tok = el["value"]
     S.post(BASE + "/search/home/", data={"prohibition_agreement": "1", "csrfmiddlewaretoken": tok},
            headers={"Referer": BASE + "/search/home/"}, timeout=60)
     return S.cookies.get("csrftoken")

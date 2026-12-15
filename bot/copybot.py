@@ -87,34 +87,45 @@ def new_filings(seen, fol):
     for _, r in fol[fol.chamber == "house"].iterrows():
         for k in house_key(r): hmap[k] = (r.bioguide, r["name"])
     years = {NOW.year} | ({NOW.year - 1} if NOW.month == 1 else set())
-    for y in sorted(years):
+    try:
+      for y in sorted(years):
         for m in house.index(y):
             key = "H" + m["doc"]
             if key in seen: continue
-            seen[key] = str(NOW.date())
             who = hmap.get(m["statedst"].upper())
-            if not who: continue
-            if seen.get("_init") is None: continue
-            meta, rows, st = house.parse_pdf(m)
-            out.append(({"chamber": "house", "doc": m["doc"], "filed": m["filed"], "bioguide": who[0], "member": who[1], "status": st}, rows or []))
+            if who and seen.get("_init") is not None:
+                meta, rows, st = house.parse_pdf(m)
+                out.append(({"chamber": "house", "doc": m["doc"], "filed": m["filed"], "bioguide": who[0], "member": who[1], "status": st}, rows or []))
+            seen[key] = str(NOW.date())
+    except Exception as e:
+        say(f"House filing site problem ({type(e).__name__}: {e}) - will retry next run")
     sen = fol[fol.chamber == "senate"]
 
     def norm(x): return re.sub(r"[^a-z]", "", str(x).lower())
     start = (NOW - dt.timedelta(days=10)).strftime("%m/%d/%Y 00:00:00")
-    for rep in senate.reports(start):
+    try:
+        reps = senate.reports(start)
+    except Exception as e:
+        say(f"Senate filing site problem ({type(e).__name__}: {e}) - will retry next run"); reps = []
+    for rep in reps:
         first, last, office, linkhtml, filed = rep[:5]
         m = re.search(r'href="([^"]+)"', linkhtml)
         if not m: continue
         key = "S" + m.group(1)
         if key in seen: continue
-        seen[key] = str(NOW.date())
         c = sen[sen["last"].map(norm) == norm(last)]
         if len(c) > 1:
             c = c[(c["first"].map(norm) == norm(first)) | (c["nickname"].fillna("").map(norm) == norm(first))]
-        if not len(c) or seen.get("_init") is None: continue
+        if not len(c) or seen.get("_init") is None:
+            seen[key] = str(NOW.date()); continue
         if "/ptr/" not in m.group(1):
+            seen[key] = str(NOW.date())
             say(f"Paper filing by {c['name'].iloc[0]} can't be read automatically - skipped"); continue
-        rows = senate.parse(m.group(1))
+        try:
+            rows = senate.parse(m.group(1))
+        except Exception as e:
+            say(f"Couldn't read a Senate filing by {c['name'].iloc[0]} ({e}) - will retry next run"); continue
+        seen[key] = str(NOW.date())
         fd = dt.datetime.strptime(filed, "%m/%d/%Y").date().isoformat()
         out.append(({"chamber": "senate", "doc": m.group(1), "filed": fd, "bioguide": c.bioguide.iloc[0], "member": c["name"].iloc[0], "status": "ok"}, rows))
     return out
