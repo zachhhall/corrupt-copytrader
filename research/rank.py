@@ -121,7 +121,7 @@ def main():
     # ---- honesty check: does the ranking carry forward?
     cut = pd.Timestamp("2025-06-30")
     c1 = copies(pool, px, cutoff=cut, mark_date=cut)
-    s1 = score(c1, members); top1 = set(s1[s1.n >= MIN_TRADES].head(50).index)
+    s1 = score(c1, members); e1 = s1[s1.n >= MIN_TRADES]; top1 = set(e1[e1.score > 0].head(50).index)
     c2 = copies(pool[pool.filed > cut], px)
     oos_top = c2[c2.bioguide.isin(top1)]; oos_rest = c2[~c2.bioguide.isin(top1)]
     spy_all = px["SPY"]

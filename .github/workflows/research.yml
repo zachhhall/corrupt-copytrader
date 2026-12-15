@@ -3,6 +3,8 @@ name: research
 on:
   push:
     paths: ["jobs/research.txt"]
+  schedule:
+    - cron: "17 9 1 * *"   # monthly: refresh AIPAC data, filings, prices and the follow list
   workflow_dispatch:
 permissions:
   contents: write
@@ -26,6 +28,7 @@ jobs:
         run: |
           mkdir -p logs
           STEP=$(head -1 jobs/research.txt)
+          if [ "${{ github.event_name }}" = "schedule" ]; then STEP=members,senate,house,prices,rank; fi
           echo "step=$STEP started $(date -u)" > logs/research.log
           set +e
           python -u -m research.run $STEP 2>&1 | tee -a logs/research.log
@@ -37,5 +40,5 @@ jobs:
           git config user.email "copytrader-bot@users.noreply.github.com"
           mkdir -p logs data
           git add -A data logs
-          git commit -q -m "research: $(head -1 jobs/research.txt) results [skip ci]" || echo "nothing to commit"
+          git commit -q -m "research results [skip ci]" || echo "nothing to commit"
           git pull -q --rebase origin main && git push -q origin main

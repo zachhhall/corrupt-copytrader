@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Corrupt Copytrader</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0a0b0f;--s1:#111319;--s2:#171a22;--s3:#1e222c;--bd:#232836;--bd2:#2c3242;--tx:#e7e9ee;--mu:#8b91a3;--mu2:#5d6375;
+  --up:#16c784;--up-bg:rgba(22,199,132,.12);--dn:#ea3943;--dn-bg:rgba(234,57,67,.12);--amb:#f5a524;--b1:#7c5cff;--b2:#22d3ee;--r:14px}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--tx);font-family:Inter,-apple-system,system-ui,sans-serif;-webkit-font-smoothing:antialiased;font-size:14px}
+.num{font-family:"JetBrains Mono",ui-monospace,Menlo,monospace;font-variant-numeric:tabular-nums}
+button{font-family:inherit}
+.top{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:20px;padding:14px 24px;background:rgba(10,11,15,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--bd)}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:17px}
+.mark{width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,var(--b1),var(--b2));display:grid;place-items:center;box-shadow:0 4px 18px rgba(124,92,255,.35)}
+.val{display:flex;align-items:baseline;gap:10px;padding-left:20px;border-left:1px solid var(--bd)}
+.val .k{color:var(--mu);font-weight:600;font-size:13px}.val .v{font-size:22px;font-weight:600}
+.chg{font-size:13px;font-weight:600;padding:3px 8px;border-radius:6px}.chg.up{color:var(--up);background:var(--up-bg)}.chg.dn{color:var(--dn);background:var(--dn-bg)}
+.sp{flex:1}.meta{font-size:12px;color:var(--mu)}.meta b{color:var(--tx);font-weight:500}
+.chip{display:inline-flex;align-items:center;gap:7px;font-size:12px;font-weight:600;padding:6px 11px;border-radius:999px;background:var(--s2);border:1px solid var(--bd);color:var(--mu)}
+.chip i{width:7px;height:7px;border-radius:50%;background:var(--mu2)}
+.chip.run{color:var(--up)}.chip.run i{background:var(--up)}.chip.live{color:#fff;background:var(--dn-bg);border-color:rgba(234,57,67,.45)}.chip.live i{background:var(--dn)}
+main{padding:20px 24px 28px;display:grid;grid-template-columns:minmax(0,1fr) 350px;gap:16px;max-width:1600px;margin:0 auto}
+.card{background:var(--s1);border:1px solid var(--bd);border-radius:var(--r);padding:18px}
+.ch{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}.ch h3{margin:0;font-size:13px;font-weight:600}.ch .sub{font-size:12px;color:var(--mu)}
+.col{display:flex;flex-direction:column;gap:16px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--bd);border:1px solid var(--bd);border-radius:12px;overflow:hidden}
+.st{background:var(--s1);padding:12px 14px}.st .k{font-size:11px;color:var(--mu);font-weight:500;text-transform:uppercase;letter-spacing:.06em}.st .v{font-size:18px;font-weight:600;margin-top:5px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{text-align:left;font-size:11px;font-weight:500;color:var(--mu);text-transform:uppercase;letter-spacing:.06em;padding:0 8px 10px;border-bottom:1px solid var(--bd);white-space:nowrap}
+td{padding:11px 8px;border-bottom:1px solid var(--bd);vertical-align:middle}tr:last-child td{border-bottom:0}
+.side{font-weight:700;font-size:12px;padding:3px 8px;border-radius:6px}.side.b{color:var(--up);background:var(--up-bg)}.side.s{color:var(--dn);background:var(--dn-bg)}
+.tk{font-weight:700}.who{color:var(--mu);font-size:12px}
+.mode{font-size:11px;font-weight:600;color:var(--mu);border:1px solid var(--bd2);border-radius:5px;padding:2px 6px}.mode.l{color:var(--dn);border-color:rgba(234,57,67,.5)}
+.empty{color:var(--mu);font-size:13px;padding:26px 6px;text-align:center;line-height:1.6}
+.row{display:flex;align-items:center;justify-content:space-between;padding:10px 0}.row+.row{border-top:1px solid var(--bd)}
+.row .t{font-weight:600;font-size:13px}.row .s{font-size:12px;color:var(--mu);margin-top:2px}
+.switch{width:46px;height:26px;border-radius:999px;background:var(--s3);border:1px solid var(--bd2);position:relative;cursor:pointer;transition:.2s;flex:none}
+.switch:after{content:"";position:absolute;top:2px;left:2px;width:20px;height:20px;border-radius:50%;background:#cfd3dd;transition:.2s}
+.switch.on{background:var(--up);border-color:var(--up)}.switch.on:after{left:22px;background:#fff}
+.seg{display:grid;grid-template-columns:1fr 1fr;background:var(--s2);border:1px solid var(--bd);border-radius:10px;padding:3px;gap:3px;width:180px}
+.seg button{border:0;background:transparent;color:var(--mu);font-size:12px;font-weight:600;padding:7px 0;border-radius:7px;cursor:pointer}
+.seg button.act{background:var(--s3);color:var(--tx)}.seg button.act.live{background:var(--dn);color:#fff}
+.btn{width:100%;border:0;border-radius:10px;padding:12px;font-size:13px;font-weight:600;cursor:pointer;margin-top:12px}
+.btn.pri{background:linear-gradient(135deg,var(--b1),#5b8cff);color:#fff;box-shadow:0 6px 20px rgba(124,92,255,.28)}
+.btn.ghost{background:var(--s2);color:var(--tx);border:1px solid var(--bd)}
+.btn:disabled{opacity:.5;cursor:wait}
+.mem{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-top:1px solid var(--bd);font-size:13px}
+.mem:first-child{border-top:0}.mem .c{font-size:11px;color:var(--mu2);margin-left:6px;text-transform:capitalize}
+.pos{color:var(--up)}.neg{color:var(--dn)}
+.note{font-size:12.5px;color:var(--mu);line-height:1.55}.note b{color:var(--tx)}
+.warn{display:none;font-size:12px;font-weight:600;color:#fff;background:var(--dn-bg);border:1px solid rgba(234,57,67,.45);border-radius:10px;padding:9px 12px;margin-bottom:10px}
+.err{color:var(--dn);font-size:12px;margin-top:8px}
+.log{font-family:"JetBrains Mono",ui-monospace,Menlo,monospace;font-size:11.5px;line-height:1.7;max-height:220px;overflow:auto;color:var(--mu)}
+.log div:last-child{color:var(--tx)}
+.ov{position:fixed;inset:0;background:rgba(5,6,9,.8);backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center;z-index:20}
+.box{width:min(520px,92vw);background:var(--s1);border:1px solid var(--bd2);border-radius:16px;padding:26px;box-shadow:0 24px 60px rgba(0,0,0,.5)}
+.box h2{margin:0 0 10px;font-size:18px}.box p,.box ol{color:var(--mu);line-height:1.6;margin:0 0 14px;font-size:14px}.box b{color:var(--tx)}
+.box input{width:100%;padding:11px 12px;background:var(--bg);border:1px solid var(--bd2);border-radius:10px;color:var(--tx);font-size:14px;margin-bottom:14px;outline:none}
+.box input:focus{border-color:var(--b1)}
+.mrow{display:flex;gap:10px}.mrow .btn{margin:0}.btn.danger{background:var(--dn);color:#fff}
+@media (max-width:1100px){main{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}.meta{display:none}}
+</style>
+</head>
+<body>
+<div class="top">
+  <div class="logo"><div class="mark"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg></div>Corrupt Copytrader</div>
+  <div class="val"><span class="k" id="vk">Paper value</span><span class="v num" id="total">—</span><span class="chg num" id="pl"></span></div>
+  <div class="sp"></div>
+  <span class="meta">Bot last ran <b id="lastrun">—</b> · runs hourly on market days</span>
+  <span class="chip" id="modechip"><i></i><span id="modetxt">Simulation</span></span>
+  <span class="chip" id="runchip"><i></i><span id="runtxt">—</span></span>
+</div>
+
+<main>
+  <div class="col">
+    <section class="card">
+      <div class="stats">
+        <div class="st"><div class="k">Cash</div><div class="v num" id="cash">—</div></div>
+        <div class="st"><div class="k">Invested</div><div class="v num" id="inv">—</div></div>
+        <div class="st"><div class="k">Stocks bought</div><div class="v num" id="nbuy">—</div></div>
+        <div class="st"><div class="k">Waiting for market open</div><div class="v num" id="queue">—</div></div>
+      </div>
+    </section>
+    <section class="card">
+      <div class="ch"><h3>Copied trades</h3><span class="sub" id="tcount"></span></div>
+      <div id="trades"></div>
+    </section>
+    <section class="card">
+      <div class="ch"><h3>Holdings</h3><span class="sub">live prices from the last bot run</span></div>
+      <div id="positions"></div>
+    </section>
+  </div>
+
+  <div class="col">
+    <section class="card">
+      <div class="ch"><h3>Controls</h3><span class="sub" id="busy"></span></div>
+      <div class="warn" id="livewarn">Live trading is on — real orders go to Public.</div>
+      <div class="row"><div><div class="t">Bot</div><div class="s">Copies new filings automatically</div></div><div class="switch" id="power"></div></div>
+      <div class="row"><div><div class="t">Mode</div><div class="s" id="modesub">Paper $100, $5 per copy</div></div><div class="seg"><button id="m-sim">Simulation</button><button id="m-live">Live</button></div></div>
+      <button class="btn pri" id="runnow">Check for new filings now</button>
+      <div class="err" id="err"></div>
+    </section>
+    <section class="card">
+      <div class="ch"><h3>Following</h3><span class="sub" id="fcount"></span></div>
+      <div id="follow"></div>
+    </section>
+    <section class="card">
+      <div class="ch"><h3>Reality check</h3></div>
+      <div class="note" id="oos"></div>
+    </section>
+    <section class="card">
+      <div class="ch"><h3>Bot activity</h3></div>
+      <div class="log" id="log"></div>
+    </section>
+  </div>
+</main>
+
+<div class="ov" id="setup"><div class="box">
+  <h2>Connect to your bot</h2>
+  <p>The bot runs on GitHub. This app needs a GitHub token that can read and update <b>only</b> the corrupt-copytrader repository.</p>
+  <ol>
+    <li>Open <b>github.com/settings/personal-access-tokens/new</b></li>
+    <li>Name it "Copytrader app". Under <b>Repository access</b> choose <b>Only select repositories</b> → corrupt-copytrader</li>
+    <li>Under <b>Permissions → Repository → Contents</b> choose <b>Read and write</b></li>
+    <li>Click <b>Generate token</b>, copy it, and paste it here</li>
+  </ol>
+  <input id="tok" type="password" placeholder="github_pat_…" autocomplete="off">
+  <button class="btn pri" id="savetok" style="margin:0">Connect</button>
+  <div class="err" id="tokerr"></div>
+</div></div>
+
+<div class="ov" id="modal"><div class="box">
+  <h2>Turn on live trading?</h2>
+  <p>The bot will place <b>real orders on your Public account</b>: $5 of each stock a followed member discloses buying, and it sells when they disclose selling.</p>
+  <p>It needs your Public key saved in GitHub as a repository secret named <b>PUBLIC_API_SECRET</b> (repo → Settings → Secrets and variables → Actions). Without it, live runs will fail safely.</p>
+  <p>Type <b>LIVE</b> to confirm.</p>
+  <input id="confirm" autocomplete="off" placeholder="LIVE">
+  <div class="mrow"><button class="btn ghost" id="cancel">Cancel</button><button class="btn danger" id="arm">Turn on live</button></div>
+</div></div>
+
+<script>
+let D=null;const $=id=>document.getElementById(id);
+const usd=(v,d=2)=>v==null||isNaN(v)?"—":(v<0?"-":"")+"$"+Math.abs(+v).toLocaleString(undefined,{minimumFractionDigits:d,maximumFractionDigits:d});
+const esc=s=>String(s??"").replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+const when=s=>s?new Date(s).toLocaleString([],{month:"short",day:"numeric",hour:"numeric",minute:"2-digit"}):"—";
+async function api(p,b){const o=b===undefined?{}:{method:"POST",headers:{"Content-Type":"application/json","X-CT":"1"},body:JSON.stringify(b)};
+  const r=await fetch(p,o);const j=await r.json();if(!r.ok)throw new Error(j.error||r.status);return j}
+function render(d){
+  D=d; $("setup").style.display=d.needs_token?"flex":"none"; if(d.needs_token)return;
+  $("err").textContent=d.error||"";
+  if(!d.status)return;
+  const s=d.status,p=d.portfolio,c=d.config,T=d.trades||[],live=c.mode==="live";
+  $("total").textContent=usd(p.total_value);
+  const pl=p.total_value-(p.start_cash||100);$("pl").textContent=(pl>=0?"+":"")+usd(pl);$("pl").className="chg num "+(pl>=0?"up":"dn");
+  $("vk").textContent=live?"Paper book (live orders on Public)":"Paper value";
+  $("runchip").className="chip"+(c.enabled?" run":"");$("runtxt").textContent=c.enabled?"Running":"Paused";
+  $("modechip").className="chip"+(live?" live":"");$("modetxt").textContent=live?"Live":"Simulation";
+  $("lastrun").textContent=when(s.last_run);
+  $("cash").textContent=usd(p.cash);$("inv").textContent=usd(p.invested_value);
+  $("nbuy").textContent=T.filter(t=>t.side==="BUY").length;$("queue").textContent=(s.queue||[]).length;
+  $("power").className="switch"+(c.enabled?" on":"");
+  $("m-sim").className=live?"":"act";$("m-live").className=live?"act live":"";$("livewarn").style.display=live?"block":"none";
+  $("modesub").textContent=(live?"Real orders on Public":"Paper $100")+`, $${c.per_trade_usd} per copy`;
+  if(s.error)$("err").textContent="Last bot run failed: "+s.error;
+  // trades
+  $("tcount").textContent=T.length+(T.length===1?" trade":" trades");
+  $("trades").innerHTML=T.length?`<table><tr><th>When</th><th>Side</th><th>Stock</th><th>You</th><th>Shares</th><th>Price</th><th>Copying</th><th>They traded</th><th></th></tr>`+
+    T.slice().reverse().map(t=>`<tr><td>${when(t.time)}</td><td><span class="side ${t.side==="BUY"?"b":"s"}">${t.side}</span></td><td class="tk">${esc(t.ticker)}</td>
+    <td class="num">${usd(t.usd)}${t.pnl!=null?` <span class="${t.pnl>=0?"pos":"neg"}">(${t.pnl>=0?"+":""}${usd(t.pnl)})</span>`:""}</td><td class="num">${(+t.qty).toFixed(4)}</td><td class="num">${usd(t.price)}</td>
+    <td>${esc(t.member)}<div class="who">filed ${esc(t.filed)}</div></td><td class="num">${esc(t.their_amount)}<div class="who">on ${esc(t.their_date)}</div></td><td><span class="mode ${t.mode==="LIVE"?"l":""}">${t.mode}</span></td></tr>`).join("")+"</table>"
+    :`<div class="empty">No copied trades yet.<br>The bot buys $${c.per_trade_usd} the next time a followed member files a stock purchase.<br>Filings usually show up a few times a week.</div>`;
+  // positions
+  const P=Object.entries(p.positions||{});
+  $("positions").innerHTML=P.length?`<table><tr><th>Stock</th><th>Copied from</th><th>Cost</th><th>Value</th><th>P&L</th></tr>`+P.map(([tk,lots])=>{
+    const L=Object.values(lots),cost=L.reduce((a,l)=>a+l.cost,0),val=L.reduce((a,l)=>a+(l.value??l.cost),0),pl=val-cost;
+    return `<tr><td class="tk">${esc(tk)}</td><td>${L.map(l=>esc(l.member)).join(", ")}</td><td class="num">${usd(cost)}</td><td class="num">${usd(val)}</td><td class="num ${pl>=0?"pos":"neg"}">${pl>=0?"+":""}${usd(pl)}</td></tr>`}).join("")+"</table>"
+    :'<div class="empty">Nothing held yet.</div>';
+  // follow
+  const F=(d.follow&&d.follow.members)||[];$("fcount").textContent=F.length+" members";
+  $("follow").innerHTML=F.map(m=>`<div class="mem"><span>${esc(m.name)}<span class="c">${esc(m.chamber)}</span></span><span class="num ${m.score>0?"pos":""}">${m.score!=null?(m.score>0?"+":"")+(m.score*100).toFixed(1)+"%":"—"}</span></div>`).join("");
+  const o=(d.follow&&d.follow.oos)||{};
+  $("oos").innerHTML=`Scores are each member's past copied trades vs the S&amp;P 500 (2024–now). When I ranked members on data up to mid-2025 and then copied the top group afterwards, each copied trade beat the S&amp;P 500 by only <b>${o.top50_excess!=null?(o.top50_excess*100).toFixed(2)+"%":"—"}</b> on average (${o.top50_n||0} trades) — about the same as just holding the index. Filings arrive ~4 weeks after the real trade.`;
+  const L=$("log"),b=L.scrollHeight-L.scrollTop-L.clientHeight<30;L.innerHTML=(s.log||[]).slice(-60).map(l=>`<div>${esc(l)}</div>`).join("");if(b)L.scrollTop=L.scrollHeight;
+}
+async function act(p,b,btn){const x=btn&&$(btn);if(x)x.disabled=true;$("busy").textContent="Saving to GitHub…";
+  try{render(await api(p,b));$("busy").textContent="Saved"}catch(e){$("err").textContent=e.message;$("busy").textContent=""}finally{if(x)x.disabled=false;setTimeout(()=>$("busy").textContent="",3000)}}
+$("power").onclick=()=>D&&D.config&&act("/api/enabled",{on:!D.config.enabled});
+$("runnow").onclick=()=>act("/api/run",{},"runnow").then(()=>{$("busy").textContent="Bot starting on GitHub (1–2 min)…"});
+$("m-sim").onclick=()=>{if(D&&D.config.mode==="live")act("/api/mode",{live:false})};
+$("m-live").onclick=()=>{if(D&&D.config.mode!=="live"){$("confirm").value="";$("modal").style.display="flex";$("confirm").focus()}};
+$("cancel").onclick=()=>$("modal").style.display="none";
+$("arm").onclick=()=>{if($("confirm").value.trim().toUpperCase()!=="LIVE"){$("confirm").style.borderColor="var(--dn)";return}$("modal").style.display="none";act("/api/mode",{live:true,confirm:"LIVE"})};
+$("savetok").onclick=async()=>{$("tokerr").textContent="";try{render(await api("/api/token",{token:$("tok").value}));$("tok").value=""}catch(e){$("tokerr").textContent=e.message}};
+async function poll(force){try{render(await api("/api/state"+(force?"?force":"")))}catch(e){$("err").textContent="App engine offline"}}
+poll(true);setInterval(()=>poll(false),20000);
+</script>
+</body>
+</html>
