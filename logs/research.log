@@ -1,7 +1,114 @@
-step=ping started Tue Dec 15 16:51:08 UTC 2026
-200 2375 https://api.open.fec.gov/v1/committee/C00797670/?api_key=DEMO_KEY
-200 67979 https://disclosures-clerk.house.gov/public_disc/financial-pdfs/2026FD.zip
-200 12033 https://efdsearch.senate.gov/search/home/
-200 1470654 https://unitedstates.github.io/congress-legislators/legislators-current.json
-200 1741 https://query1.finance.yahoo.com/v8/finance/chart/SPY?range=5d&interval=1d
-exit=0 finished Tue Dec 15 16:51:10 UTC 2026
+step=members,senate,house,prices started Tue Dec 15 16:53:21 UTC 2026
+===== members =====
+current legislators: 539
+sample row: {"committee_id": "C00797670", "committee_name": "AMERICAN ISRAEL PUBLIC AFFAIRS COMMITTEE POLITICAL ACTION COMMITTEE", "count": 3, "cycle": 2022, "memo_count": 0, "memo_total": 0.0, "recipient_id": "C00213512", "recipient_name": "NANCY PELOSI FOR CONGRESS", "total": 7900.0}
+cycle 2022 page 1/4: 100 recipients
+cycle 2022 page 2/4: 100 recipients
+cycle 2022 page 3/4: 100 recipients
+cycle 2022 page 4/4: 78 recipients
+sample row: {"committee_id": "C00797670", "committee_name": "AMERICAN ISRAEL PUBLIC AFFAIRS COMMITTEE POLITICAL ACTION COMMITTEE", "count": 2, "cycle": 2024, "memo_count": 0, "memo_total": 0.0, "recipient_id": "C00877324", "recipient_name": "MIKE HARIDOPOLOS FOR CONGRESS", "total": 10000.0}
+cycle 2024 page 1/4: 100 recipients
+cycle 2024 page 2/4: 100 recipients
+cycle 2024 page 3/4: 100 recipients
+cycle 2024 page 4/4: 90 recipients
+sample row: {"committee_id": "C00797670", "committee_name": "AMERICAN ISRAEL PUBLIC AFFAIRS COMMITTEE POLITICAL ACTION COMMITTEE", "count": 3, "cycle": 2026, "memo_count": 0, "memo_total": 0.0, "recipient_id": "C00440362", "recipient_name": "JIM RISCH FOR U.S. SENATE COMMITTEE", "total": 9993.24}
+cycle 2026 page 1/4: 100 recipients
+cycle 2026 page 2/4: 100 recipients
+  429 on https://api.open.fec.gov/v1/schedules/schedule_b/by_recipient_id/ - waiting 5s
+  429 on https://api.open.fec.gov/v1/schedules/schedule_b/by_recipient_id/ - waiting 10s
+  429 on https://api.open.fec.gov/v1/schedules/schedule_b/by_recipient_id/ - waiting 20s
+  429 on https://api.open.fec.gov/v1/schedules/schedule_b/by_recipient_id/ - waiting 40s
+  429 on https://api.open.fec.gov/v1/schedules/schedule_b/by_recipient_id/ - waiting 80s
+  429 on https://api.open.fec.gov/v1/schedules/schedule_b/by_recipient_id/ - waiting 120s
+Traceback (most recent call last):
+  File "/home/runner/work/corrupt-copytrader/corrupt-copytrader/research/run.py", line 21, in <module>
+    importlib.import_module(f"research.{s}").main()
+  File "/home/runner/work/corrupt-copytrader/corrupt-copytrader/research/members.py", line 22, in main
+    j = fec("/schedules/schedule_b/by_recipient_id/", {"committee_id": AIPAC, "cycle": cycle, "per_page": 100, "page": page})
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/corrupt-copytrader/corrupt-copytrader/research/members.py", line 10, in fec
+    r = get(FEC + endpoint, params=params)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/corrupt-copytrader/corrupt-copytrader/research/common.py", line 16, in get
+    raise RuntimeError("giving up on " + url)
+RuntimeError: giving up on https://api.open.fec.gov/v1/schedules/schedule_b/by_recipient_id/
+===== senate =====
+senate PTR reports: 449
+  0/449 reports, 0 trades
+  100/449 reports, 772 trades
+  200/449 reports, 1170 trades
+  300/449 reports, 1426 trades
+  400/449 reports, 1870 trades
+paper (skipped): 44 | senate trades: 2153
+===== house =====
+2024: 451 PTR filings
+2025: 515 PTR filings
+2026: 513 PTR filings
+  0/1479 filings, 0 trades so far
+  250/1479 filings, 21 trades so far
+  500/1479 filings, 27 trades so far
+  750/1479 filings, 85 trades so far
+  1000/1479 filings, 245 trades so far
+  1250/1479 filings, 262 trades so far
+DEBUG TEXT 20034298 Filing ID #20034298 P T R Clerk of the House of Representatives • Legislative Resource Center • B81 Cannon Building • Washington, DC 20515 F I Name: Hon. Rudy C. Yakym III Status: Member State/District: IN02 T ID Owner Asset Transaction Date Type Treasury Bill (3-Month, Matures 7/9/2026) [GS] F S S P Notification Amount Date 04/06/2026 04/06/2026 Cap. Gains > $200? $15,001 $50,000 : New O : Schwab (formerly TD Ameritrade) * For the complete list of asset type abbreviations, please visit https://fd.house.gov/reference/asset-type-codes.aspx. I V D Schwab (formerly TD Ameritrade) L : US I P Yes C O No S I CERTIFY that the statements I have made on the attached Periodic Transaction Report are true, complete, and correct to the best of my knowledge and belief. Further, I CERTIFY that I have disclosed all transactions as required by the STOCK Act. Digitally Signed: Hon. Rudy C. Yakym III, 04/06/2026 
+DEBUG TEXT 20034984 Filing ID #20034984 P T R Clerk of the House of Representatives • Legislative Resource Center • B81 Cannon Building • Washington, DC 20515 F I Name: Hon. Rudy C. Yakym III Status: Member State/District: IN02 T ID Owner Asset Transaction Date Type Treasury Bill (3-Month, Matures 10/15/2026) [GS] F S S P Notification Amount Date 07/13/2026 07/13/2026 Cap. Gains > $200? $15,001 $50,000 : New O : Schwab (formerly TD Ameritrade) * For the complete list of asset type abbreviations, please visit https://fd.house.gov/reference/asset-type-codes.aspx. I V D Schwab (formerly TD Ameritrade) L : US I P Yes C O No S I CERTIFY that the statements I have made on the attached Periodic Transaction Report are true, complete, and correct to the best of my knowledge and belief. Further, I CERTIFY that I have disclosed all transactions as required by the STOCK Act. Digitally Signed: Hon. Rudy C. Yakym III, 07/13/2026 
+DEBUG TEXT 20035691 Filing ID #20035691 P T R Clerk of the House of Representatives • Legislative Resource Center • B81 Cannon Building • Washington, DC 20515 F I Name: Hon. Rudy C. Yakym III Status: Member State/District: IN02 T ID Owner Asset Transaction Date Type Treasury Bill (6-Week, Matures 12/3/2026) [GS] F S S P Notification Amount Date 10/20/2026 10/20/2026 Cap. Gains > $200? $15,001 $50,000 : New O : Schwab (formerly TD Ameritrade) * For the complete list of asset type abbreviations, please visit https://fd.house.gov/reference/asset-type-codes.aspx. I V D Schwab (formerly TD Ameritrade) L : US I P Yes C O No S I CERTIFY that the statements I have made on the attached Periodic Transaction Report are true, complete, and correct to the best of my knowledge and belief. Further, I CERTIFY that I have disclosed all transactions as required by the STOCK Act. Digitally Signed: Hon. Rudy C. Yakym III, 10/20/2026 
+filings by status: {'ok': 1288, 'no text (scanned)': 191}
+house trades: 271
+===== prices =====
+tickers: 653
+$CYBR: possibly delisted; no price data found  (1d 2023-12-01 -> 2026-12-15)
+HTTP Error 404: {"quoteSummary":{"result":null,"error":{"code":"Not Found","description":"Quote not found for symbol: --"}}}
+$--: possibly delisted; no timezone found
+$APPL: possibly delisted; no timezone found
+$ALTM: possibly delisted; no timezone found
+$BRK: possibly delisted; no timezone found
+$COLPAL: possibly delisted; no timezone found
+$BK: possibly delisted; no price data found  (1d 2023-12-01 -> 2026-12-15)
+$BSCP: possibly delisted; no price data found  (1d 2023-12-01 -> 2026-12-15)
+$AHL-C: possibly delisted; no timezone found
+$CEQP: possibly delisted; no timezone found
+$AY: possibly delisted; no timezone found
+
+11 Failed downloads:
+['CYBR', 'BK', 'BSCP']: possibly delisted; no price data found  (1d 2023-12-01 -> 2026-12-15)
+['--', 'APPL', 'ALTM', 'BRK', 'COLPAL', 'AHL-C', 'CEQP', 'AY']: possibly delisted; no timezone found
+  150/653
+$HES: possibly delisted; no timezone found
+$FI: possibly delisted; no price data found  (1d 2023-12-01 -> 2026-12-15)
+$HOLX: possibly delisted; no timezone found
+$EQC: possibly delisted; no timezone found
+$ETRN: possibly delisted; no timezone found
+$IBDQ: possibly delisted; no price data found  (1d 2023-12-01 -> 2026-12-15)
+$HONAV: possibly delisted; no timezone found
+$HIYS: possibly delisted; no price data found  (1d 2023-12-01 -> 2026-12-15)
+
+8 Failed downloads:
+['HES', 'HOLX', 'EQC', 'ETRN', 'HONAV']: possibly delisted; no timezone found
+['FI', 'IBDQ', 'HIYS']: possibly delisted; no price data found  (1d 2023-12-01 -> 2026-12-15)
+  300/653
+$MMC: possibly delisted; no timezone found
+$LSXMK: possibly delisted; no timezone found
+$LSXMA: possibly delisted; no timezone found
+$MRO: possibly delisted; no timezone found
+$IRBT: possibly delisted; no price data found  (1d 2023-12-01 -> 2026-12-15)
+$K: possibly delisted; no price data found  (1d 2023-12-01 -> 2026-12-15)
+$INST: possibly delisted; no timezone found
+
+7 Failed downloads:
+['MMC', 'LSXMK', 'LSXMA', 'MRO', 'INST']: possibly delisted; no timezone found
+['IRBT', 'K']: possibly delisted; no price data found  (1d 2023-12-01 -> 2026-12-15)
+  450/653
+$SPYB: possibly delisted; no timezone found
+$SSBK: possibly delisted; no timezone found
+
+2 Failed downloads:
+['SPYB', 'SSBK']: possibly delisted; no timezone found
+  600/653
+$WBA: possibly delisted; no timezone found
+
+1 Failed download:
+['WBA']: possibly delisted; no timezone found
+  750/653
+price series kept: 615 days: 762
+exit=1 finished Tue Dec 15 17:03:07 UTC 2026
