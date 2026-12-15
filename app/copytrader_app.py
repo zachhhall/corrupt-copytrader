@@ -18,7 +18,9 @@ FILES = {"status": "state/status.json", "portfolio": "state/portfolio.json", "tr
 LINKS = {
     "config": f"https://github.com/{REPO}/edit/main/state/config.json",
     "run": f"https://github.com/{REPO}/actions/workflows/copybot.yml",
-    "secret": f"https://github.com/{REPO}/settings/secrets/actions",
+    "secret": f"https://github.com/{REPO}/settings/secrets/actions/new",
+    "golive": f"https://github.com/{REPO}/new/main?filename=control/LIVE&value=Live%20trading%20switched%20on%20from%20the%20Copytrader%20app",
+    "gosim": f"https://github.com/{REPO}/delete/main/control/LIVE",
     "repo": f"https://github.com/{REPO}",
 }
 CACHE = {"t": 0, "data": None}
@@ -42,6 +44,10 @@ def fetch(force=False):
         return CACHE["data"]
     try:
         d = {k: raw(p) for k, p in FILES.items()}
+        try:
+            d["portfolio_live"] = raw("state/portfolio_live.json")
+        except Exception:
+            d["portfolio_live"] = {"cash": 0, "positions": {}, "invested_value": 0, "total_value": 0}
         d["fetched"] = datetime.now(timezone.utc).isoformat(timespec="seconds")
         n = len(d["trades"])
         if SEEN["n"] is not None and n > SEEN["n"]:

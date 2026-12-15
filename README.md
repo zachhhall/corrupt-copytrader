@@ -8,7 +8,7 @@ Copies new stock purchases disclosed by selected members of Congress. Runs on Gi
 - **What it does:** member files a stock (or call-option) purchase → buy $5 of the stock. Member files a sale of a
   stock we copied from them → sell those shares. Orders found outside market hours wait for the next run in hours.
 - **When:** every 15 minutes, 24/7 (`copybot` workflow; each run lasts ~5.5h and starts its replacement).
-- **Mode:** `state/config.json` — `"mode": "sim"` trades a $100 paper account; `"live"` sends real orders to Public
+- **Mode:** simulation by default (a $100 paper account). The app's **Go live** button creates `control/LIVE`, which switches to real orders on Public
   using the `PUBLIC_API_SECRET` repository secret. `"enabled": false` pauses it.
 - **Mac app:** `mac/` — shows copied trades and holdings with no login (reads this public repo); control buttons open the right GitHub page.
 

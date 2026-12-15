@@ -47,7 +47,11 @@ td{padding:11px 8px;border-bottom:1px solid var(--bd);vertical-align:middle}tr:l
 .btn.pri{background:linear-gradient(135deg,var(--b1),#5b8cff);color:#fff;box-shadow:0 6px 20px rgba(124,92,255,.28)}
 .btn.ghost{background:var(--s2);color:var(--tx);border:1px solid var(--bd)}
 .btn:disabled{opacity:.5;cursor:wait}
+.mini.golive{background:var(--dn);border-color:var(--dn);color:#fff}
 .mini{border:1px solid var(--bd2);background:var(--s2);color:var(--tx);font-size:12px;font-weight:600;padding:8px 12px;border-radius:9px;cursor:pointer;white-space:nowrap}.mini:hover{background:var(--s3)}
+.stepbox{border:1px solid var(--bd);border-radius:12px;padding:14px;margin-bottom:12px;background:var(--s2)}
+.stepbox h4{margin:0 0 8px;font-size:13px}.ok{color:var(--up);font-weight:600}.bad{color:var(--amb);font-weight:600}
+.stepbox .mini{margin-top:6px}
 .steps{margin:0 0 16px;padding-left:20px;color:var(--mu);line-height:1.7}.steps b,.steps code{color:var(--tx)}
 code{font-family:'JetBrains Mono',Menlo,monospace;background:var(--s2);border:1px solid var(--bd);border-radius:5px;padding:1px 5px;font-size:12px}
 .mem{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-top:1px solid var(--bd);font-size:13px}
@@ -138,18 +142,21 @@ function render(d){
   D=d;
   $("err").textContent=d.error||"";
   if(!d.status)return;
-  const s=d.status,p=d.portfolio,c=d.config,T=d.trades||[],live=c.mode==="live";
+  const s=d.status,c=d.config,live=s.mode==="live",p=live?d.portfolio_live:d.portfolio,T=(d.trades||[]).filter(t=>t.mode===(live?"LIVE":"SIM"));
   $("total").textContent=usd(p.total_value);
-  const pl=p.total_value-(p.start_cash||100);$("pl").textContent=(pl>=0?"+":"")+usd(pl);$("pl").className="chg num "+(pl>=0?"up":"dn");
-  $("vk").textContent=live?"Paper book (live orders on Public)":"Paper value";
+  const pl=live?(p.total_value-(p.invested_cost||0)):(p.total_value-(p.start_cash||100));$("pl").textContent=(pl>=0?"+":"")+usd(pl);$("pl").className="chg num "+(pl>=0?"up":"dn");
+  $("vk").textContent=live?"Live positions":"Paper value";
+  $("cash").textContent=live?"in Public":usd(p.cash);
   $("runchip").className="chip"+(c.enabled?" run":"");$("runtxt").textContent=c.enabled?"Running":"Paused";
   $("modechip").className="chip"+(live?" live":"");$("modetxt").textContent=live?"Live":"Simulation";
   $("lastrun").textContent=when(s.last_run);
-  $("cash").textContent=usd(p.cash);$("inv").textContent=usd(p.invested_value);
+  if(!live)$("cash").textContent=usd(p.cash);$("inv").textContent=usd(p.invested_value);
   $("nbuy").textContent=T.filter(t=>t.side==="BUY").length;$("queue").textContent=(s.queue||[]).length;
   $("botsub").textContent=c.enabled?"Running — copies new filings automatically":"Paused — not copying";
   $("b-power").textContent=c.enabled?"Pause":"Resume";
-  $("b-mode").textContent=live?"Switch to simulation":"Go live…";$("livewarn").style.display=live?"block":"none";
+  $("b-mode").textContent=live?"Switch to simulation":"Go live";$("b-mode").className=live?"mini":"mini golive";
+  const lw=$("livewarn");lw.style.display=live?"block":"none";
+  lw.textContent=!live?"":(s.public_ok===false?(s.public_key_set?"Live is on, but the bot couldn't sign in to Public — check the key in GitHub.":"Live is on, but your Public key isn't saved in GitHub yet — no orders until it is."):"Live trading is on — real orders go to Public.");
   $("modesub").textContent=(live?"Live — real orders on Public":"Simulation — paper $100")+`, $${c.per_trade_usd} per copy`;
   if(s.error)$("err").textContent="Last bot run failed: "+s.error;
   // trades
@@ -175,16 +182,24 @@ function render(d){
 async function _unused(p,b,btn){const x=btn&&$(btn);if(x)x.disabled=true;$("busy").textContent="Saving to GitHub…";
   try{render(await api(p,b));$("busy").textContent="Saved"}catch(e){$("err").textContent=e.message;$("busy").textContent=""}finally{if(x)x.disabled=false;setTimeout(()=>$("busy").textContent="",3000)}}
 let HOW=null;
-function how(title,html,link){HOW=link;$("howt").textContent=title;$("howb").innerHTML=html;$("how").style.display="flex"}
+function how(title,html,link,btn){HOW=link;$("howt").textContent=title;$("howb").innerHTML=html;$("howgo").textContent=btn||"Open GitHub";$("howgo").classList.remove("danger");$("how").style.display="flex"}
 $("howc").onclick=()=>$("how").style.display="none";
-$("howgo").onclick=()=>{api("/api/open",{link:HOW}).catch(e=>$("err").textContent=e.message);$("how").style.display="none"};
+$("howgo").onclick=()=>{if(HOW==="golive"){const i=$("liveconfirm");if(!i||i.value.trim().toUpperCase()!=="LIVE"){if(i){i.style.borderColor="var(--dn)";i.focus()}return}}api("/api/open",{link:HOW}).catch(e=>$("err").textContent=e.message);$("how").style.display="none"};
 const EDIT=(line,from,to,extra)=>`<ol class="steps"><li>Click <b>Open GitHub</b> — the bot's settings file opens, ready to edit.</li><li>Change <code>${line}: ${from}</code> to <code>${line}: ${to}</code>${extra||""}</li><li>Click the green <b>Commit changes…</b> button, then <b>Commit changes</b> again.</li><li>The bot picks it up at its next check (within 15 minutes) — this app updates by itself.</li></ol>`;
 $("b-power").onclick=()=>{if(!D||!D.config)return;const on=D.config.enabled;
   how(on?"Pause the bot":"Resume the bot",EDIT('"enabled"',on?"true":"false",on?"false":"true"),"config")};
-$("b-mode").onclick=()=>{if(!D||!D.config)return;const live=D.config.mode==="live";
-  if(live) how("Switch back to simulation",EDIT('"mode"','"live"','"sim"'),"config");
-  else how("Turn on live trading",`<p>Live mode places <b>real orders on your Public account</b>: $${D.config.per_trade_usd} of each stock a followed member discloses buying, and it sells when they disclose selling.</p>
-    <p>First make sure <code>PUBLIC_API_SECRET</code> is saved under the repo's <b>Settings → Secrets and variables → Actions</b>. Without it, live runs stop safely and nothing is bought.</p>`+EDIT('"mode"','"sim"','"live"'),"config")};
+$("b-mode").onclick=()=>{if(!D||!D.status)return;const live=D.status.mode==="live";
+  if(live){how("Switch back to simulation",`<ol class="steps"><li>Click <b>Open GitHub</b> — a page opens to delete the live switch.</li><li>Click the green <b>Commit changes…</b> button, then <b>Commit changes</b>.</li><li>The bot goes back to paper trading at its next check (within 15 minutes). Stocks already bought on Public stay in your Public account.</li></ol>`,"gosim");return}
+  const keyOk=D.status.public_key_set;
+  how("Go live",`<p>Live mode places <b>real orders on your Public account</b>: $${D.config.per_trade_usd} of each stock a followed member discloses buying, and it sells those shares when they disclose selling.</p>
+   <div class="stepbox"><h4>Step 1 · Your Public key ${keyOk?'<span class="ok">✓ saved in GitHub</span>':'<span class="bad">not saved yet</span>'}</h4>
+   ${keyOk?'<div class="note">The bot found your key. If you change it later, replace the PUBLIC_API_SECRET secret on GitHub.</div>':
+   `<ol class="steps" style="margin:0"><li>Copy your Public key (Cmd+C).</li><li>Click <b>Add key on GitHub</b> below.</li><li>Name: <code>PUBLIC_API_SECRET</code> · Secret: paste the key (Cmd+V) · click <b>Add secret</b>.</li></ol>
+   <button class="mini" onclick="api('/api/open',{link:'secret'})">Add key on GitHub</button>`}</div>
+   <div class="stepbox"><h4>Step 2 · Switch on</h4>
+   <ol class="steps" style="margin:0"><li>Type <b>LIVE</b> below and click <b>Go live</b> — a GitHub page opens, already filled in.</li><li>Click the green <b>Commit changes…</b> button, then <b>Commit changes</b>.</li><li>Live starts at the bot's next check (within 15 minutes). This app turns red when it's on.</li></ol>
+   <input id="liveconfirm" placeholder="Type LIVE" autocomplete="off" style="margin:10px 0 0"></div>`,"golive","Go live");
+  $("howgo").classList.add("danger");};
 $("runnow").onclick=()=>how("Watch the bot work",`<p>The bot already checks for new filings <b>every 15 minutes, around the clock</b>, so there's nothing to start.</p><p>Click <b>Open GitHub</b> to see its runs live. A yellow dot means it's running right now.</p>`,"run");
 async function poll(force){try{render(await api("/api/state"+(force?"?force":"")))}catch(e){$("err").textContent="App engine offline"}}
 poll(true);setInterval(()=>poll(false),20000);

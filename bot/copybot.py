@@ -165,11 +165,25 @@ def main():
     cfg = load("config.json", {})
     status = {"last_run": NOW.isoformat(timespec="seconds"), "mode": cfg.get("mode", "sim"), "enabled": cfg.get("enabled", True),
               "market_open": market_open(), "error": None}
-    port = load("portfolio.json", {"cash": cfg.get("sim_start_cash", 100.0), "positions": {}, "start_cash": cfg.get("sim_start_cash", 100.0)})
+    live = cfg.get("mode") == "live" or os.path.exists(os.path.join(ROOT, "control", "LIVE"))
+    status["mode"] = "live" if live else "sim"
+    status["public_key_set"] = bool(os.getenv("PUBLIC_API_SECRET"))
+    book = "portfolio_live.json" if live else "portfolio.json"
+    port = load(book, {"cash": 0.0 if live else cfg.get("sim_start_cash", 100.0), "positions": {},
+                       "start_cash": None if live else cfg.get("sim_start_cash", 100.0)})
     trades = load("trades.json", [])
     seen = load("seen.json", {})
     queue = load("queue.json", [])
-    live = cfg.get("mode") == "live"
+    if live:
+        if not status["public_key_set"]:
+            status["public_ok"] = False
+            say("LIVE mode is on but PUBLIC_API_SECRET isn't saved in GitHub - no live orders until it is")
+        else:
+            try:
+                Public(); status["public_ok"] = True
+            except Exception as e:
+                status["public_ok"] = False
+                say(f"LIVE mode: couldn't sign in to Public ({type(e).__name__}) - check the key")
     per = float(cfg.get("per_trade_usd", 5.0))
     try:
         fol = followed()
@@ -191,10 +205,21 @@ def main():
                 queue.append({"side": "SELL", "ticker": r["ticker"], "bioguide": meta["bioguide"], "member": meta["member"],
                               "their_amount": r["amount"], "their_date": r["traded"], "filed": meta["filed"], "asset": r["asset"]})
 
+        # never copy the same disclosed trade twice (queue or already done)
+        mode_tag = "LIVE" if live else "SIM"
+        done = {(t.get("side"), t.get("ticker"), t.get("bioguide"), t.get("filed")) for t in trades if t.get("mode") == mode_tag}
+        uniq, keys = [], set()
+        for q in queue:
+            k = (q["side"], q["ticker"], q["bioguide"], q["filed"])
+            if k in keys or k in done: continue
+            keys.add(k); uniq.append(q)
+        queue = uniq
         if not cfg.get("enabled", True):
             say(f"Bot is paused - {len(queue)} order(s) waiting")
         elif queue and not market_open():
             say(f"Market closed - {len(queue)} order(s) will fill at the next run during market hours")
+        elif queue and live and not status.get("public_ok"):
+            say(f"LIVE mode can't reach Public - {len(queue)} order(s) waiting")
         elif queue:
             broker = Public() if live else None
             px = last_prices([q["ticker"] for q in queue])
@@ -211,6 +236,7 @@ def main():
                     oid = broker.order(t, True, usd=per) if live else "sim"
                     qty = per / p
                     if not live: port["cash"] -= per
+                    else: port["invested_cost"] = round(port.get("invested_cost", 0) + per, 2)
                     lot = pos.setdefault(q["bioguide"], {"qty": 0.0, "cost": 0.0, "member": q["member"]})
                     lot["qty"] += qty; lot["cost"] += per
                     trades.append(dict(q, time=NOW.isoformat(timespec="seconds"), usd=per, qty=round(qty, 6), price=p,
@@ -242,16 +268,17 @@ def main():
                 l["price"] = p; l["value"] = round(l["qty"] * p, 2) if p else None
             val += q * p if p else c
         port["invested_value"] = round(val, 2)
-        port["total_value"] = round(val + port["cash"], 2)
+        port["total_value"] = round(val + port["cash"], 2) if not live else round(val, 2)
         port["updated"] = NOW.isoformat(timespec="seconds")
-        say(f"Done. {len(port['positions'])} positions, paper value ${port['total_value']:.2f}" if not live else "Done.")
+        say(f"Done. {len(port['positions'])} positions, paper value ${port['total_value']:.2f}" if not live
+            else f"Done (LIVE). {len(port['positions'])} positions copied, worth ${port['total_value']:.2f}")
     except Exception as e:
         status["error"] = f"{type(e).__name__}: {e}"
         say("ERROR " + status["error"]); traceback.print_exc()
         status["trace"] = traceback.format_exc()[-3000:]
     status["log"] = (load("status.json", {}).get("log", []) + LOG)[-200:]
     status["queue"] = queue
-    save("portfolio.json", port); save("trades.json", trades); save("seen.json", seen); save("queue.json", queue); save("status.json", status)
+    save(book, port); save("trades.json", trades); save("seen.json", seen); save("queue.json", queue); save("status.json", status)
     if status["error"]: sys.exit(1)
 
 
