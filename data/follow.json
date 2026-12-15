@@ -1,0 +1,327 @@
+{
+ "generated": "2026-12-15",
+ "min_trades": 8,
+ "members": [
+  {
+   "bioguide": "W000797",
+   "name": "Debbie Wasserman Schultz",
+   "chamber": "house",
+   "score": 0.2728,
+   "n": 8
+  },
+  {
+   "bioguide": "F000485",
+   "name": "Clay Fuller",
+   "chamber": "house",
+   "score": 0.1689,
+   "n": 356
+  },
+  {
+   "bioguide": "P000197",
+   "name": "Nancy Pelosi",
+   "chamber": "house",
+   "score": 0.0853,
+   "n": 20
+  },
+  {
+   "bioguide": "K000398",
+   "name": "Thomas H. Kean, Jr.",
+   "chamber": "house",
+   "score": 0.0808,
+   "n": 65
+  },
+  {
+   "bioguide": "L000566",
+   "name": "Robert E. Latta",
+   "chamber": "house",
+   "score": 0.0683,
+   "n": 15
+  },
+  {
+   "bioguide": "C001047",
+   "name": "Shelley Moore Capito",
+   "chamber": "senate",
+   "score": 0.0594,
+   "n": 24
+  },
+  {
+   "bioguide": "W000802",
+   "name": "Sheldon Whitehouse",
+   "chamber": "senate",
+   "score": 0.0528,
+   "n": 14
+  },
+  {
+   "bioguide": "K000383",
+   "name": "Angus S. King, Jr.",
+   "chamber": "senate",
+   "score": 0.0462,
+   "n": 24
+  },
+  {
+   "bioguide": "J000310",
+   "name": "Julie Johnson",
+   "chamber": "house",
+   "score": 0.0392,
+   "n": 101
+  },
+  {
+   "bioguide": "T000490",
+   "name": "David J. Taylor",
+   "chamber": "house",
+   "score": 0.0383,
+   "n": 122
+  },
+  {
+   "bioguide": "S000250",
+   "name": "Pete Sessions",
+   "chamber": "house",
+   "score": 0.0305,
+   "n": 9
+  },
+  {
+   "bioguide": "B001319",
+   "name": "Katie Boyd Britt",
+   "chamber": "senate",
+   "score": 0.0272,
+   "n": 12
+  },
+  {
+   "bioguide": "N000189",
+   "name": "Dan Newhouse",
+   "chamber": "house",
+   "score": 0.0182,
+   "n": 53
+  },
+  {
+   "bioguide": "H001096",
+   "name": "Harriet M. Hageman",
+   "chamber": "house",
+   "score": 0.0144,
+   "n": 52
+  },
+  {
+   "bioguide": "C001108",
+   "name": "James Comer",
+   "chamber": "house",
+   "score": 0.0119,
+   "n": 24
+  },
+  {
+   "bioguide": "L000595",
+   "name": "Julia Letlow",
+   "chamber": "house",
+   "score": 0.0055,
+   "n": 114
+  },
+  {
+   "bioguide": "D000032",
+   "name": "Byron Donalds",
+   "chamber": "house",
+   "score": 0.005,
+   "n": 40
+  },
+  {
+   "bioguide": "C001123",
+   "name": "Gilbert Ray Cisneros, Jr.",
+   "chamber": "house",
+   "score": 0.0001,
+   "n": 838
+  },
+  {
+   "bioguide": "T000486",
+   "name": "Ritchie Torres",
+   "chamber": "house",
+   "score": -0.0007,
+   "n": 61
+  },
+  {
+   "bioguide": "M001208",
+   "name": "Lucy McBath",
+   "chamber": "house",
+   "score": -0.0011,
+   "n": 60
+  },
+  {
+   "bioguide": "W000798",
+   "name": "Tim Walberg",
+   "chamber": "house",
+   "score": -0.0028,
+   "n": 13
+  },
+  {
+   "bioguide": "J000307",
+   "name": "John James",
+   "chamber": "house",
+   "score": -0.0043,
+   "n": 111
+  },
+  {
+   "bioguide": "L000601",
+   "name": "Greg Landsman",
+   "chamber": "house",
+   "score": -0.0084,
+   "n": 33
+  },
+  {
+   "bioguide": "M001136",
+   "name": "Lisa C. McClain",
+   "chamber": "house",
+   "score": -0.0094,
+   "n": 614
+  },
+  {
+   "bioguide": "R000619",
+   "name": "Michael A. Rulli",
+   "chamber": "house",
+   "score": -0.011,
+   "n": 14
+  },
+  {
+   "bioguide": "K000375",
+   "name": "William R. Keating",
+   "chamber": "house",
+   "score": -0.0111,
+   "n": 15
+  },
+  {
+   "bioguide": "B001236",
+   "name": "John Boozman",
+   "chamber": "senate",
+   "score": -0.0152,
+   "n": 212
+  },
+  {
+   "bioguide": "W000821",
+   "name": "Bruce Westerman",
+   "chamber": "house",
+   "score": -0.0172,
+   "n": 97
+  },
+  {
+   "bioguide": "G000583",
+   "name": "Josh Gottheimer",
+   "chamber": "house",
+   "score": -0.0186,
+   "n": 298
+  },
+  {
+   "bioguide": "S001229",
+   "name": "Jefferson Shreve",
+   "chamber": "house",
+   "score": -0.0192,
+   "n": 185
+  },
+  {
+   "bioguide": "S000168",
+   "name": "Maria Elvira Salazar",
+   "chamber": "house",
+   "score": -0.0221,
+   "n": 61
+  },
+  {
+   "bioguide": "F000472",
+   "name": "Scott Franklin",
+   "chamber": "house",
+   "score": -0.0228,
+   "n": 52
+  },
+  {
+   "bioguide": "M001240",
+   "name": "Addison P. McDowell",
+   "chamber": "house",
+   "score": -0.025,
+   "n": 42
+  },
+  {
+   "bioguide": "F000450",
+   "name": "Virginia Foxx",
+   "chamber": "house",
+   "score": -0.0281,
+   "n": 49
+  },
+  {
+   "bioguide": "J000309",
+   "name": "Jonathan L. Jackson",
+   "chamber": "house",
+   "score": -0.0378,
+   "n": 67
+  },
+  {
+   "bioguide": "M001236",
+   "name": "Tim Moore",
+   "chamber": "house",
+   "score": -0.0407,
+   "n": 61
+  },
+  {
+   "bioguide": "M001217",
+   "name": "Jared Moskowitz",
+   "chamber": "house",
+   "score": -0.052,
+   "n": 178
+  },
+  {
+   "bioguide": "B001327",
+   "name": "Robert P. Bresnahan, Jr.",
+   "chamber": "house",
+   "score": -0.0552,
+   "n": 211
+  },
+  {
+   "bioguide": "L000597",
+   "name": "Laurel M. Lee",
+   "chamber": "house",
+   "score": -0.0557,
+   "n": 8
+  },
+  {
+   "bioguide": "M001205",
+   "name": "Carol D. Miller",
+   "chamber": "house",
+   "score": -0.0568,
+   "n": 10
+  },
+  {
+   "bioguide": "T000493",
+   "name": "Mark Tedford",
+   "chamber": "house",
+   "score": -0.0622,
+   "n": 52
+  },
+  {
+   "bioguide": "L000560",
+   "name": "Rick Larsen",
+   "chamber": "house",
+   "score": -0.0637,
+   "n": 24
+  },
+  {
+   "bioguide": "W000816",
+   "name": "Roger Williams",
+   "chamber": "house",
+   "score": -0.1031,
+   "n": 11
+  },
+  {
+   "bioguide": "A000372",
+   "name": "Rick W. Allen",
+   "chamber": "house",
+   "score": -0.1291,
+   "n": 20
+  },
+  {
+   "bioguide": "M001232",
+   "name": "April McClain Delaney",
+   "chamber": "house",
+   "score": -0.1335,
+   "n": 104
+  }
+ ],
+ "oos": {
+  "top50_excess": 0.000182791221900871,
+  "rest_excess": -0.0021752836107300183,
+  "top50_n": 1563,
+  "rest_n": 1063
+ }
+}

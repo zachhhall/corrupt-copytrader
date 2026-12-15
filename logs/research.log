@@ -1,114 +1,264 @@
-step=members,senate,house,prices started Tue Dec 15 16:53:21 UTC 2026
+step=members,house,prices,rank started Tue Dec 15 17:05:22 UTC 2026
 ===== members =====
 current legislators: 539
-sample row: {"committee_id": "C00797670", "committee_name": "AMERICAN ISRAEL PUBLIC AFFAIRS COMMITTEE POLITICAL ACTION COMMITTEE", "count": 3, "cycle": 2022, "memo_count": 0, "memo_total": 0.0, "recipient_id": "C00213512", "recipient_name": "NANCY PELOSI FOR CONGRESS", "total": 7900.0}
-cycle 2022 page 1/4: 100 recipients
-cycle 2022 page 2/4: 100 recipients
-cycle 2022 page 3/4: 100 recipients
-cycle 2022 page 4/4: 78 recipients
-sample row: {"committee_id": "C00797670", "committee_name": "AMERICAN ISRAEL PUBLIC AFFAIRS COMMITTEE POLITICAL ACTION COMMITTEE", "count": 2, "cycle": 2024, "memo_count": 0, "memo_total": 0.0, "recipient_id": "C00877324", "recipient_name": "MIKE HARIDOPOLOS FOR CONGRESS", "total": 10000.0}
-cycle 2024 page 1/4: 100 recipients
-cycle 2024 page 2/4: 100 recipients
-cycle 2024 page 3/4: 100 recipients
-cycle 2024 page 4/4: 90 recipients
-sample row: {"committee_id": "C00797670", "committee_name": "AMERICAN ISRAEL PUBLIC AFFAIRS COMMITTEE POLITICAL ACTION COMMITTEE", "count": 3, "cycle": 2026, "memo_count": 0, "memo_total": 0.0, "recipient_id": "C00440362", "recipient_name": "JIM RISCH FOR U.S. SENATE COMMITTEE", "total": 9993.24}
-cycle 2026 page 1/4: 100 recipients
-cycle 2026 page 2/4: 100 recipients
-  429 on https://api.open.fec.gov/v1/schedules/schedule_b/by_recipient_id/ - waiting 5s
-  429 on https://api.open.fec.gov/v1/schedules/schedule_b/by_recipient_id/ - waiting 10s
-  429 on https://api.open.fec.gov/v1/schedules/schedule_b/by_recipient_id/ - waiting 20s
-  429 on https://api.open.fec.gov/v1/schedules/schedule_b/by_recipient_id/ - waiting 40s
-  429 on https://api.open.fec.gov/v1/schedules/schedule_b/by_recipient_id/ - waiting 80s
-  429 on https://api.open.fec.gov/v1/schedules/schedule_b/by_recipient_id/ - waiting 120s
-Traceback (most recent call last):
-  File "/home/runner/work/corrupt-copytrader/corrupt-copytrader/research/run.py", line 21, in <module>
-    importlib.import_module(f"research.{s}").main()
-  File "/home/runner/work/corrupt-copytrader/corrupt-copytrader/research/members.py", line 22, in main
-    j = fec("/schedules/schedule_b/by_recipient_id/", {"committee_id": AIPAC, "cycle": cycle, "per_page": 100, "page": page})
-        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/corrupt-copytrader/corrupt-copytrader/research/members.py", line 10, in fec
-    r = get(FEC + endpoint, params=params)
-        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/corrupt-copytrader/corrupt-copytrader/research/common.py", line 16, in get
-    raise RuntimeError("giving up on " + url)
-RuntimeError: giving up on https://api.open.fec.gov/v1/schedules/schedule_b/by_recipient_id/
-===== senate =====
-senate PTR reports: 449
-  0/449 reports, 0 trades
-  100/449 reports, 772 trades
-  200/449 reports, 1170 trades
-  300/449 reports, 1426 trades
-  400/449 reports, 1870 trades
-paper (skipped): 44 | senate trades: 2153
+cycle 2022: 943 AIPAC PAC rows, $2,614,529, types {'24K': 943}
+cycle 2024: 1933 AIPAC PAC rows, $2,455,814, types {'24K': 1931, '24Z': 2}
+cycle 2026: 1311 AIPAC PAC rows, $2,708,055, types {'24K': 1311}
+sitting members with any AIPAC PAC money 2022-26: 399 of 539
+   Josh Gottheimer house Democrat $93,624
+   Josh Riley house Democrat $40,175
+   Ted Lieu house Democrat $36,296
+   Hillary J. Scholten house Democrat $35,384
+   Jared Moskowitz house Democrat $34,994
+   Ronny Jackson house Republican $34,767
+   Steve Womack house Republican $32,894
+   Henry Cuellar house Democrat $30,700
+   Tom Emmer house Republican $30,494
+   Ritchie Torres house Democrat $30,494
 ===== house =====
 2024: 451 PTR filings
 2025: 515 PTR filings
 2026: 513 PTR filings
-  0/1479 filings, 0 trades so far
-  250/1479 filings, 21 trades so far
-  500/1479 filings, 27 trades so far
-  750/1479 filings, 85 trades so far
-  1000/1479 filings, 245 trades so far
-  1250/1479 filings, 262 trades so far
-DEBUG TEXT 20034298 Filing ID #20034298 P T R Clerk of the House of Representatives • Legislative Resource Center • B81 Cannon Building • Washington, DC 20515 F I Name: Hon. Rudy C. Yakym III Status: Member State/District: IN02 T ID Owner Asset Transaction Date Type Treasury Bill (3-Month, Matures 7/9/2026) [GS] F S S P Notification Amount Date 04/06/2026 04/06/2026 Cap. Gains > $200? $15,001 $50,000 : New O : Schwab (formerly TD Ameritrade) * For the complete list of asset type abbreviations, please visit https://fd.house.gov/reference/asset-type-codes.aspx. I V D Schwab (formerly TD Ameritrade) L : US I P Yes C O No S I CERTIFY that the statements I have made on the attached Periodic Transaction Report are true, complete, and correct to the best of my knowledge and belief. Further, I CERTIFY that I have disclosed all transactions as required by the STOCK Act. Digitally Signed: Hon. Rudy C. Yakym III, 04/06/2026 
-DEBUG TEXT 20034984 Filing ID #20034984 P T R Clerk of the House of Representatives • Legislative Resource Center • B81 Cannon Building • Washington, DC 20515 F I Name: Hon. Rudy C. Yakym III Status: Member State/District: IN02 T ID Owner Asset Transaction Date Type Treasury Bill (3-Month, Matures 10/15/2026) [GS] F S S P Notification Amount Date 07/13/2026 07/13/2026 Cap. Gains > $200? $15,001 $50,000 : New O : Schwab (formerly TD Ameritrade) * For the complete list of asset type abbreviations, please visit https://fd.house.gov/reference/asset-type-codes.aspx. I V D Schwab (formerly TD Ameritrade) L : US I P Yes C O No S I CERTIFY that the statements I have made on the attached Periodic Transaction Report are true, complete, and correct to the best of my knowledge and belief. Further, I CERTIFY that I have disclosed all transactions as required by the STOCK Act. Digitally Signed: Hon. Rudy C. Yakym III, 07/13/2026 
-DEBUG TEXT 20035691 Filing ID #20035691 P T R Clerk of the House of Representatives • Legislative Resource Center • B81 Cannon Building • Washington, DC 20515 F I Name: Hon. Rudy C. Yakym III Status: Member State/District: IN02 T ID Owner Asset Transaction Date Type Treasury Bill (6-Week, Matures 12/3/2026) [GS] F S S P Notification Amount Date 10/20/2026 10/20/2026 Cap. Gains > $200? $15,001 $50,000 : New O : Schwab (formerly TD Ameritrade) * For the complete list of asset type abbreviations, please visit https://fd.house.gov/reference/asset-type-codes.aspx. I V D Schwab (formerly TD Ameritrade) L : US I P Yes C O No S I CERTIFY that the statements I have made on the attached Periodic Transaction Report are true, complete, and correct to the best of my knowledge and belief. Further, I CERTIFY that I have disclosed all transactions as required by the STOCK Act. Digitally Signed: Hon. Rudy C. Yakym III, 10/20/2026 
+  0/1479 filings, 4 trades so far
+  250/1479 filings, 1420 trades so far
+  500/1479 filings, 2881 trades so far
+  750/1479 filings, 5979 trades so far
+  1000/1479 filings, 9011 trades so far
+  1250/1479 filings, 11315 trades so far
 filings by status: {'ok': 1288, 'no text (scanned)': 191}
-house trades: 271
+house trades: 12403
+asset  type    
+OP     buy           51
+       sell          28
+ST     buy         5878
+       exchange      74
+       sell        6372
 ===== prices =====
-tickers: 653
-$CYBR: possibly delisted; no price data found  (1d 2023-12-01 -> 2026-12-15)
-HTTP Error 404: {"quoteSummary":{"result":null,"error":{"code":"Not Found","description":"Quote not found for symbol: --"}}}
-$--: possibly delisted; no timezone found
+tickers: 1536
+HTTP Error 404: {"quoteSummary":{"result":null,"error":{"code":"Not Found","description":"Quote not found for symbol: APPL"}}}
 $APPL: possibly delisted; no timezone found
-$ALTM: possibly delisted; no timezone found
-$BRK: possibly delisted; no timezone found
-$COLPAL: possibly delisted; no timezone found
-$BK: possibly delisted; no price data found  (1d 2023-12-01 -> 2026-12-15)
-$BSCP: possibly delisted; no price data found  (1d 2023-12-01 -> 2026-12-15)
-$AHL-C: possibly delisted; no timezone found
-$CEQP: possibly delisted; no timezone found
+HTTP Error 404: {"quoteSummary":{"result":null,"error":{"code":"Not Found","description":"Quote not found for symbol: ASHGY"}}}
+$ASHGY: possibly delisted; no timezone found
+$AZSEY: possibly delisted; no timezone found
+$AMED: possibly delisted; no timezone found
+$ARINA: possibly delisted; no timezone found
+$ALEX: possibly delisted; no price data found  (1d 2023-12-01 -> 2026-12-15)
+$AMEH: possibly delisted; no timezone found
+$--: possibly delisted; no timezone found
 $AY: possibly delisted; no timezone found
+$ALE: possibly delisted; no price data found  (1d 2023-12-01 -> 2026-12-15)
+$AZPN: possibly delisted; no timezone found
+$AHL-C: possibly delisted; no timezone found
+$ALTM: possibly delisted; no timezone found
+$ASHTY: possibly delisted; no timezone found
+
+14 Failed downloads:
+['APPL', 'ASHGY', 'AZSEY', 'AMED', 'ARINA', 'AMEH', '--', 'AY', 'AZPN', 'AHL-C', 'ALTM', 'ASHTY']: possibly delisted; no timezone found
+['ALEX', 'ALE']: possibly delisted; no price data found  (1d 2023-12-01 -> 2026-12-15)
+  150/1536
+$BRY: possibly delisted; no price data found  (1d 2023-12-01 -> 2026-12-15)
+$CEQP: possibly delisted; no timezone found
+$CHX: possibly delisted; no timezone found
+$BSCP: possibly delisted; no price data found  (1d 2023-12-01 -> 2026-12-15)
+$BRK: possibly delisted; no timezone found
+$BK: possibly delisted; no price data found  (1d 2023-12-01 -> 2026-12-15)
+$CHUY: possibly delisted; no timezone found
+$CMPO: possibly delisted; no price data found  (1d 2023-12-01 -> 2026-12-15)
+$BHLB: possibly delisted; no timezone found
+$BERY: possibly delisted; no timezone found
+$CIVI: possibly delisted; no price data found  (1d 2023-12-01 -> 2026-12-15)
+$CBSI: possibly delisted; no timezone found
+$BRCM: possibly delisted; no timezone found
+$BRP: possibly delisted; no timezone found
+
+14 Failed downloads:
+['BRY', 'BSCP', 'BK', 'CMPO', 'CIVI']: possibly delisted; no price data found  (1d 2023-12-01 -> 2026-12-15)
+['CEQP', 'CHX', 'BRK', 'CHUY', 'BHLB', 'BERY', 'CBSI', 'BRCM', 'BRP']: possibly delisted; no timezone found
+  300/1536
+$COLPAL: possibly delisted; no timezone found
+$CYBR: possibly delisted; no price data found  (1d 2023-12-01 -> 2026-12-15)
+$DFS: possibly delisted; no timezone found
+$CTRA: possibly delisted; no price data found  (1d 2023-12-01 -> 2026-12-15)
+$DAY: possibly delisted; no timezone found
+$DNB: possibly delisted; no timezone found
+
+6 Failed downloads:
+['COLPAL', 'DFS', 'DAY', 'DNB']: possibly delisted; no timezone found
+['CYBR', 'CTRA']: possibly delisted; no price data found  (1d 2023-12-01 -> 2026-12-15)
+  450/1536
+$GDEN: possibly delisted; no price data found  (1d 2023-12-01 -> 2026-12-15)
+$ETRN: possibly delisted; no timezone found
+$FI: possibly delisted; no price data found  (1d 2023-12-01 -> 2026-12-15)
+$FNFV-V: possibly delisted; no timezone found
+$EQC: possibly delisted; no timezone found
+$FEI: possibly delisted; no timezone found
+$EXAS: possibly delisted; no price data found  (1d 2023-12-01 -> 2026-12-15)
+$EPOKY: possibly delisted; no timezone found
+$FNA: possibly delisted; no timezone found
+$ERJ: possibly delisted; no price data found  (1d 2023-12-01 -> 2026-12-15)
+$GEHCV: possibly delisted; no timezone found
 
 11 Failed downloads:
-['CYBR', 'BK', 'BSCP']: possibly delisted; no price data found  (1d 2023-12-01 -> 2026-12-15)
-['--', 'APPL', 'ALTM', 'BRK', 'COLPAL', 'AHL-C', 'CEQP', 'AY']: possibly delisted; no timezone found
-  150/653
-$HES: possibly delisted; no timezone found
-$FI: possibly delisted; no price data found  (1d 2023-12-01 -> 2026-12-15)
-$HOLX: possibly delisted; no timezone found
-$EQC: possibly delisted; no timezone found
-$ETRN: possibly delisted; no timezone found
+['GDEN', 'FI', 'EXAS', 'ERJ']: possibly delisted; no price data found  (1d 2023-12-01 -> 2026-12-15)
+['ETRN', 'FNFV-V', 'EQC', 'FEI', 'EPOKY', 'FNA', 'GEHCV']: possibly delisted; no timezone found
+  600/1536
 $IBDQ: possibly delisted; no price data found  (1d 2023-12-01 -> 2026-12-15)
+$GTLS: possibly delisted; no price data found  (1d 2023-12-01 -> 2026-12-15)
+$IXNZF: possibly delisted; no timezone found
+$HES: possibly delisted; no timezone found
 $HONAV: possibly delisted; no timezone found
 $HIYS: possibly delisted; no price data found  (1d 2023-12-01 -> 2026-12-15)
+$HZNP: possibly delisted; no timezone found
+$IRBT: possibly delisted; no price data found  (1d 2023-12-01 -> 2026-12-15)
+$INST: possibly delisted; no timezone found
+$ITIP: possibly delisted; no timezone found
+$ITCI: possibly delisted; no timezone found
+$HOLX: possibly delisted; no timezone found
+$HCN: possibly delisted; no timezone found
+
+13 Failed downloads:
+['IBDQ', 'GTLS', 'HIYS', 'IRBT']: possibly delisted; no price data found  (1d 2023-12-01 -> 2026-12-15)
+['IXNZF', 'HES', 'HONAV', 'HZNP', 'INST', 'ITIP', 'ITCI', 'HOLX', 'HCN']: possibly delisted; no timezone found
+  750/1536
+$LSXMA: possibly delisted; no timezone found
+$K: possibly delisted; no price data found  (1d 2023-12-01 -> 2026-12-15)
+$MICRD: possibly delisted; no timezone found
+$MMC: possibly delisted; no timezone found
+$MAG: possibly delisted; no timezone found
+$LSXMK: possibly delisted; no timezone found
+$MASI: possibly delisted; no price data found  (1d 2023-12-01 -> 2026-12-15)
+$JNPR: possibly delisted; no timezone found
 
 8 Failed downloads:
-['HES', 'HOLX', 'EQC', 'ETRN', 'HONAV']: possibly delisted; no timezone found
-['FI', 'IBDQ', 'HIYS']: possibly delisted; no price data found  (1d 2023-12-01 -> 2026-12-15)
-  300/653
-$MMC: possibly delisted; no timezone found
-$LSXMK: possibly delisted; no timezone found
-$LSXMA: possibly delisted; no timezone found
+['LSXMA', 'MICRD', 'MMC', 'MAG', 'LSXMK', 'JNPR']: possibly delisted; no timezone found
+['K', 'MASI']: possibly delisted; no price data found  (1d 2023-12-01 -> 2026-12-15)
+  900/1536
+$NSA: possibly delisted; no timezone found
+$PETRY: possibly delisted; no timezone found
+$NYCB: possibly delisted; no timezone found
+$NGD: possibly delisted; no price data found  (1d 2023-12-01 -> 2026-12-15)
 $MRO: possibly delisted; no timezone found
-$IRBT: possibly delisted; no price data found  (1d 2023-12-01 -> 2026-12-15)
-$K: possibly delisted; no price data found  (1d 2023-12-01 -> 2026-12-15)
-$INST: possibly delisted; no timezone found
+$NS: possibly delisted; no timezone found
 
-7 Failed downloads:
-['MMC', 'LSXMK', 'LSXMA', 'MRO', 'INST']: possibly delisted; no timezone found
-['IRBT', 'K']: possibly delisted; no price data found  (1d 2023-12-01 -> 2026-12-15)
-  450/653
+6 Failed downloads:
+['NSA', 'PETRY', 'NYCB', 'MRO', 'NS']: possibly delisted; no timezone found
+['NGD']: possibly delisted; no price data found  (1d 2023-12-01 -> 2026-12-15)
+  1050/1536
+$PSTG: possibly delisted; no price data found  (1d 2023-12-01 -> 2026-12-15)
+$PYCR: possibly delisted; no timezone found
+$PPBI: possibly delisted; no timezone found
+$PXD: possibly delisted; no timezone found
+$SEE: possibly delisted; no price data found  (1d 2023-12-01 -> 2026-12-15)
+
+5 Failed downloads:
+['PSTG', 'SEE']: possibly delisted; no price data found  (1d 2023-12-01 -> 2026-12-15)
+['PYCR', 'PPBI', 'PXD']: possibly delisted; no timezone found
+  1200/1536
+$SKX: possibly delisted; no timezone found
+$TCYMY: possibly delisted; no timezone found
+$TPH: possibly delisted; no price data found  (1d 2023-12-01 -> 2026-12-15)
+$TMHC: possibly delisted; no price data found  (1d 2023-12-01 -> 2026-12-15)
 $SPYB: possibly delisted; no timezone found
+$SOHO: possibly delisted; no timezone found
+$SNV: possibly delisted; no price data found  (1d 2023-12-01 -> 2026-12-15)
 $SSBK: possibly delisted; no timezone found
+$SQ: possibly delisted; no timezone found
+$SWTX: possibly delisted; no timezone found
+$SNRE: possibly delisted; no timezone found
+$SMCYY: possibly delisted; no timezone found
+$SNREY: possibly delisted; no timezone found
+$THR: possibly delisted; no price data found  (1d 2023-12-01 -> 2026-12-15)
+$TCNNF: possibly delisted; no timezone found
 
-2 Failed downloads:
-['SPYB', 'SSBK']: possibly delisted; no timezone found
-  600/653
+15 Failed downloads:
+['SKX', 'TCYMY', 'SPYB', 'SOHO', 'SSBK', 'SQ', 'SWTX', 'SNRE', 'SMCYY', 'SNREY', 'TCNNF']: possibly delisted; no timezone found
+['TPH', 'TMHC', 'SNV', 'THR']: possibly delisted; no price data found  (1d 2023-12-01 -> 2026-12-15)
+  1350/1536
+$UHALB: possibly delisted; no timezone found
+$VRE: possibly delisted; no timezone found
+$USOU: possibly delisted; no timezone found
+$VMW: possibly delisted; no timezone found
 $WBA: possibly delisted; no timezone found
+$WNRP: possibly delisted; no timezone found
+$TPX: possibly delisted; no timezone found
+$UHID: possibly delisted; no timezone found
 
-1 Failed download:
-['WBA']: possibly delisted; no timezone found
-  750/653
-price series kept: 615 days: 762
-exit=1 finished Tue Dec 15 17:03:07 UTC 2026
+8 Failed downloads:
+['UHALB', 'VRE', 'USOU', 'VMW', 'WBA', 'WNRP', 'TPX', 'UHID']: possibly delisted; no timezone found
+  1500/1536
+$X: possibly delisted; no timezone found
+$WY-Z: possibly delisted; no timezone found
+$XMEX: possibly delisted; no timezone found
+$ZOOM: possibly delisted; no timezone found
+
+4 Failed downloads:
+['X', 'WY-Z', 'XMEX', 'ZOOM']: possibly delisted; no timezone found
+  1650/1536
+price series kept: 1406 days: 762
+===== rank =====
+AIPAC-funded sitting members: 399 of 539
+trade rows: 14556, matched to a sitting member: 95%
+price series: 1406
+copied buys simulated: 4620 from 70 members
+
+members with >= 8 copyable buys: 45
+
+TOP 50 (full period):
+                               name chamber        party    n  avg_ret  avg_excess    win      t  aipac_total
+bioguide                                                                                                     
+W000797    Debbie Wasserman Schultz   house     Democrat    8    0.793       0.614  0.500  1.083        29994
+F000485                 Clay Fuller   house   Republican  356    0.391       0.174  0.553  5.348        15000
+P000197                Nancy Pelosi   house     Democrat   20    0.209       0.128  0.300  1.092        11712
+K000398         Thomas H. Kean, Jr.   house   Republican   65    0.213       0.093  0.492  1.510        17494
+L000566             Robert E. Latta   house   Republican   15    0.261       0.114  0.867  3.638        22894
+C001047        Shelley Moore Capito  senate   Republican   24    0.273       0.084  0.458  0.808         9994
+W000802          Sheldon Whitehouse  senate     Democrat   14    0.278       0.091  0.500  0.846        11700
+K000383          Angus S. King, Jr.  senate  Independent   24    0.147       0.066  0.375  0.693         5000
+J000310               Julie Johnson   house     Democrat  101    0.070       0.043  0.396  2.563         5000
+T000490             David J. Taylor   house   Republican  122    0.072       0.041  0.582  2.923        19994
+S000250               Pete Sessions   house   Republican    9    0.527       0.064  0.444  0.672        27894
+B001319            Katie Boyd Britt  senate   Republican   12    0.052       0.050  0.417  1.433         5000
+N000189                Dan Newhouse   house   Republican   53    0.107       0.022  0.509  0.299        16994
+H001096          Harriet M. Hageman   house   Republican   52   -0.005       0.017  0.365  1.852        13994
+C001108                 James Comer   house   Republican   24    0.179       0.017  0.375  0.191        15894
+L000595                Julia Letlow   house   Republican  114    0.015       0.006  0.254  0.295        24994
+D000032               Byron Donalds   house   Republican   40    0.112       0.006  0.400  0.096        10000
+C001123   Gilbert Ray Cisneros, Jr.   house     Democrat  838    0.032       0.000  0.425  0.007         9994
+T000486              Ritchie Torres   house     Democrat   61    0.031      -0.001  0.197 -0.041        30494
+M001208                 Lucy McBath   house     Democrat   60    0.096      -0.001  0.450 -0.047        27644
+W000798                 Tim Walberg   house   Republican   13   -0.071      -0.005  0.385 -0.098        29994
+J000307                  John James   house   Republican  111    0.003      -0.005  0.423 -0.899        10000
+L000601               Greg Landsman   house     Democrat   33   -0.010      -0.011  0.182 -0.646        19994
+M001136             Lisa C. McClain   house   Republican  614    0.000      -0.010  0.143 -1.547        29994
+R000619            Michael A. Rulli   house   Republican   14   -0.064      -0.019  0.143 -0.736        24994
+K000375          William R. Keating   house     Democrat   15    0.276      -0.019  0.333 -0.160        19994
+B001236                John Boozman  senate   Republican  212    0.049      -0.016  0.401 -1.112         7900
+W000821             Bruce Westerman   house   Republican   97    0.079      -0.019  0.351 -1.832        27894
+G000583             Josh Gottheimer   house     Democrat  298    0.050      -0.019  0.366 -1.047        93624
+S001229            Jefferson Shreve   house   Republican  185    0.035      -0.020  0.292 -2.425        14994
+S000168        Maria Elvira Salazar   house   Republican   61    0.007      -0.026  0.328 -1.149        29994
+F000472              Scott Franklin   house   Republican   52    0.070      -0.027  0.404 -0.934        24994
+M001240         Addison P. McDowell   house   Republican   42    0.270      -0.031  0.429 -0.611        19994
+F000450               Virginia Foxx   house   Republican   49    0.116      -0.034  0.347 -0.999        27894
+J000309         Jonathan L. Jackson   house     Democrat   67    0.014      -0.043  0.343 -1.465        12900
+M001236                   Tim Moore   house   Republican   61   -0.012      -0.047  0.311 -1.264        14994
+M001217             Jared Moskowitz   house     Democrat  178    0.121      -0.055  0.371 -2.069        34994
+B001327    Robert P. Bresnahan, Jr.   house   Republican  211    0.104      -0.058  0.303 -1.880         9994
+L000597               Laurel M. Lee   house   Republican    8    0.016      -0.125  0.500 -0.794        24994
+M001205             Carol D. Miller   house   Republican   10    0.160      -0.114  0.200 -2.356        27094
+T000493                Mark Tedford   house   Republican   52    0.303      -0.074  0.346 -1.442         5000
+L000560                 Rick Larsen   house     Democrat   24    0.030      -0.090  0.417 -1.678        30000
+W000816              Roger Williams   house   Republican   11   -0.022      -0.197  0.364 -1.244        27094
+A000372               Rick W. Allen   house   Republican   20   -0.085      -0.194  0.100 -4.160        15994
+M001232       April McClain Delaney   house     Democrat  104   -0.035      -0.146  0.221 -6.557        14994
+
+avg excess per copied trade: all AIPAC-funded members +0.39% | top 50 +0.23% (in-sample, looks better by construction)
+
+OUT-OF-SAMPLE (ranked on filings to 2025-06-30, judged on filings after):
+  top 50 copies: n=1563, avg return +1.92%, avg excess vs SPY +0.02%, beat SPY 43%
+  everyone else: n=1063, avg return +1.22%, avg excess vs SPY -0.22%, beat SPY 22%
+  top 50: invested $7,815 -> $7,965 copying vs $7,964 if each $5 went into SPY instead
+  rest: invested $5,315 -> $5,380 copying vs $5,392 if each $5 went into SPY instead
+
+wrote data/follow.json with 45 members (top 50 + Pelosi until she leaves office)
+exit=0 finished Tue Dec 15 17:08:42 UTC 2026

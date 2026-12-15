@@ -1,0 +1,330 @@
+===== 20024458 (1 rows parsed) =====
+                                                                                                                                  Filing ID #20024458
+
+                             P                             T                                             R
+               Clerk of the House of Representatives • Legislative Resource Center • 135 Cannon Building • Washington, DC 20515
+
+
+F          I
+Name:                   Hon. Richard W. Allen
+Status:                 Member
+State/District: GA12
+
+
+T
+ID          Owner Asset                                           Transaction Date                 Notification Amount                     Cap.
+                                                                  Type                             Date                                    Gains >
+                                                                                                                                           $200?
+
+            SP           BlackRock, Inc. Common Stock (BLK) S                       01/17/2024 02/05/2024             $50,001 -
+                         [ST]                                                                                         $100,000
+                         F     S     : New
+                         S          O : R.W. Allen & Associates, Inc.
+
+
+                         US Treasury Bill 912797GD3 [GS]          S                 01/11/2024 02/05/2024             $15,001 -
+                                                                                                                      $50,000
+                         F     S     : New
+                         S          O : SCH1
+
+
+                         US Treasury Bill 912797LL9 [GS]          S                 01/11/2024 02/05/2024             $50,001 -
+                                                                                                                      $100,000
+                         F     S     : New
+                         S          O : SCH1
+
+* For the complete list of asset type abbreviations, please visit https://fd.house.gov/reference/asset-type-codes.aspx.
+
+
+I                        V            D
+     R.W. Allen & Associates, Inc. (Owner: SP)
+     L        : US
+     SCH1
+     L           : US
+
+
+
+I              P             O
+     Yes       No
+C                               S
+    I CERTIFY that the statements I have made on the attached Periodic Transaction Report are true, complete, and correct to the best of
+my knowledge and belief. Further, I CERTIFY that I have disclosed all transactions as required by the STOCK Act.
+
+Digitally Signed: Hon. Richard W. Allen , 02/16/2024
+
+PARSED: [{'ticker': 'BLK', 'asset': 'ST', 'type': 'sell', 'put': False, 'traded': '2024-01-17', 'amount': '$50,001+'}]
+
+===== 20024277 (4 rows parsed) =====
+                                                                                                                                  Filing ID #20024277
+
+                           P                               T                                             R
+              Clerk of the House of Representatives • Legislative Resource Center • 135 Cannon Building • Washington, DC 20515
+
+
+F         I
+Name:                Hon. Richard W. Allen
+Status:              Member
+State/District: GA12
+
+
+T
+ID         Owner Asset                                            Transaction Date                 Notification Amount                     Cap.
+                                                                  Type                             Date                                    Gains >
+                                                                                                                                           $200?
+
+           SP         Albemarle Corporation (ALB) [ST]            S                 12/21/2023 01/08/2024             $1,001 - $15,000
+
+                      F      S       : New
+                      S             O : R.W. Allen & Associates, Inc.
+
+
+           SP         Albemarle Corporation (ALB) [ST]            S                 12/21/2023 01/08/2024             $1,001 - $15,000
+
+                      F      S       : New
+                      S             O : LIVTR
+
+
+           SP         Charles Schwab Corporation (SCHW) P                           12/14/2023 01/08/2024             $50,001 -
+                      [ST]                                                                                            $100,000
+                      F      S       : New
+                      S             O : R.W. Allen & Associates, Inc.
+
+
+           SP         NextEra Energy, Inc. (NEE) [ST]             S                 12/21/2023 01/08/2024             $15,001 -
+                                                                                                                      $50,000
+                      F      S       : New
+                      S             O : R.W. Allen & Associates, Inc.
+
+* For the complete list of asset type abbreviations, please visit https://fd.house.gov/reference/asset-type-codes.aspx.
+
+
+A         C            D
+     LIVTR (Owner: SP)
+     L       : US
+     R.W. Allen & Associates, Inc. (Owner: SP)
+     L        : US
+I           P            O
+    Yes     No
+
+
+C                               S
+    I CERTIFY that the statements I have made on the attached Periodic Transaction Report are true, complete, and correct to the best of
+my knowledge and belief. Further, I CERTIFY that I have disclosed all transactions as required by the STOCK Act.
+
+Digitally Signed: Hon. Richard W. Allen , 01/11/2024
+
+PARSED: [{'ticker': 'ALB', 'asset': 'ST', 'type': 'sell', 'put': False, 'traded': '2023-12-21', 'amount': '$1,001-$15,000'}, {'ticker': 'ALB', 'asset': 'ST', 'type': 'sell', 'put': False, 'traded': '2023-12-21', 'amount': '$1,001-$15,000'}, {'ticker': 'SCHW', 'asset': 'ST', 'type': 'buy', 'put': False, 'traded': '2023-12-14', 'amount': '$50,001+'}, {'ticker': 'NEE', 'asset': 'ST', 'type': 'sell', 'put': False, 'traded': '2023-12-21', 'amount': '$15,001+'}]
+
+===== 20025031 (1 rows parsed) =====
+                                                                                                                                  Filing ID #20025031
+
+                             P                             T                                             R
+              Clerk of the House of Representatives • Legislative Resource Center • B81 Cannon Building • Washington, DC 20515
+
+
+F         I
+Name:                   Hon. Richard W. Allen
+Status:                 Member
+State/District: GA12
+
+
+T
+ID         Owner Asset                                            Transaction Date                  Notification Amount                    Cap.
+                                                                  Type                              Date                                   Gains >
+                                                                                                                                           $200?
+
+           SP            Ameriprise Financial, Inc. Common        P                 04/09/2024 05/09/2024             $50,001 -
+                         Stock (AMP) [ST]                                                                             $100,000
+                         F     S     : New
+                         S          O : R.W. Allen & Associates, Inc. > RWA&A - Securities
+
+
+           SP            US Treasury Bill DUE 09/15/25            P                 04/23/2024 05/09/2024             $15,001 -
+                         (91282CFK2) [GS]                                                                             $50,000
+                         F     S     : New
+                         S          O : LIVTR
+
+
+                         US Treasury Bill Due 3/20/2025           P                 04/02/2024 05/09/2024             $1,001 - $15,000
+                         (912797KJ5) [GS]
+                         F     S     : New
+                         S          O : SCH1
+
+* For the complete list of asset type abbreviations, please visit https://fd.house.gov/reference/asset-type-codes.aspx.
+
+
+I                        V            D
+     LIVTR (Owner: SP)
+     L       : US
+     R.W. Allen & Associates, Inc. (Owner: SP)
+     L        : US
+     R.W. Allen & Associates, Inc. ⇒ RWA&A - Securities (100% Interest) (Owner: SP)
+     L        : Augusta/ Richmond, GA, US
+     SCH1
+     L           : US
+I           P            O
+    Yes     No
+
+
+C                               S
+    I CERTIFY that the statements I have made on the attached Periodic Transaction Report are true, complete, and correct to the best of
+my knowledge and belief. Further, I CERTIFY that I have disclosed all transactions as required by the STOCK Act.
+
+Digitally Signed: Hon. Richard W. Allen , 05/14/2024
+
+PARSED: [{'ticker': 'AMP', 'asset': 'ST', 'type': 'buy', 'put': False, 'traded': '2024-04-09', 'amount': '$50,001+'}]
+
+===== 20025601 (2 rows parsed) =====
+                                                                                                                                  Filing ID #20025601
+
+                           P                               T                                             R
+               Clerk of the House of Representatives • Legislative Resource Center • B81 Cannon Building • Washington, DC 20515
+
+
+F          I
+Name:                 Hon. Richard W. Allen
+Status:               Member
+State/District: GA12
+
+
+T
+ID         Owner Asset                                            Transaction Date                 Notification Amount                     Cap.
+                                                                  Type                             Date                                    Gains >
+                                                                                                                                           $200?
+
+           SP          AutoZone, Inc. Common Stock (AZO) P                          07/16/2024 08/06/2024             $15,001 -
+                       [ST]                                                                                           $50,000
+                       F      S      : New
+                       S            O : LIVTR
+
+
+           SP          Johnson & Johnson Common Stock             S                 07/16/2024 08/06/2024             $15,001 -
+                       (JNJ) [ST]                                                                                     $50,000
+                       F      S      : New
+                       S            O : LIVTR
+
+* For the complete list of asset type abbreviations, please visit https://fd.house.gov/reference/asset-type-codes.aspx.
+
+
+I                      V               D
+
+     LIVTR (Owner: SP)
+     L       : US
+
+
+
+I               P           O
+     Yes        No
+
+
+C                                  S
+    I CERTIFY that the statements I have made on the attached Periodic Transaction Report are true, complete, and correct to the best of
+my knowledge and belief. Further, I CERTIFY that I have disclosed all transactions as required by the STOCK Act.
+
+Digitally Signed: Hon. Richard W. Allen , 08/08/2024
+
+PARSED: [{'ticker': 'AZO', 'asset': 'ST', 'type': 'buy', 'put': False, 'traded': '2024-07-16', 'amount': '$15,001+'}, {'ticker': 'JNJ', 'asset': 'ST', 'type': 'sell', 'put': False, 'traded': '2024-07-16', 'amount': '$15,001+'}]
+
+===== 20025875 (1 rows parsed) =====
+                                                                                                                               Filing ID #20025875
+
+                              P                            T                                             R
+               Clerk of the House of Representatives • Legislative Resource Center • B81 Cannon Building • Washington, DC 20515
+
+
+F          I
+Name:                    Hon. Richard W. Allen
+Status:                  Member
+State/District: GA12
+
+
+T
+ID         Owner Asset                                            Transaction Date                 Notification Amount                   Cap.
+                                                                  Type                             Date                                  Gains >
+                                                                                                                                         $200?
+
+           SP             Deere & Company Common Stock            S                 08/14/2024 09/18/2024             $1,001 - $15,000
+                          (DE) [ST]
+                          F     S     : New
+                          S          O : LIVTR
+
+
+                          US Treasury Bill 912797HP5 [GS]         S                 08/26/2024 09/18/2024             $50,001 -
+                                                                                                                      $100,000
+                          F     S     : New
+                          S          O : SCH1
+
+* For the complete list of asset type abbreviations, please visit https://fd.house.gov/reference/asset-type-codes.aspx.
+
+
+I                         V              D
+
+     LIVTR (Owner: SP)
+     L       : US
+     SCH1
+     L            : US
+
+
+
+I               P             O
+     Yes        No
+
+
+C                                    S
+    I CERTIFY that the statements I have made on the attached Periodic Transaction Report are true, complete, and correct to the best of
+my knowledge and belief. Further, I CERTIFY that I have disclosed all transactions as required by the STOCK Act.
+
+Digitally Signed: Hon. Richard W. Allen , 09/20/2024
+
+PARSED: [{'ticker': 'DE', 'asset': 'ST', 'type': 'sell', 'put': False, 'traded': '2024-08-14', 'amount': '$1,001-$15,000'}]
+
+===== 20025287 (2 rows parsed) =====
+                                                                                                                                  Filing ID #20025287
+
+                           P                               T                                             R
+               Clerk of the House of Representatives • Legislative Resource Center • B81 Cannon Building • Washington, DC 20515
+
+
+F          I
+Name:                 Hon. Richard W. Allen
+Status:               Member
+State/District: GA12
+
+
+T
+ID         Owner Asset                                            Transaction Date                 Notification Amount                     Cap.
+                                                                  Type                             Date                                    Gains >
+                                                                                                                                           $200?
+
+           SP          Cintas Corporation - Common Stock          P                 05/20/2024 06/07/2024             $1,001 - $15,000
+                       (CTAS) [ST]
+                       F      S      : New
+                       S            O : R.W. Allen & Associates, Inc.
+
+
+           SP          Starbucks Corporation - Common             S                 05/20/2024 06/07/2024             $15,001 -
+                       Stock (SBUX) [ST]                                                                              $50,000
+                       F      S      : New
+                       S            O : R.W. Allen & Associates, Inc.
+
+* For the complete list of asset type abbreviations, please visit https://fd.house.gov/reference/asset-type-codes.aspx.
+
+
+I                      V               D
+
+     R.W. Allen & Associates, Inc. (Owner: SP)
+     L        : US
+
+
+
+I               P           O
+     Yes        No
+
+
+C                                  S
+    I CERTIFY that the statements I have made on the attached Periodic Transaction Report are true, complete, and correct to the best of
+my knowledge and belief. Further, I CERTIFY that I have disclosed all transactions as required by the STOCK Act.
+
+Digitally Signed: Hon. Richard W. Allen , 06/21/2024
+
+PARSED: [{'ticker': 'CTAS', 'asset': 'ST', 'type': 'buy', 'put': False, 'traded': '2024-05-20', 'amount': '$1,001-$15,000'}, {'ticker': 'SBUX', 'asset': 'ST', 'type': 'sell', 'put': False, 'traded': '2024-05-20', 'amount': '$15,001+'}]
