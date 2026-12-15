@@ -240,6 +240,7 @@ def main():
     except Exception as e:
         status["error"] = f"{type(e).__name__}: {e}"
         say("ERROR " + status["error"]); traceback.print_exc()
+        status["trace"] = traceback.format_exc()[-3000:]
     status["log"] = (load("status.json", {}).get("log", []) + LOG)[-200:]
     status["queue"] = queue
     save("portfolio.json", port); save("trades.json", trades); save("seen.json", seen); save("queue.json", queue); save("status.json", status)
