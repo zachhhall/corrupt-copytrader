@@ -17,22 +17,40 @@ def index(year):
                         "filed": datetime.datetime.strptime(g("FilingDate"), "%m/%d/%Y").date().isoformat()})
     return out
 
+ANCHOR = re.compile(r"(?<![A-Za-z])(P|S \(partial\)|S|E)\s+(\d{1,2}/\d{1,2}/\d{4})\s+(\d{1,2}/\d{1,2}/\d{4})\s+(\$[\d,]+|Over|Spouse/DC)")
+TICK = re.compile(r"\(([A-Z][A-Z0-9.\-/]{0,7})\)")
+ATYPE = re.compile(r"\[([A-Z]{2})\]")
+SAMPLES = []
+
 def parse_pdf(meta):
     r = get(f"{BASE}/ptr-pdfs/{meta['year']}/{meta['doc']}.pdf")
     if r.status_code != 200: return meta, None, "http %d" % r.status_code
     with tempfile.NamedTemporaryFile(suffix=".pdf") as f:
         f.write(r.content); f.flush()
-        txt = subprocess.run(["pdftotext", f.name, "-"], capture_output=True, text=True).stdout
-    txt = re.sub(r"\s+", " ", txt.replace("\x00", ""))
-    if meta.get("debug"): print("DEBUG TEXT", meta["doc"], txt[:1500])
-    if len(txt) < 200: return meta, [], "no text (scanned)"
+        txt = subprocess.run(["pdftotext", "-layout", f.name, "-"], capture_output=True, text=True).stdout.replace("\x00", "")
+    if len(txt.strip()) < 200: return meta, [], "no text (scanned)"
+    lines = txt.splitlines()
+    anchors = [(i, m) for i, l in enumerate(lines) for m in [ANCHOR.search(l)] if m]
     rows = []
-    for mt in ROW.finditer(txt):
-        after = txt[mt.end(): mt.end() + 400]
-        put = bool(re.search(r"\bput", after[:300], re.I)) and mt.group(2) == "OP"
-        typ = {"P": "buy", "S": "sell", "S (partial)": "sell", "E": "exchange"}[mt.group(3)]
-        rows.append({"ticker": mt.group(1).replace("/", "."), "asset": mt.group(2), "type": typ, "put": put,
-                     "traded": datetime.datetime.strptime(mt.group(4), "%m/%d/%Y").date().isoformat(), "amount": mt.group(6).replace(" ", "")})
+    for k, (i, m) in enumerate(anchors):
+        prev_end = anchors[k - 1][0] + 1 if k else 0
+        nxt = anchors[k + 1][0] if k + 1 < len(anchors) else len(lines)
+        # the asset text can start a line or two above the anchor line and wrap below it
+        lo = max(prev_end, i - 2)
+        block = " ".join(lines[lo:min(nxt, i + 4)])
+        here = " ".join(lines[i:min(nxt, i + 4)])
+        tk = TICK.search(here) or TICK.search(block)
+        at = ATYPE.search(here) or ATYPE.search(block)
+        if not tk or not at or at.group(1) not in ("ST", "OP"): continue
+        desc = " ".join(lines[i:nxt])
+        typ = {"P": "buy", "S": "sell", "S (partial)": "sell", "E": "exchange"}[m.group(1)]
+        amt = re.search(r"(\$[\d,]+)\s*-?\s*(\$[\d,]+)?", lines[i][m.start(4):])
+        rows.append({"ticker": tk.group(1).replace("/", "."), "asset": at.group(1), "type": typ,
+                     "put": at.group(1) == "OP" and bool(re.search(r"\bput", desc, re.I)),
+                     "traded": datetime.datetime.strptime(m.group(2), "%m/%d/%Y").date().isoformat(),
+                     "amount": (amt.group(1) + ("-" + amt.group(2) if amt and amt.group(2) else "+")) if amt else m.group(4)})
+    if ("[ST]" in txt or "[OP]" in txt) and len(SAMPLES) < 6:
+        SAMPLES.append(f"===== {meta['doc']} ({len(rows)} rows parsed) =====\n" + txt[:6000] + "\nPARSED: " + str(rows[:12]))
     return meta, rows, "ok"
 
 def main():
@@ -40,7 +58,6 @@ def main():
     metas = []
     for y in range(2024, this_year + 1):
         ix = index(y); print(f"{y}: {len(ix)} PTR filings"); metas += ix
-    for m in metas[-3:]: m["debug"] = True
     import os
     if os.getenv("HOUSE_LIMIT"): metas = metas[-int(os.getenv("HOUSE_LIMIT")):]
     out, stats = [], {}
@@ -54,3 +71,7 @@ def main():
     with open(path("house_trades.csv"), "w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=list(out[0])); w.writeheader(); w.writerows(out)
     print("filings by status:", stats); print("house trades:", len(out))
+    os.makedirs(path("samples"), exist_ok=True)
+    open(path("samples/house_samples.txt"), "w").write("\n\n".join(SAMPLES))
+    df = __import__("pandas").DataFrame(out)
+    print(df.groupby(["asset", "type"]).size().to_string())

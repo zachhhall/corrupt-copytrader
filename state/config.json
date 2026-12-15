@@ -1,0 +1,7 @@
+{
+ "enabled": true,
+ "mode": "sim",
+ "per_trade_usd": 5.0,
+ "sim_start_cash": 100.0,
+ "copy_options_as_stock": true
+}

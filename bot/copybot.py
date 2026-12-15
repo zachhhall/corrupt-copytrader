@@ -1,0 +1,250 @@
+"""
+corrupt-copytrader bot - runs on GitHub Actions on a schedule (no computer needed).
+
+Each run:
+  1. reads state/config.json (enabled? sim or live? $ per trade)
+  2. looks for NEW House + Senate trade filings by the members in data/follow.json
+  3. member bought a stock (or a call option)  -> buy $5 of that stock
+     member sold a stock we copied from them   -> sell the shares we bought because of them
+  4. trades found outside market hours wait in a queue and fill at the next run during market hours
+  5. writes state/portfolio.json, state/trades.json, state/status.json (the Mac app reads these)
+
+SIM mode trades a $100 paper account at live prices. LIVE mode sends real orders to Public using the
+PUBLIC_API_SECRET repository secret (never stored in the repo).
+"""
+import json, os, re, sys, time, uuid, datetime as dt, traceback
+from zoneinfo import ZoneInfo
+import pandas as pd
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, ROOT)
+from research import house, senate
+from research.common import get
+
+ST = os.path.join(ROOT, "state")
+ET = ZoneInfo("America/New_York")
+NOW = dt.datetime.now(dt.timezone.utc)
+LOG = []
+
+
+def say(msg):
+    line = NOW.astimezone(ET).strftime("%Y-%m-%d %H:%M ET") + "  " + msg
+    print(line, flush=True); LOG.append(line)
+
+
+def load(name, default):
+    try:
+        with open(os.path.join(ST, name)) as f: return json.load(f)
+    except Exception: return default
+
+
+def save(name, obj):
+    with open(os.path.join(ST, name), "w") as f: json.dump(obj, f, indent=1, default=str)
+
+
+def market_open():
+    t = NOW.astimezone(ET)
+    return t.weekday() < 5 and dt.time(9, 35) <= t.time() <= dt.time(15, 55)
+
+
+# ----------------------------------------------------------------------------- prices
+def last_prices(tickers):
+    import yfinance as yf
+    tickers = sorted(set(tickers))
+    if not tickers: return {}
+    out = {}
+    d = yf.download([t.replace(".", "-") for t in tickers], period="5d", interval="1m" if market_open() else "1d",
+                    progress=False, auto_adjust=False, threads=True)["Close"]
+    if isinstance(d, pd.Series): d = d.to_frame(tickers[0].replace(".", "-"))
+    for t in tickers:
+        col = t.replace(".", "-")
+        if col in d.columns:
+            s = d[col].dropna()
+            if len(s): out[t] = float(s.iloc[-1])
+    return out
+
+
+# ----------------------------------------------------------------------------- filings
+def followed():
+    f = load("../data/follow.json", {"members": []})
+    mem = pd.read_csv(os.path.join(ROOT, "data", "members.csv"), dtype={"district": str})
+    ids = {m["bioguide"] for m in f["members"]}
+    return mem[mem.bioguide.isin(ids)].copy()
+
+
+def house_key(row):
+    d = str(row.district).replace(".0", "")
+    d = int(d) if d not in ("", "nan") else 0
+    keys = {f"{row.state}{d:02d}"}
+    if d in (0, 1): keys |= {f"{row.state}AL", f"{row.state}00"}
+    return keys
+
+
+def new_filings(seen, fol):
+    """Return list of (filing_meta, trades) for unseen filings by followed members."""
+    out = []
+    hmap = {}
+    for _, r in fol[fol.chamber == "house"].iterrows():
+        for k in house_key(r): hmap[k] = (r.bioguide, r["name"])
+    years = {NOW.year} | ({NOW.year - 1} if NOW.month == 1 else set())
+    for y in sorted(years):
+        for m in house.index(y):
+            key = "H" + m["doc"]
+            if key in seen: continue
+            seen[key] = str(NOW.date())
+            who = hmap.get(m["statedst"].upper())
+            if not who: continue
+            if seen.get("_init") is None: continue
+            meta, rows, st = house.parse_pdf(m)
+            out.append(({"chamber": "house", "doc": m["doc"], "filed": m["filed"], "bioguide": who[0], "member": who[1], "status": st}, rows or []))
+    sen = fol[fol.chamber == "senate"]
+
+    def norm(x): return re.sub(r"[^a-z]", "", str(x).lower())
+    start = (NOW - dt.timedelta(days=10)).strftime("%m/%d/%Y 00:00:00")
+    for rep in senate.reports(start):
+        first, last, office, linkhtml, filed = rep[:5]
+        m = re.search(r'href="([^"]+)"', linkhtml)
+        if not m: continue
+        key = "S" + m.group(1)
+        if key in seen: continue
+        seen[key] = str(NOW.date())
+        c = sen[sen["last"].map(norm) == norm(last)]
+        if len(c) > 1:
+            c = c[(c["first"].map(norm) == norm(first)) | (c["nickname"].fillna("").map(norm) == norm(first))]
+        if not len(c) or seen.get("_init") is None: continue
+        if "/ptr/" not in m.group(1):
+            say(f"Paper filing by {c['name'].iloc[0]} can't be read automatically - skipped"); continue
+        rows = senate.parse(m.group(1))
+        fd = dt.datetime.strptime(filed, "%m/%d/%Y").date().isoformat()
+        out.append(({"chamber": "senate", "doc": m.group(1), "filed": fd, "bioguide": c.bioguide.iloc[0], "member": c["name"].iloc[0], "status": "ok"}, rows))
+    return out
+
+
+# ----------------------------------------------------------------------------- broker (live)
+class Public:
+    def __init__(self):
+        from public_api_sdk import PublicApiClient, PublicApiClientConfiguration, ApiKeyAuthConfig
+        sec = os.environ["PUBLIC_API_SECRET"]
+        c = PublicApiClient(ApiKeyAuthConfig(api_secret_key=sec, validity_minutes=60), PublicApiClientConfiguration())
+        accts = c.get_accounts().accounts
+        brk = [a for a in accts if str(getattr(a.account_type, "value", a.account_type)) == "BROKERAGE"]
+        self.acct = (brk or accts)[0].account_id
+        self.c = PublicApiClient(ApiKeyAuthConfig(api_secret_key=sec, validity_minutes=60),
+                                 PublicApiClientConfiguration(default_account_number=self.acct))
+
+    def cash(self):
+        p = self.c.get_portfolio(); bp = p.buying_power
+        return float(bp.cash_only_buying_power if bp.cash_only_buying_power is not None else bp.buying_power or 0)
+
+    def order(self, ticker, buy, usd=None, qty=None):
+        from decimal import Decimal, ROUND_DOWN
+        from public_api_sdk import (OrderRequest, OrderInstrument, InstrumentType, OrderSide, OrderType,
+                                    OrderExpirationRequest, TimeInForce)
+        o = self.c.place_order(OrderRequest(
+            order_id=str(uuid.uuid4()), instrument=OrderInstrument(symbol=ticker, type=InstrumentType.EQUITY),
+            order_side=OrderSide.BUY if buy else OrderSide.SELL, order_type=OrderType.MARKET,
+            expiration=OrderExpirationRequest(time_in_force=TimeInForce.DAY),
+            amount=Decimal(f"{usd:.2f}") if usd else None,
+            quantity=Decimal(str(qty)).quantize(Decimal("0.00001"), rounding=ROUND_DOWN) if qty else None))
+        return str(o.order_id)
+
+
+# ----------------------------------------------------------------------------- main
+def main():
+    cfg = load("config.json", {})
+    status = {"last_run": NOW.isoformat(timespec="seconds"), "mode": cfg.get("mode", "sim"), "enabled": cfg.get("enabled", True),
+              "market_open": market_open(), "error": None}
+    port = load("portfolio.json", {"cash": cfg.get("sim_start_cash", 100.0), "positions": {}, "start_cash": cfg.get("sim_start_cash", 100.0)})
+    trades = load("trades.json", [])
+    seen = load("seen.json", {})
+    queue = load("queue.json", [])
+    live = cfg.get("mode") == "live"
+    per = float(cfg.get("per_trade_usd", 5.0))
+    try:
+        fol = followed()
+        status["following"] = len(fol)
+        first_run = seen.get("_init") is None
+        found = new_filings(seen, fol)
+        if first_run:
+            seen["_init"] = str(NOW.date())
+            say(f"First run: recorded {len(seen) - 1} existing filings as already seen. Watching {len(fol)} members for NEW filings.")
+        for meta, rows in found:
+            buys = [r for r in rows if r["type"] == "buy" and not r.get("put") and (r["asset"] == "ST" or cfg.get("copy_options_as_stock", True))]
+            sells = [r for r in rows if r["type"] == "sell"]
+            say(f"New {meta['chamber']} filing by {meta['member']} ({meta['filed']}): {len(buys)} buys, {len(sells)} sells"
+                + ("" if meta["status"] == "ok" else f" [{meta['status']}]"))
+            for r in {x["ticker"]: x for x in buys}.values():
+                queue.append({"side": "BUY", "ticker": r["ticker"], "bioguide": meta["bioguide"], "member": meta["member"],
+                              "their_amount": r["amount"], "their_date": r["traded"], "filed": meta["filed"], "asset": r["asset"]})
+            for r in {x["ticker"]: x for x in sells}.values():
+                queue.append({"side": "SELL", "ticker": r["ticker"], "bioguide": meta["bioguide"], "member": meta["member"],
+                              "their_amount": r["amount"], "their_date": r["traded"], "filed": meta["filed"], "asset": r["asset"]})
+
+        if not cfg.get("enabled", True):
+            say(f"Bot is paused - {len(queue)} order(s) waiting")
+        elif queue and not market_open():
+            say(f"Market closed - {len(queue)} order(s) will fill at the next run during market hours")
+        elif queue:
+            broker = Public() if live else None
+            px = last_prices([q["ticker"] for q in queue])
+            keep = []
+            for q in queue:
+                t = q["ticker"]; p = px.get(t)
+                if p is None:
+                    say(f"No price for {t} - skipped (delisted or not a US stock)"); continue
+                pos = port["positions"].setdefault(t, {})
+                if q["side"] == "BUY":
+                    cash = broker.cash() if live else port["cash"]
+                    if cash < per:
+                        say(f"Not enough cash for {t} (${cash:.2f}) - skipped"); continue
+                    oid = broker.order(t, True, usd=per) if live else "sim"
+                    qty = per / p
+                    if not live: port["cash"] -= per
+                    lot = pos.setdefault(q["bioguide"], {"qty": 0.0, "cost": 0.0, "member": q["member"]})
+                    lot["qty"] += qty; lot["cost"] += per
+                    trades.append(dict(q, time=NOW.isoformat(timespec="seconds"), usd=per, qty=round(qty, 6), price=p,
+                                       mode="LIVE" if live else "SIM", order=oid))
+                    say(f"{'LIVE' if live else 'SIM'} BUY ${per:.2f} of {t} @ ${p:,.2f} - copying {q['member']}")
+                else:
+                    lot = pos.get(q["bioguide"])
+                    if not lot or lot["qty"] <= 0:
+                        continue      # we never copied this member into this stock
+                    qty = lot["qty"]
+                    oid = broker.order(t, False, qty=qty) if live else "sim"
+                    usd = qty * p
+                    if not live: port["cash"] += usd
+                    trades.append(dict(q, time=NOW.isoformat(timespec="seconds"), usd=round(usd, 2), qty=round(qty, 6), price=p,
+                                       mode="LIVE" if live else "SIM", order=oid, pnl=round(usd - lot["cost"], 2)))
+                    say(f"{'LIVE' if live else 'SIM'} SELL {t} (${usd:.2f}, P&L {usd - lot['cost']:+.2f}) - {q['member']} sold")
+                    del pos[q["bioguide"]]
+                if not pos: port["positions"].pop(t, None)
+                time.sleep(0.3)
+            queue = keep
+        # value the book
+        held = list(port["positions"])
+        px = last_prices(held) if held else {}
+        val = 0.0
+        for t, lots in port["positions"].items():
+            q = sum(l["qty"] for l in lots.values()); c = sum(l["cost"] for l in lots.values())
+            p = px.get(t)
+            for l in lots.values():
+                l["price"] = p; l["value"] = round(l["qty"] * p, 2) if p else None
+            val += q * p if p else c
+        port["invested_value"] = round(val, 2)
+        port["total_value"] = round(val + port["cash"], 2)
+        port["updated"] = NOW.isoformat(timespec="seconds")
+        if live:
+            try: status["public_cash"] = Public().cash()
+            except Exception as e: status["public_cash_error"] = str(e)[:200]
+        say(f"Done. {len(port['positions'])} positions, paper value ${port['total_value']:.2f}" if not live else "Done.")
+    except Exception as e:
+        status["error"] = f"{type(e).__name__}: {e}"
+        say("ERROR " + status["error"]); traceback.print_exc()
+    status["log"] = (load("status.json", {}).get("log", []) + LOG)[-200:]
+    status["queue"] = queue
+    save("portfolio.json", port); save("trades.json", trades); save("seen.json", seen); save("queue.json", queue); save("status.json", status)
+    if status["error"]: sys.exit(1)
+
+
+if __name__ == "__main__":
+    main()
