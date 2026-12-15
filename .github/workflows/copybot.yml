@@ -1,0 +1,36 @@
+name: copybot
+# Runs by itself on GitHub's servers - your computer can be off.
+on:
+  schedule:
+    - cron: "7 13-21 * * 1-5"   # hourly, about 8am-5pm New York time, weekdays
+    - cron: "37 3 * * *"        # once overnight to pick up late filings
+  push:
+    paths: ["jobs/bot.txt", "state/config.json"]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: { group: copybot, cancel-in-progress: false }
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11", cache: pip }
+      - name: Install
+        run: |
+          sudo apt-get update -q >/dev/null && sudo apt-get install -y -q poppler-utils >/dev/null
+          pip install -q -r requirements.txt publicdotcom-py
+      - name: Copy trades
+        env:
+          PUBLIC_API_SECRET: ${{ secrets.PUBLIC_API_SECRET }}
+        run: python -u bot/copybot.py
+      - name: Save state
+        if: always()
+        run: |
+          git config user.name "copytrader-bot"
+          git config user.email "copytrader-bot@users.noreply.github.com"
+          git add -A state
+          git commit -q -m "bot run $(date -u +%Y-%m-%dT%H:%MZ) [skip ci]" || exit 0
+          for i in 1 2 3; do git pull -q --rebase origin main && git push -q origin main && break; sleep 5; done

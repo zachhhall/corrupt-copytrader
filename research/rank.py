@@ -110,10 +110,10 @@ def main():
     print(f"copied buys simulated: {len(c)} from {c.bioguide.nunique()} members")
     s = score(c, members)
     elig = s[s.n >= MIN_TRADES]
-    top = elig.head(50)
+    top = elig[elig.score > 0].head(50)   # only members whose copied trades beat SPY
     pd.set_option("display.width", 200)
     print(f"\nmembers with >= {MIN_TRADES} copyable buys: {len(elig)}")
-    print("\nTOP 50 (full period):")
+    print(f"\nFOLLOW LIST: {len(top)} members with positive copy record (max 50):")
     print(top[["name", "chamber", "party", "n", "avg_ret", "avg_excess", "win", "t", "aipac_total"]].round(3).to_string())
     all_ex = c.excess.mean(); top_ex = c[c.bioguide.isin(top.index)].excess.mean()
     print(f"\navg excess per copied trade: all AIPAC-funded members {all_ex:+.2%} | top 50 {top_ex:+.2%} (in-sample, looks better by construction)")
