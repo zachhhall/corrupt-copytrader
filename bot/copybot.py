@@ -244,9 +244,6 @@ def main():
         port["invested_value"] = round(val, 2)
         port["total_value"] = round(val + port["cash"], 2)
         port["updated"] = NOW.isoformat(timespec="seconds")
-        if live:
-            try: status["public_cash"] = Public().cash()
-            except Exception as e: status["public_cash_error"] = str(e)[:200]
         say(f"Done. {len(port['positions'])} positions, paper value ${port['total_value']:.2f}" if not live else "Done.")
     except Exception as e:
         status["error"] = f"{type(e).__name__}: {e}"

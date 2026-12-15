@@ -47,6 +47,9 @@ td{padding:11px 8px;border-bottom:1px solid var(--bd);vertical-align:middle}tr:l
 .btn.pri{background:linear-gradient(135deg,var(--b1),#5b8cff);color:#fff;box-shadow:0 6px 20px rgba(124,92,255,.28)}
 .btn.ghost{background:var(--s2);color:var(--tx);border:1px solid var(--bd)}
 .btn:disabled{opacity:.5;cursor:wait}
+.mini{border:1px solid var(--bd2);background:var(--s2);color:var(--tx);font-size:12px;font-weight:600;padding:8px 12px;border-radius:9px;cursor:pointer;white-space:nowrap}.mini:hover{background:var(--s3)}
+.steps{margin:0 0 16px;padding-left:20px;color:var(--mu);line-height:1.7}.steps b,.steps code{color:var(--tx)}
+code{font-family:'JetBrains Mono',Menlo,monospace;background:var(--s2);border:1px solid var(--bd);border-radius:5px;padding:1px 5px;font-size:12px}
 .mem{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-top:1px solid var(--bd);font-size:13px}
 .mem:first-child{border-top:0}.mem .c{font-size:11px;color:var(--mu2);margin-left:6px;text-transform:capitalize}
 .pos{color:var(--up)}.neg{color:var(--dn)}
@@ -96,10 +99,10 @@ td{padding:11px 8px;border-bottom:1px solid var(--bd);vertical-align:middle}tr:l
 
   <div class="col">
     <section class="card">
-      <div class="ch"><h3>Controls</h3><span class="sub" id="busy"></span></div>
+      <div class="ch"><h3>Controls</h3><span class="sub">changes open GitHub in your browser</span></div>
       <div class="warn" id="livewarn">Live trading is on — real orders go to Public.</div>
-      <div class="row"><div><div class="t">Bot</div><div class="s">Copies new filings automatically</div></div><div class="switch" id="power"></div></div>
-      <div class="row"><div><div class="t">Mode</div><div class="s" id="modesub">Paper $100, $5 per copy</div></div><div class="seg"><button id="m-sim">Simulation</button><button id="m-live">Live</button></div></div>
+      <div class="row"><div><div class="t">Bot</div><div class="s" id="botsub">—</div></div><button class="mini" id="b-power">—</button></div>
+      <div class="row"><div><div class="t">Mode</div><div class="s" id="modesub">—</div></div><button class="mini" id="b-mode">—</button></div>
       <button class="btn pri" id="runnow">Check for new filings now</button>
       <div class="err" id="err"></div>
     </section>
@@ -118,27 +121,10 @@ td{padding:11px 8px;border-bottom:1px solid var(--bd);vertical-align:middle}tr:l
   </div>
 </main>
 
-<div class="ov" id="setup"><div class="box">
-  <h2>Connect to your bot</h2>
-  <p>The bot runs on GitHub. This app needs a GitHub token that can read and update <b>only</b> the corrupt-copytrader repository.</p>
-  <ol>
-    <li>Open <b>github.com/settings/personal-access-tokens/new</b></li>
-    <li>Name it "Copytrader app". Under <b>Repository access</b> choose <b>Only select repositories</b> → corrupt-copytrader</li>
-    <li>Under <b>Permissions → Repository → Contents</b> choose <b>Read and write</b></li>
-    <li>Click <b>Generate token</b>, copy it, and paste it here</li>
-  </ol>
-  <input id="tok" type="password" placeholder="github_pat_…" autocomplete="off">
-  <button class="btn pri" id="savetok" style="margin:0">Connect</button>
-  <div class="err" id="tokerr"></div>
-</div></div>
-
-<div class="ov" id="modal"><div class="box">
-  <h2>Turn on live trading?</h2>
-  <p>The bot will place <b>real orders on your Public account</b>: $5 of each stock a followed member discloses buying, and it sells when they disclose selling.</p>
-  <p>It needs your Public key saved in GitHub as a repository secret named <b>PUBLIC_API_SECRET</b> (repo → Settings → Secrets and variables → Actions). Without it, live runs will fail safely.</p>
-  <p>Type <b>LIVE</b> to confirm.</p>
-  <input id="confirm" autocomplete="off" placeholder="LIVE">
-  <div class="mrow"><button class="btn ghost" id="cancel">Cancel</button><button class="btn danger" id="arm">Turn on live</button></div>
+<div class="ov" id="how"><div class="box">
+  <h2 id="howt"></h2>
+  <div id="howb"></div>
+  <div class="mrow"><button class="btn ghost" id="howc">Close</button><button class="btn pri" id="howgo">Open GitHub</button></div>
 </div></div>
 
 <script>
@@ -149,7 +135,7 @@ const when=s=>s?new Date(s).toLocaleString([],{month:"short",day:"numeric",hour:
 async function api(p,b){const o=b===undefined?{}:{method:"POST",headers:{"Content-Type":"application/json","X-CT":"1"},body:JSON.stringify(b)};
   const r=await fetch(p,o);const j=await r.json();if(!r.ok)throw new Error(j.error||r.status);return j}
 function render(d){
-  D=d; $("setup").style.display=d.needs_token?"flex":"none"; if(d.needs_token)return;
+  D=d;
   $("err").textContent=d.error||"";
   if(!d.status)return;
   const s=d.status,p=d.portfolio,c=d.config,T=d.trades||[],live=c.mode==="live";
@@ -161,9 +147,10 @@ function render(d){
   $("lastrun").textContent=when(s.last_run);
   $("cash").textContent=usd(p.cash);$("inv").textContent=usd(p.invested_value);
   $("nbuy").textContent=T.filter(t=>t.side==="BUY").length;$("queue").textContent=(s.queue||[]).length;
-  $("power").className="switch"+(c.enabled?" on":"");
-  $("m-sim").className=live?"":"act";$("m-live").className=live?"act live":"";$("livewarn").style.display=live?"block":"none";
-  $("modesub").textContent=(live?"Real orders on Public":"Paper $100")+`, $${c.per_trade_usd} per copy`;
+  $("botsub").textContent=c.enabled?"Running — copies new filings automatically":"Paused — not copying";
+  $("b-power").textContent=c.enabled?"Pause":"Resume";
+  $("b-mode").textContent=live?"Switch to simulation":"Go live…";$("livewarn").style.display=live?"block":"none";
+  $("modesub").textContent=(live?"Live — real orders on Public":"Simulation — paper $100")+`, $${c.per_trade_usd} per copy`;
   if(s.error)$("err").textContent="Last bot run failed: "+s.error;
   // trades
   $("tcount").textContent=T.length+(T.length===1?" trade":" trades");
@@ -185,15 +172,20 @@ function render(d){
   $("oos").innerHTML=`Scores are each member's past copied trades vs the S&amp;P 500 (2024–now). When I ranked members on data up to mid-2025 and then copied the top group afterwards, each copied trade beat the S&amp;P 500 by only <b>${o.top50_excess!=null?(o.top50_excess*100).toFixed(2)+"%":"—"}</b> on average (${o.top50_n||0} trades) — about the same as just holding the index. Filings arrive ~4 weeks after the real trade.`;
   const L=$("log"),b=L.scrollHeight-L.scrollTop-L.clientHeight<30;L.innerHTML=(s.log||[]).slice(-60).map(l=>`<div>${esc(l)}</div>`).join("");if(b)L.scrollTop=L.scrollHeight;
 }
-async function act(p,b,btn){const x=btn&&$(btn);if(x)x.disabled=true;$("busy").textContent="Saving to GitHub…";
+async function _unused(p,b,btn){const x=btn&&$(btn);if(x)x.disabled=true;$("busy").textContent="Saving to GitHub…";
   try{render(await api(p,b));$("busy").textContent="Saved"}catch(e){$("err").textContent=e.message;$("busy").textContent=""}finally{if(x)x.disabled=false;setTimeout(()=>$("busy").textContent="",3000)}}
-$("power").onclick=()=>D&&D.config&&act("/api/enabled",{on:!D.config.enabled});
-$("runnow").onclick=()=>act("/api/run",{},"runnow").then(()=>{$("busy").textContent="Bot starting on GitHub (1–2 min)…"});
-$("m-sim").onclick=()=>{if(D&&D.config.mode==="live")act("/api/mode",{live:false})};
-$("m-live").onclick=()=>{if(D&&D.config.mode!=="live"){$("confirm").value="";$("modal").style.display="flex";$("confirm").focus()}};
-$("cancel").onclick=()=>$("modal").style.display="none";
-$("arm").onclick=()=>{if($("confirm").value.trim().toUpperCase()!=="LIVE"){$("confirm").style.borderColor="var(--dn)";return}$("modal").style.display="none";act("/api/mode",{live:true,confirm:"LIVE"})};
-$("savetok").onclick=async()=>{$("tokerr").textContent="";try{render(await api("/api/token",{token:$("tok").value}));$("tok").value=""}catch(e){$("tokerr").textContent=e.message}};
+let HOW=null;
+function how(title,html,link){HOW=link;$("howt").textContent=title;$("howb").innerHTML=html;$("how").style.display="flex"}
+$("howc").onclick=()=>$("how").style.display="none";
+$("howgo").onclick=()=>{api("/api/open",{link:HOW}).catch(e=>$("err").textContent=e.message);$("how").style.display="none"};
+const EDIT=(line,from,to,extra)=>`<ol class="steps"><li>Click <b>Open GitHub</b> — the bot's settings file opens, ready to edit.</li><li>Change <code>${line}: ${from}</code> to <code>${line}: ${to}</code>${extra||""}</li><li>Click the green <b>Commit changes…</b> button, then <b>Commit changes</b> again.</li><li>The bot picks it up within a minute or two — this app updates by itself.</li></ol>`;
+$("b-power").onclick=()=>{if(!D||!D.config)return;const on=D.config.enabled;
+  how(on?"Pause the bot":"Resume the bot",EDIT('"enabled"',on?"true":"false",on?"false":"true"),"config")};
+$("b-mode").onclick=()=>{if(!D||!D.config)return;const live=D.config.mode==="live";
+  if(live) how("Switch back to simulation",EDIT('"mode"','"live"','"sim"'),"config");
+  else how("Turn on live trading",`<p>Live mode places <b>real orders on your Public account</b>: $${D.config.per_trade_usd} of each stock a followed member discloses buying, and it sells when they disclose selling.</p>
+    <p>First make sure <code>PUBLIC_API_SECRET</code> is saved under the repo's <b>Settings → Secrets and variables → Actions</b>. Without it, live runs stop safely and nothing is bought.</p>`+EDIT('"mode"','"sim"','"live"'),"config")};
+$("runnow").onclick=()=>how("Check for new filings now",`<ol class="steps"><li>Click <b>Open GitHub</b> — the bot's page opens.</li><li>Click <b>Run workflow</b> (right side), then the green <b>Run workflow</b> button.</li><li>It takes 1–2 minutes; new trades show up here automatically.</li></ol><p class="note">You don't need to do this normally — the bot already checks every hour on market days.</p>`,"run");
 async function poll(force){try{render(await api("/api/state"+(force?"?force":"")))}catch(e){$("err").textContent="App engine offline"}}
 poll(true);setInterval(()=>poll(false),20000);
 </script>

@@ -1,46 +1,34 @@
 """
-Corrupt Copytrader - Mac app. Shows what the GitHub bot is doing and lets you control it.
+Corrupt Copytrader - Mac app. Shows what the GitHub bot is doing. No login needed.
 
-The bot itself runs on GitHub's servers (your Mac can be off). This app just reads the bot's files from your
-private repo through the GitHub API, using a fine-grained token you paste in once (stored in
-~/CopyTrader/.github_token, readable only by you). It never sees your Public key.
+The bot runs on GitHub's servers (your Mac can be off). The repository is public, so this app reads the bot's
+files straight from GitHub with no token. Control buttons (pause, simulation/live, run now) open the right
+GitHub page in your browser, where you're already signed in.
 """
-import base64, json, os, subprocess, sys, threading, time, urllib.request, urllib.error
+import json, os, subprocess, sys, threading, time, urllib.request, webbrowser
 from datetime import datetime, timezone
 from http.server import ThreadingHTTPServer, BaseHTTPRequestHandler
 
 REPO = "zachhhall/corrupt-copytrader"
+RAW = f"https://raw.githubusercontent.com/{REPO}/main/"
 HERE = os.path.dirname(os.path.abspath(__file__))
-TOKEN_F = os.path.expanduser("~/CopyTrader/.github_token")
 PORT = int(os.getenv("CT_PORT", "8766"))
 FILES = {"status": "state/status.json", "portfolio": "state/portfolio.json", "trades": "state/trades.json",
          "config": "state/config.json", "follow": "data/follow.json"}
-CACHE = {"t": 0, "data": None, "err": None}
-SEEN_TRADES = {"n": None}
+LINKS = {
+    "config": f"https://github.com/{REPO}/edit/main/state/config.json",
+    "run": f"https://github.com/{REPO}/actions/workflows/copybot.yml",
+    "secret": f"https://github.com/{REPO}/settings/secrets/actions",
+    "repo": f"https://github.com/{REPO}",
+}
+CACHE = {"t": 0, "data": None}
+SEEN = {"n": None}
 
 
-def token():
-    try:
-        return open(TOKEN_F).read().strip()
-    except Exception:
-        return None
-
-
-def gh(path, method="GET", body=None, raw=False):
-    req = urllib.request.Request("https://api.github.com/repos/" + REPO + path, method=method,
-                                 data=json.dumps(body).encode() if body is not None else None)
-    req.add_header("Authorization", "Bearer " + (token() or ""))
-    req.add_header("Accept", "application/vnd.github.raw" if raw else "application/vnd.github+json")
-    req.add_header("X-GitHub-Api-Version", "2022-11-28")
+def raw(path):
+    req = urllib.request.Request(RAW + path + f"?t={int(time.time())}", headers={"Cache-Control": "no-cache", "User-Agent": "copytrader-app"})
     with urllib.request.urlopen(req, timeout=20) as r:
-        b = r.read()
-        return b.decode() if raw else json.loads(b or b"{}")
-
-
-def put_file(path, text, msg):
-    cur = gh("/contents/" + path)
-    gh("/contents/" + path, "PUT", {"message": msg, "sha": cur["sha"],
-                                    "content": base64.b64encode(text.encode()).decode()})
+        return json.loads(r.read())
 
 
 def notify(title, text):
@@ -52,23 +40,22 @@ def notify(title, text):
 def fetch(force=False):
     if not force and CACHE["data"] and time.time() - CACHE["t"] < 45:
         return CACHE["data"]
-    if not token():
-        return {"needs_token": True}
     try:
-        d = {k: json.loads(gh("/contents/" + p, raw=True)) for k, p in FILES.items()}
+        d = {k: raw(p) for k, p in FILES.items()}
         d["fetched"] = datetime.now(timezone.utc).isoformat(timespec="seconds")
         n = len(d["trades"])
-        if SEEN_TRADES["n"] is not None and n > SEEN_TRADES["n"]:
-            for t in d["trades"][SEEN_TRADES["n"]:]:
+        if SEEN["n"] is not None and n > SEEN["n"]:
+            for t in d["trades"][SEEN["n"]:]:
                 notify("Copytrader " + t["side"], f"{t['mode']} {t['side']} ${t['usd']:.2f} of {t['ticker']} - copying {t['member']}")
-        SEEN_TRADES["n"] = n
-        CACHE.update(t=time.time(), data=d, err=None)
+        SEEN["n"] = n
+        CACHE.update(t=time.time(), data=d)
         return d
     except urllib.error.HTTPError as e:
-        CACHE["err"] = f"GitHub said {e.code}" + (" - check the token (needs Contents read & write on corrupt-copytrader)" if e.code in (401, 403, 404) else "")
+        err = ("Can't read the bot's files - the corrupt-copytrader repository needs to be public "
+               "(GitHub repo → Settings → General → Danger Zone → Change visibility)") if e.code == 404 else f"GitHub said {e.code}"
     except Exception as e:
-        CACHE["err"] = f"{type(e).__name__}: {e}"
-    return dict(CACHE["data"] or {}, error=CACHE["err"])
+        err = f"Can't reach GitHub ({type(e).__name__})"
+    return dict(CACHE["data"] or {}, error=err)
 
 
 class H(BaseHTTPRequestHandler):
@@ -97,32 +84,10 @@ class H(BaseHTTPRequestHandler):
     def do_POST(self):
         if not self.ok(): return self.send(403, '{"error":"forbidden"}')
         body = json.loads(self.rfile.read(int(self.headers.get("Content-Length") or 0)) or b"{}")
-        try:
-            if self.path == "/api/token":
-                tok = str(body.get("token", "")).strip()
-                os.makedirs(os.path.dirname(TOKEN_F), exist_ok=True)
-                old = os.umask(0o077)
-                with open(TOKEN_F, "w") as f: f.write(tok)
-                os.umask(old)
-                gh("")      # check it works
-            elif self.path in ("/api/enabled", "/api/mode"):
-                cfg = json.loads(gh("/contents/state/config.json", raw=True))
-                if self.path == "/api/enabled":
-                    cfg["enabled"] = bool(body.get("on"))
-                else:
-                    if body.get("live") and body.get("confirm") != "LIVE":
-                        return self.send(400, '{"error":"type LIVE to confirm"}')
-                    cfg["mode"] = "live" if body.get("live") else "sim"
-                put_file("state/config.json", json.dumps(cfg, indent=1) + "\n", "app: " + self.path.split("/")[-1] + " -> " + json.dumps(body.get("on", body.get("live"))))
-            elif self.path == "/api/run":
-                put_file("jobs/bot.txt", "run requested from app " + datetime.now(timezone.utc).isoformat() + "\n", "app: run bot now")
-            else:
-                return self.send(404, '{"error":"not found"}')
-        except urllib.error.HTTPError as e:
-            return self.send(400, json.dumps({"error": f"GitHub said {e.code} - token needs Contents read & write on corrupt-copytrader"}))
-        except Exception as e:
-            return self.send(400, json.dumps({"error": str(e)}))
-        self.send(200, json.dumps(fetch(force=True)))
+        if self.path == "/api/open" and body.get("link") in LINKS:      # only our own GitHub pages
+            webbrowser.open(LINKS[body["link"]])
+            return self.send(200, '{"ok":true}')
+        self.send(404, '{"error":"not found"}')
 
 
 def poller():
@@ -140,7 +105,7 @@ def main():
     try:
         import webview
     except Exception:
-        import webbrowser; webbrowser.open(url)
+        webbrowser.open(url)
         while True: time.sleep(3600)
     webview.create_window("Corrupt Copytrader", url, width=1440, height=940, min_size=(1100, 720), background_color="#0a0b0f")
     webview.start()

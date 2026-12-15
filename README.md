@@ -10,7 +10,7 @@ Copies new stock purchases disclosed by selected members of Congress. Runs on Gi
 - **When:** hourly on weekdays ~8am–5pm New York time, plus once overnight (`copybot` workflow).
 - **Mode:** `state/config.json` — `"mode": "sim"` trades a $100 paper account; `"live"` sends real orders to Public
   using the `PUBLIC_API_SECRET` repository secret. `"enabled": false` pauses it.
-- **Mac app:** `mac/` — shows copied trades, holdings and lets you pause / switch mode / run now.
+- **Mac app:** `mac/` — shows copied trades and holdings with no login (reads this public repo); control buttons open the right GitHub page.
 
 Reality check (from `research/rank.py`): ranked on filings up to mid-2025 and judged on later filings, copies of the
 top group beat the S&P 500 by about +0.02% per trade — roughly the same as holding the index. Filings arrive about
