@@ -1,19 +1,21 @@
 name: copybot
-# Runs by itself on GitHub's servers - your computer can be off.
+# Runs 24/7 on GitHub's servers - your computer can be off.
+# Each run checks for new filings every 15 minutes for ~5.5 hours, then starts its own replacement.
+# The schedule below is only a backup that restarts the chain if it ever stops.
 on:
   schedule:
-    - cron: "7 13-21 * * 1-5"   # hourly, about 8am-5pm New York time, weekdays
-    - cron: "37 3 * * *"        # once overnight to pick up late filings
+    - cron: "13 */4 * * *"
   push:
-    paths: ["jobs/bot.txt", "state/config.json"]
+    paths: ["jobs/bot.txt"]
   workflow_dispatch:
 permissions:
   contents: write
+  actions: write
 concurrency: { group: copybot, cancel-in-progress: false }
 jobs:
   run:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 350
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -22,15 +24,24 @@ jobs:
         run: |
           sudo apt-get update -q >/dev/null && sudo apt-get install -y -q poppler-utils >/dev/null
           pip install -q -r requirements.txt publicdotcom-py
-      - name: Copy trades
+      - name: Copy trades every 15 minutes
         env:
           PUBLIC_API_SECRET: ${{ secrets.PUBLIC_API_SECRET }}
-        run: python -u bot/copybot.py
-      - name: Save state
-        if: always()
         run: |
           git config user.name "copytrader-bot"
           git config user.email "copytrader-bot@users.noreply.github.com"
-          git add -A state
-          git commit -q -m "bot run $(date -u +%Y-%m-%dT%H:%MZ) [skip ci]" || exit 0
-          for i in 1 2 3; do git pull -q --rebase origin main && git push -q origin main && break; sleep 5; done
+          END=$(( $(date +%s) + 5*3600 + 1800 ))
+          while [ "$(date +%s)" -lt "$END" ]; do
+            git pull -q --rebase origin main || true
+            python -u bot/copybot.py || echo "bot run reported an error (details in state/status.json)"
+            git add -A state
+            if git commit -q -m "bot run $(date -u +%Y-%m-%dT%H:%MZ) [skip ci]"; then
+              for i in 1 2 3; do git pull -q --rebase origin main && git push -q origin main && break; sleep 5; done
+            fi
+            sleep 900
+          done
+      - name: Start the next run
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run copybot.yml --ref main

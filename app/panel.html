@@ -72,7 +72,7 @@ code{font-family:'JetBrains Mono',Menlo,monospace;background:var(--s2);border:1p
   <div class="logo"><div class="mark"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg></div>Corrupt Copytrader</div>
   <div class="val"><span class="k" id="vk">Paper value</span><span class="v num" id="total">—</span><span class="chg num" id="pl"></span></div>
   <div class="sp"></div>
-  <span class="meta">Bot last ran <b id="lastrun">—</b> · runs hourly on market days</span>
+  <span class="meta">Bot last ran <b id="lastrun">—</b> · checks every 15 minutes, 24/7</span>
   <span class="chip" id="modechip"><i></i><span id="modetxt">Simulation</span></span>
   <span class="chip" id="runchip"><i></i><span id="runtxt">—</span></span>
 </div>
@@ -103,7 +103,7 @@ code{font-family:'JetBrains Mono',Menlo,monospace;background:var(--s2);border:1p
       <div class="warn" id="livewarn">Live trading is on — real orders go to Public.</div>
       <div class="row"><div><div class="t">Bot</div><div class="s" id="botsub">—</div></div><button class="mini" id="b-power">—</button></div>
       <div class="row"><div><div class="t">Mode</div><div class="s" id="modesub">—</div></div><button class="mini" id="b-mode">—</button></div>
-      <button class="btn pri" id="runnow">Check for new filings now</button>
+      <button class="btn pri" id="runnow">Watch the bot on GitHub</button>
       <div class="err" id="err"></div>
     </section>
     <section class="card">
@@ -178,14 +178,14 @@ let HOW=null;
 function how(title,html,link){HOW=link;$("howt").textContent=title;$("howb").innerHTML=html;$("how").style.display="flex"}
 $("howc").onclick=()=>$("how").style.display="none";
 $("howgo").onclick=()=>{api("/api/open",{link:HOW}).catch(e=>$("err").textContent=e.message);$("how").style.display="none"};
-const EDIT=(line,from,to,extra)=>`<ol class="steps"><li>Click <b>Open GitHub</b> — the bot's settings file opens, ready to edit.</li><li>Change <code>${line}: ${from}</code> to <code>${line}: ${to}</code>${extra||""}</li><li>Click the green <b>Commit changes…</b> button, then <b>Commit changes</b> again.</li><li>The bot picks it up within a minute or two — this app updates by itself.</li></ol>`;
+const EDIT=(line,from,to,extra)=>`<ol class="steps"><li>Click <b>Open GitHub</b> — the bot's settings file opens, ready to edit.</li><li>Change <code>${line}: ${from}</code> to <code>${line}: ${to}</code>${extra||""}</li><li>Click the green <b>Commit changes…</b> button, then <b>Commit changes</b> again.</li><li>The bot picks it up at its next check (within 15 minutes) — this app updates by itself.</li></ol>`;
 $("b-power").onclick=()=>{if(!D||!D.config)return;const on=D.config.enabled;
   how(on?"Pause the bot":"Resume the bot",EDIT('"enabled"',on?"true":"false",on?"false":"true"),"config")};
 $("b-mode").onclick=()=>{if(!D||!D.config)return;const live=D.config.mode==="live";
   if(live) how("Switch back to simulation",EDIT('"mode"','"live"','"sim"'),"config");
   else how("Turn on live trading",`<p>Live mode places <b>real orders on your Public account</b>: $${D.config.per_trade_usd} of each stock a followed member discloses buying, and it sells when they disclose selling.</p>
     <p>First make sure <code>PUBLIC_API_SECRET</code> is saved under the repo's <b>Settings → Secrets and variables → Actions</b>. Without it, live runs stop safely and nothing is bought.</p>`+EDIT('"mode"','"sim"','"live"'),"config")};
-$("runnow").onclick=()=>how("Check for new filings now",`<ol class="steps"><li>Click <b>Open GitHub</b> — the bot's page opens.</li><li>Click <b>Run workflow</b> (right side), then the green <b>Run workflow</b> button.</li><li>It takes 1–2 minutes; new trades show up here automatically.</li></ol><p class="note">You don't need to do this normally — the bot already checks every hour on market days.</p>`,"run");
+$("runnow").onclick=()=>how("Watch the bot work",`<p>The bot already checks for new filings <b>every 15 minutes, around the clock</b>, so there's nothing to start.</p><p>Click <b>Open GitHub</b> to see its runs live. A yellow dot means it's running right now.</p>`,"run");
 async function poll(force){try{render(await api("/api/state"+(force?"?force":"")))}catch(e){$("err").textContent="App engine offline"}}
 poll(true);setInterval(()=>poll(false),20000);
 </script>
