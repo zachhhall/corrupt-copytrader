@@ -1,14 +1,15 @@
 {
- "last_run": "2026-12-15T17:30:46+00:00",
+ "last_run": "2026-12-15T17:32:00+00:00",
  "mode": "sim",
  "enabled": true,
  "market_open": true,
- "error": "TypeError: 'NoneType' object is not subscriptable",
+ "error": null,
  "following": 18,
  "log": [
   "2026-12-15 12:09 ET  First run: recorded 518 existing filings as already seen. Watching 45 members for NEW filings.",
   "2026-12-15 12:09 ET  Done. 0 positions, paper value $100.00",
-  "2026-12-15 12:30 ET  ERROR TypeError: 'NoneType' object is not subscriptable"
+  "2026-12-15 12:30 ET  ERROR TypeError: 'NoneType' object is not subscriptable",
+  "2026-12-15 12:32 ET  Done. 0 positions, paper value $100.00"
  ],
  "queue": []
 }
