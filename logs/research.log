@@ -1,0 +1,7 @@
+step=ping started Tue Dec 15 16:51:08 UTC 2026
+200 2375 https://api.open.fec.gov/v1/committee/C00797670/?api_key=DEMO_KEY
+200 67979 https://disclosures-clerk.house.gov/public_disc/financial-pdfs/2026FD.zip
+200 12033 https://efdsearch.senate.gov/search/home/
+200 1470654 https://unitedstates.github.io/congress-legislators/legislators-current.json
+200 1741 https://query1.finance.yahoo.com/v8/finance/chart/SPY?range=5d&interval=1d
+exit=0 finished Tue Dec 15 16:51:10 UTC 2026
