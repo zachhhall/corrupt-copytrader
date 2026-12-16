@@ -1,8 +1,67 @@
 {
  "cash": 0.0,
- "positions": {},
+ "positions": {
+  "ACN": {
+   "C001123": {
+    "qty": 0.023021317481447635,
+    "cost": 5.0,
+    "member": "Gilbert Ray Cisneros, Jr."
+   }
+  },
+  "AMD": {
+   "C001123": {
+    "qty": 0.01129248111952158,
+    "cost": 5.0,
+    "member": "Gilbert Ray Cisneros, Jr."
+   }
+  },
+  "APP": {
+   "C001123": {
+    "qty": 0.01138601999113803,
+    "cost": 5.0,
+    "member": "Gilbert Ray Cisneros, Jr."
+   }
+  },
+  "AZTA": {
+   "C001123": {
+    "qty": 0.10356255439973351,
+    "cost": 5.0,
+    "member": "Gilbert Ray Cisneros, Jr."
+   }
+  },
+  "BNS": {
+   "C001123": {
+    "qty": 0.06444959889132844,
+    "cost": 5.0,
+    "member": "Gilbert Ray Cisneros, Jr."
+   }
+  },
+  "BE": {
+   "C001123": {
+    "qty": 0.0266155646958115,
+    "cost": 5.0,
+    "member": "Gilbert Ray Cisneros, Jr."
+   }
+  },
+  "BOOT": {
+   "C001123": {
+    "qty": 0.037522042826062064,
+    "cost": 5.0,
+    "member": "Gilbert Ray Cisneros, Jr."
+   }
+  },
+  "KMX": {
+   "C001123": {
+    "qty": 0.1006238707624443,
+    "cost": 5.0,
+    "member": "Gilbert Ray Cisneros, Jr."
+   }
+  },
+  "CHGCF": {}
+ },
  "start_cash": null,
  "invested_value": 0.0,
  "total_value": 0.0,
- "updated": "2026-12-16T18:16:31+00:00"
+ "updated": "2026-12-16T18:16:31+00:00",
+ "invested_cost": 40.0
 }

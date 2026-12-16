@@ -1,12 +1,13 @@
 {
- "last_run": "2026-12-16T18:16:31+00:00",
+ "last_run": "2026-12-16T18:31:35+00:00",
  "mode": "live",
  "enabled": true,
  "market_open": true,
- "error": null,
+ "error": "ValidationError: API Error 400: Provided symbol 'CHGCF' is not valid",
  "public_key_set": true,
  "public_ok": true,
  "following": 18,
+ "trace": "Traceback (most recent call last):\n  File \"/home/runner/work/corrupt-copytrader/corrupt-copytrader/bot/copybot.py\", line 236, in main\n    oid = broker.order(t, True, usd=per) if live else \"sim\"\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/corrupt-copytrader/corrupt-copytrader/bot/copybot.py\", line 154, in order\n    o = self.c.place_order(OrderRequest(\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/public_api_sdk/public_api_client.py\", line 1615, in place_order\n    response = self.api_client.post(\n               ^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/public_api_sdk/api_client.py\", line 190, in post\n    return self._retry_non_safe(_do)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/public_api_sdk/api_client.py\", line 151, in _retry_non_safe\n    return fn()\n           ^^^^\n  File \"/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/public_api_sdk/api_client.py\", line 188, in _do\n    return self._handle_response(response)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/public_api_sdk/api_client.py\", line 127, in _handle_response\n    raise ValidationError(error_message, response.status_code, response_data)\npublic_api_sdk.exceptions.ValidationError: API Error 400: Provided symbol 'CHGCF' is not valid\n",
  "log": [
   "2026-12-15 12:09 ET  First run: recorded 518 existing filings as already seen. Watching 45 members for NEW filings.",
   "2026-12-15 12:09 ET  Done. 0 positions, paper value $100.00",
@@ -75,7 +76,728 @@
   "2026-12-16 12:31 ET  Done (LIVE). 0 positions copied, worth $0.00",
   "2026-12-16 12:46 ET  Done (LIVE). 0 positions copied, worth $0.00",
   "2026-12-16 13:01 ET  Done (LIVE). 0 positions copied, worth $0.00",
-  "2026-12-16 13:16 ET  Done (LIVE). 0 positions copied, worth $0.00"
+  "2026-12-16 13:16 ET  Done (LIVE). 0 positions copied, worth $0.00",
+  "2026-12-16 13:31 ET  New house filing by Gilbert Ray Cisneros, Jr. (2026-12-15): 39 buys, 36 sells",
+  "2026-12-16 13:31 ET  LIVE BUY $5.00 of ACN @ $217.19 - copying Gilbert Ray Cisneros, Jr.",
+  "2026-12-16 13:31 ET  LIVE BUY $5.00 of AMD @ $442.77 - copying Gilbert Ray Cisneros, Jr.",
+  "2026-12-16 13:31 ET  LIVE BUY $5.00 of APP @ $439.14 - copying Gilbert Ray Cisneros, Jr.",
+  "2026-12-16 13:31 ET  LIVE BUY $5.00 of AZTA @ $48.28 - copying Gilbert Ray Cisneros, Jr.",
+  "2026-12-16 13:31 ET  LIVE BUY $5.00 of BNS @ $77.58 - copying Gilbert Ray Cisneros, Jr.",
+  "2026-12-16 13:31 ET  LIVE BUY $5.00 of BE @ $187.86 - copying Gilbert Ray Cisneros, Jr.",
+  "2026-12-16 13:31 ET  LIVE BUY $5.00 of BOOT @ $133.26 - copying Gilbert Ray Cisneros, Jr.",
+  "2026-12-16 13:31 ET  LIVE BUY $5.00 of KMX @ $49.69 - copying Gilbert Ray Cisneros, Jr.",
+  "2026-12-16 13:31 ET  ERROR ValidationError: API Error 400: Provided symbol 'CHGCF' is not valid"
  ],
- "queue": []
+ "queue": [
+  {
+   "side": "BUY",
+   "ticker": "ACN",
+   "bioguide": "C001123",
+   "member": "Gilbert Ray Cisneros, Jr.",
+   "their_amount": "$1,001-$15,000",
+   "their_date": "2026-11-20",
+   "filed": "2026-12-15",
+   "asset": "ST"
+  },
+  {
+   "side": "BUY",
+   "ticker": "AMD",
+   "bioguide": "C001123",
+   "member": "Gilbert Ray Cisneros, Jr.",
+   "their_amount": "$1,001-$15,000",
+   "their_date": "2026-11-20",
+   "filed": "2026-12-15",
+   "asset": "ST"
+  },
+  {
+   "side": "BUY",
+   "ticker": "APP",
+   "bioguide": "C001123",
+   "member": "Gilbert Ray Cisneros, Jr.",
+   "their_amount": "$1,001-$15,000",
+   "their_date": "2026-11-20",
+   "filed": "2026-12-15",
+   "asset": "ST"
+  },
+  {
+   "side": "BUY",
+   "ticker": "AZTA",
+   "bioguide": "C001123",
+   "member": "Gilbert Ray Cisneros, Jr.",
+   "their_amount": "$1,001-$15,000",
+   "their_date": "2026-12-01",
+   "filed": "2026-12-15",
+   "asset": "ST"
+  },
+  {
+   "side": "BUY",
+   "ticker": "BNS",
+   "bioguide": "C001123",
+   "member": "Gilbert Ray Cisneros, Jr.",
+   "their_amount": "$1,001-$15,000",
+   "their_date": "2026-12-01",
+   "filed": "2026-12-15",
+   "asset": "ST"
+  },
+  {
+   "side": "BUY",
+   "ticker": "BE",
+   "bioguide": "C001123",
+   "member": "Gilbert Ray Cisneros, Jr.",
+   "their_amount": "$1,001-$15,000",
+   "their_date": "2026-11-20",
+   "filed": "2026-12-15",
+   "asset": "ST"
+  },
+  {
+   "side": "BUY",
+   "ticker": "BOOT",
+   "bioguide": "C001123",
+   "member": "Gilbert Ray Cisneros, Jr.",
+   "their_amount": "$1,001-$15,000",
+   "their_date": "2026-12-01",
+   "filed": "2026-12-15",
+   "asset": "ST"
+  },
+  {
+   "side": "BUY",
+   "ticker": "KMX",
+   "bioguide": "C001123",
+   "member": "Gilbert Ray Cisneros, Jr.",
+   "their_amount": "$1,001-$15,000",
+   "their_date": "2026-11-17",
+   "filed": "2026-12-15",
+   "asset": "ST"
+  },
+  {
+   "side": "BUY",
+   "ticker": "CHGCF",
+   "bioguide": "C001123",
+   "member": "Gilbert Ray Cisneros, Jr.",
+   "their_amount": "$1,001-$15,000",
+   "their_date": "2026-11-13",
+   "filed": "2026-12-15",
+   "asset": "ST"
+  },
+  {
+   "side": "BUY",
+   "ticker": "COHR",
+   "bioguide": "C001123",
+   "member": "Gilbert Ray Cisneros, Jr.",
+   "their_amount": "$1,001-$15,000",
+   "their_date": "2026-11-20",
+   "filed": "2026-12-15",
+   "asset": "ST"
+  },
+  {
+   "side": "BUY",
+   "ticker": "COIN",
+   "bioguide": "C001123",
+   "member": "Gilbert Ray Cisneros, Jr.",
+   "their_amount": "$1,001-$15,000",
+   "their_date": "2026-11-20",
+   "filed": "2026-12-15",
+   "asset": "ST"
+  },
+  {
+   "side": "BUY",
+   "ticker": "CMCSA",
+   "bioguide": "C001123",
+   "member": "Gilbert Ray Cisneros, Jr.",
+   "their_amount": "$1,001-$15,000",
+   "their_date": "2026-11-20",
+   "filed": "2026-12-15",
+   "asset": "ST"
+  },
+  {
+   "side": "BUY",
+   "ticker": "COMP",
+   "bioguide": "C001123",
+   "member": "Gilbert Ray Cisneros, Jr.",
+   "their_amount": "$1,001-$15,000",
+   "their_date": "2026-12-01",
+   "filed": "2026-12-15",
+   "asset": "ST"
+  },
+  {
+   "side": "BUY",
+   "ticker": "COST",
+   "bioguide": "C001123",
+   "member": "Gilbert Ray Cisneros, Jr.",
+   "their_amount": "$1,001-$15,000",
+   "their_date": "2026-11-09",
+   "filed": "2026-12-15",
+   "asset": "ST"
+  },
+  {
+   "side": "BUY",
+   "ticker": "CRWD",
+   "bioguide": "C001123",
+   "member": "Gilbert Ray Cisneros, Jr.",
+   "their_amount": "$1,001-$15,000",
+   "their_date": "2026-11-20",
+   "filed": "2026-12-15",
+   "asset": "ST"
+  },
+  {
+   "side": "BUY",
+   "ticker": "CYTK",
+   "bioguide": "C001123",
+   "member": "Gilbert Ray Cisneros, Jr.",
+   "their_amount": "$1,001-$15,000",
+   "their_date": "2026-12-01",
+   "filed": "2026-12-15",
+   "asset": "ST"
+  },
+  {
+   "side": "BUY",
+   "ticker": "DELL",
+   "bioguide": "C001123",
+   "member": "Gilbert Ray Cisneros, Jr.",
+   "their_amount": "$1,001-$15,000",
+   "their_date": "2026-11-20",
+   "filed": "2026-12-15",
+   "asset": "ST"
+  },
+  {
+   "side": "BUY",
+   "ticker": "DB",
+   "bioguide": "C001123",
+   "member": "Gilbert Ray Cisneros, Jr.",
+   "their_amount": "$1,001-$15,000",
+   "their_date": "2026-11-17",
+   "filed": "2026-12-15",
+   "asset": "ST"
+  },
+  {
+   "side": "BUY",
+   "ticker": "FDS",
+   "bioguide": "C001123",
+   "member": "Gilbert Ray Cisneros, Jr.",
+   "their_amount": "$1,001-$15,000",
+   "their_date": "2026-11-20",
+   "filed": "2026-12-15",
+   "asset": "ST"
+  },
+  {
+   "side": "BUY",
+   "ticker": "GIS",
+   "bioguide": "C001123",
+   "member": "Gilbert Ray Cisneros, Jr.",
+   "their_amount": "$1,001-$15,000",
+   "their_date": "2026-11-20",
+   "filed": "2026-12-15",
+   "asset": "ST"
+  },
+  {
+   "side": "BUY",
+   "ticker": "IP",
+   "bioguide": "C001123",
+   "member": "Gilbert Ray Cisneros, Jr.",
+   "their_amount": "$1,001-$15,000",
+   "their_date": "2026-11-20",
+   "filed": "2026-12-15",
+   "asset": "ST"
+  },
+  {
+   "side": "BUY",
+   "ticker": "KLAC",
+   "bioguide": "C001123",
+   "member": "Gilbert Ray Cisneros, Jr.",
+   "their_amount": "$1,001-$15,000",
+   "their_date": "2026-11-20",
+   "filed": "2026-12-15",
+   "asset": "ST"
+  },
+  {
+   "side": "BUY",
+   "ticker": "MOS",
+   "bioguide": "C001123",
+   "member": "Gilbert Ray Cisneros, Jr.",
+   "their_amount": "$1,001-$15,000",
+   "their_date": "2026-11-20",
+   "filed": "2026-12-15",
+   "asset": "ST"
+  },
+  {
+   "side": "BUY",
+   "ticker": "NHI",
+   "bioguide": "C001123",
+   "member": "Gilbert Ray Cisneros, Jr.",
+   "their_amount": "$1,001-$15,000",
+   "their_date": "2026-11-12",
+   "filed": "2026-12-15",
+   "asset": "ST"
+  },
+  {
+   "side": "BUY",
+   "ticker": "NEO",
+   "bioguide": "C001123",
+   "member": "Gilbert Ray Cisneros, Jr.",
+   "their_amount": "$1,001-$15,000",
+   "their_date": "2026-11-12",
+   "filed": "2026-12-15",
+   "asset": "ST"
+  },
+  {
+   "side": "BUY",
+   "ticker": "NVS",
+   "bioguide": "C001123",
+   "member": "Gilbert Ray Cisneros, Jr.",
+   "their_amount": "$1,001-$15,000",
+   "their_date": "2026-11-23",
+   "filed": "2026-12-15",
+   "asset": "ST"
+  },
+  {
+   "side": "BUY",
+   "ticker": "OKTA",
+   "bioguide": "C001123",
+   "member": "Gilbert Ray Cisneros, Jr.",
+   "their_amount": "$1,001-$15,000",
+   "their_date": "2026-11-20",
+   "filed": "2026-12-15",
+   "asset": "ST"
+  },
+  {
+   "side": "BUY",
+   "ticker": "PBT",
+   "bioguide": "C001123",
+   "member": "Gilbert Ray Cisneros, Jr.",
+   "their_amount": "$1,001-$15,000",
+   "their_date": "2026-11-23",
+   "filed": "2026-12-15",
+   "asset": "ST"
+  },
+  {
+   "side": "BUY",
+   "ticker": "SHAK",
+   "bioguide": "C001123",
+   "member": "Gilbert Ray Cisneros, Jr.",
+   "their_amount": "$1,001-$15,000",
+   "their_date": "2026-12-01",
+   "filed": "2026-12-15",
+   "asset": "ST"
+  },
+  {
+   "side": "BUY",
+   "ticker": "SKYD",
+   "bioguide": "C001123",
+   "member": "Gilbert Ray Cisneros, Jr.",
+   "their_amount": "$1,001-$15,000",
+   "their_date": "2026-11-20",
+   "filed": "2026-12-15",
+   "asset": "ST"
+  },
+  {
+   "side": "BUY",
+   "ticker": "TTWO",
+   "bioguide": "C001123",
+   "member": "Gilbert Ray Cisneros, Jr.",
+   "their_amount": "$1,001-$15,000",
+   "their_date": "2026-11-20",
+   "filed": "2026-12-15",
+   "asset": "ST"
+  },
+  {
+   "side": "BUY",
+   "ticker": "TSLA",
+   "bioguide": "C001123",
+   "member": "Gilbert Ray Cisneros, Jr.",
+   "their_amount": "$1,001-$15,000",
+   "their_date": "2026-11-20",
+   "filed": "2026-12-15",
+   "asset": "ST"
+  },
+  {
+   "side": "BUY",
+   "ticker": "COO",
+   "bioguide": "C001123",
+   "member": "Gilbert Ray Cisneros, Jr.",
+   "their_amount": "$15,001+",
+   "their_date": "2026-11-17",
+   "filed": "2026-12-15",
+   "asset": "ST"
+  },
+  {
+   "side": "BUY",
+   "ticker": "DSGX",
+   "bioguide": "C001123",
+   "member": "Gilbert Ray Cisneros, Jr.",
+   "their_amount": "$1,001-$15,000",
+   "their_date": "2026-11-12",
+   "filed": "2026-12-15",
+   "asset": "ST"
+  },
+  {
+   "side": "BUY",
+   "ticker": "UFPI",
+   "bioguide": "C001123",
+   "member": "Gilbert Ray Cisneros, Jr.",
+   "their_amount": "$1,001-$15,000",
+   "their_date": "2026-12-01",
+   "filed": "2026-12-15",
+   "asset": "ST"
+  },
+  {
+   "side": "BUY",
+   "ticker": "WDC",
+   "bioguide": "C001123",
+   "member": "Gilbert Ray Cisneros, Jr.",
+   "their_amount": "$1,001-$15,000",
+   "their_date": "2026-11-20",
+   "filed": "2026-12-15",
+   "asset": "ST"
+  },
+  {
+   "side": "BUY",
+   "ticker": "WUXIF",
+   "bioguide": "C001123",
+   "member": "Gilbert Ray Cisneros, Jr.",
+   "their_amount": "$1,001-$15,000",
+   "their_date": "2026-11-13",
+   "filed": "2026-12-15",
+   "asset": "ST"
+  },
+  {
+   "side": "BUY",
+   "ticker": "YETI",
+   "bioguide": "C001123",
+   "member": "Gilbert Ray Cisneros, Jr.",
+   "their_amount": "$1,001-$15,000",
+   "their_date": "2026-11-12",
+   "filed": "2026-12-15",
+   "asset": "ST"
+  },
+  {
+   "side": "SELL",
+   "ticker": "ADBE",
+   "bioguide": "C001123",
+   "member": "Gilbert Ray Cisneros, Jr.",
+   "their_amount": "$15,001+",
+   "their_date": "2026-11-12",
+   "filed": "2026-12-15",
+   "asset": "ST"
+  },
+  {
+   "side": "SELL",
+   "ticker": "AEIS",
+   "bioguide": "C001123",
+   "member": "Gilbert Ray Cisneros, Jr.",
+   "their_amount": "$1,001-$15,000",
+   "their_date": "2026-11-12",
+   "filed": "2026-12-15",
+   "asset": "ST"
+  },
+  {
+   "side": "SELL",
+   "ticker": "ARE",
+   "bioguide": "C001123",
+   "member": "Gilbert Ray Cisneros, Jr.",
+   "their_amount": "$1,001-$15,000",
+   "their_date": "2026-11-20",
+   "filed": "2026-12-15",
+   "asset": "ST"
+  },
+  {
+   "side": "SELL",
+   "ticker": "ALKT",
+   "bioguide": "C001123",
+   "member": "Gilbert Ray Cisneros, Jr.",
+   "their_amount": "$1,001-$15,000",
+   "their_date": "2026-11-05",
+   "filed": "2026-12-15",
+   "asset": "ST"
+  },
+  {
+   "side": "SELL",
+   "ticker": "ANET",
+   "bioguide": "C001123",
+   "member": "Gilbert Ray Cisneros, Jr.",
+   "their_amount": "$1,001-$15,000",
+   "their_date": "2026-11-20",
+   "filed": "2026-12-15",
+   "asset": "ST"
+  },
+  {
+   "side": "SELL",
+   "ticker": "BE",
+   "bioguide": "C001123",
+   "member": "Gilbert Ray Cisneros, Jr.",
+   "their_amount": "$1,001-$15,000",
+   "their_date": "2026-11-09",
+   "filed": "2026-12-15",
+   "asset": "ST"
+  },
+  {
+   "side": "SELL",
+   "ticker": "CECO",
+   "bioguide": "C001123",
+   "member": "Gilbert Ray Cisneros, Jr.",
+   "their_amount": "$15,001+",
+   "their_date": "2026-11-12",
+   "filed": "2026-12-15",
+   "asset": "ST"
+  },
+  {
+   "side": "SELL",
+   "ticker": "CF",
+   "bioguide": "C001123",
+   "member": "Gilbert Ray Cisneros, Jr.",
+   "their_amount": "$1,001-$15,000",
+   "their_date": "2026-11-20",
+   "filed": "2026-12-15",
+   "asset": "ST"
+  },
+  {
+   "side": "SELL",
+   "ticker": "CSCO",
+   "bioguide": "C001123",
+   "member": "Gilbert Ray Cisneros, Jr.",
+   "their_amount": "$1,001-$15,000",
+   "their_date": "2026-11-20",
+   "filed": "2026-12-15",
+   "asset": "ST"
+  },
+  {
+   "side": "SELL",
+   "ticker": "ETN",
+   "bioguide": "C001123",
+   "member": "Gilbert Ray Cisneros, Jr.",
+   "their_amount": "$1,001-$15,000",
+   "their_date": "2026-12-01",
+   "filed": "2026-12-15",
+   "asset": "ST"
+  },
+  {
+   "side": "SELL",
+   "ticker": "ENPH",
+   "bioguide": "C001123",
+   "member": "Gilbert Ray Cisneros, Jr.",
+   "their_amount": "$1,001-$15,000",
+   "their_date": "2026-11-12",
+   "filed": "2026-12-15",
+   "asset": "ST"
+  },
+  {
+   "side": "SELL",
+   "ticker": "FIS",
+   "bioguide": "C001123",
+   "member": "Gilbert Ray Cisneros, Jr.",
+   "their_amount": "$1,001-$15,000",
+   "their_date": "2026-11-20",
+   "filed": "2026-12-15",
+   "asset": "ST"
+  },
+  {
+   "side": "SELL",
+   "ticker": "FOXA",
+   "bioguide": "C001123",
+   "member": "Gilbert Ray Cisneros, Jr.",
+   "their_amount": "$1,001-$15,000",
+   "their_date": "2026-11-20",
+   "filed": "2026-12-15",
+   "asset": "ST"
+  },
+  {
+   "side": "SELL",
+   "ticker": "PODD",
+   "bioguide": "C001123",
+   "member": "Gilbert Ray Cisneros, Jr.",
+   "their_amount": "$1,001-$15,000",
+   "their_date": "2026-11-20",
+   "filed": "2026-12-15",
+   "asset": "ST"
+  },
+  {
+   "side": "SELL",
+   "ticker": "IBM",
+   "bioguide": "C001123",
+   "member": "Gilbert Ray Cisneros, Jr.",
+   "their_amount": "$1,001-$15,000",
+   "their_date": "2026-11-20",
+   "filed": "2026-12-15",
+   "asset": "ST"
+  },
+  {
+   "side": "SELL",
+   "ticker": "FINMF",
+   "bioguide": "C001123",
+   "member": "Gilbert Ray Cisneros, Jr.",
+   "their_amount": "$1,001-$15,000",
+   "their_date": "2026-11-27",
+   "filed": "2026-12-15",
+   "asset": "ST"
+  },
+  {
+   "side": "SELL",
+   "ticker": "LITE",
+   "bioguide": "C001123",
+   "member": "Gilbert Ray Cisneros, Jr.",
+   "their_amount": "$1,001-$15,000",
+   "their_date": "2026-11-20",
+   "filed": "2026-12-15",
+   "asset": "ST"
+  },
+  {
+   "side": "SELL",
+   "ticker": "MRVL",
+   "bioguide": "C001123",
+   "member": "Gilbert Ray Cisneros, Jr.",
+   "their_amount": "$1,001-$15,000",
+   "their_date": "2026-11-20",
+   "filed": "2026-12-15",
+   "asset": "ST"
+  },
+  {
+   "side": "SELL",
+   "ticker": "MRNA",
+   "bioguide": "C001123",
+   "member": "Gilbert Ray Cisneros, Jr.",
+   "their_amount": "$1,001-$15,000",
+   "their_date": "2026-11-20",
+   "filed": "2026-12-15",
+   "asset": "ST"
+  },
+  {
+   "side": "SELL",
+   "ticker": "MOG.A",
+   "bioguide": "C001123",
+   "member": "Gilbert Ray Cisneros, Jr.",
+   "their_amount": "$1,001-$15,000",
+   "their_date": "2026-11-12",
+   "filed": "2026-12-15",
+   "asset": "ST"
+  },
+  {
+   "side": "SELL",
+   "ticker": "MRAAF",
+   "bioguide": "C001123",
+   "member": "Gilbert Ray Cisneros, Jr.",
+   "their_amount": "$1,001-$15,000",
+   "their_date": "2026-11-13",
+   "filed": "2026-12-15",
+   "asset": "ST"
+  },
+  {
+   "side": "SELL",
+   "ticker": "NWS",
+   "bioguide": "C001123",
+   "member": "Gilbert Ray Cisneros, Jr.",
+   "their_amount": "$1,001-$15,000",
+   "their_date": "2026-11-20",
+   "filed": "2026-12-15",
+   "asset": "ST"
+  },
+  {
+   "side": "SELL",
+   "ticker": "NVDA",
+   "bioguide": "C001123",
+   "member": "Gilbert Ray Cisneros, Jr.",
+   "their_amount": "$1,001-$15,000",
+   "their_date": "2026-11-20",
+   "filed": "2026-12-15",
+   "asset": "ST"
+  },
+  {
+   "side": "SELL",
+   "ticker": "PWR",
+   "bioguide": "C001123",
+   "member": "Gilbert Ray Cisneros, Jr.",
+   "their_amount": "$1,001-$15,000",
+   "their_date": "2026-11-20",
+   "filed": "2026-12-15",
+   "asset": "ST"
+  },
+  {
+   "side": "SELL",
+   "ticker": "RVTY",
+   "bioguide": "C001123",
+   "member": "Gilbert Ray Cisneros, Jr.",
+   "their_amount": "$1,001-$15,000",
+   "their_date": "2026-11-17",
+   "filed": "2026-12-15",
+   "asset": "ST"
+  },
+  {
+   "side": "SELL",
+   "ticker": "HOOD",
+   "bioguide": "C001123",
+   "member": "Gilbert Ray Cisneros, Jr.",
+   "their_amount": "$1,001-$15,000",
+   "their_date": "2026-11-20",
+   "filed": "2026-12-15",
+   "asset": "ST"
+  },
+  {
+   "side": "SELL",
+   "ticker": "TDY",
+   "bioguide": "C001123",
+   "member": "Gilbert Ray Cisneros, Jr.",
+   "their_amount": "$15,001+",
+   "their_date": "2026-11-23",
+   "filed": "2026-12-15",
+   "asset": "ST"
+  },
+  {
+   "side": "SELL",
+   "ticker": "UTZ",
+   "bioguide": "C001123",
+   "member": "Gilbert Ray Cisneros, Jr.",
+   "their_amount": "$15,001+",
+   "their_date": "2026-11-23",
+   "filed": "2026-12-15",
+   "asset": "ST"
+  },
+  {
+   "side": "SELL",
+   "ticker": "VLTO",
+   "bioguide": "C001123",
+   "member": "Gilbert Ray Cisneros, Jr.",
+   "their_amount": "$15,001+",
+   "their_date": "2026-11-17",
+   "filed": "2026-12-15",
+   "asset": "ST"
+  },
+  {
+   "side": "SELL",
+   "ticker": "VZ",
+   "bioguide": "C001123",
+   "member": "Gilbert Ray Cisneros, Jr.",
+   "their_amount": "$1,001-$15,000",
+   "their_date": "2026-11-20",
+   "filed": "2026-12-15",
+   "asset": "ST"
+  },
+  {
+   "side": "SELL",
+   "ticker": "VRT",
+   "bioguide": "C001123",
+   "member": "Gilbert Ray Cisneros, Jr.",
+   "their_amount": "$1,001-$15,000",
+   "their_date": "2026-11-09",
+   "filed": "2026-12-15",
+   "asset": "ST"
+  },
+  {
+   "side": "SELL",
+   "ticker": "WFC",
+   "bioguide": "C001123",
+   "member": "Gilbert Ray Cisneros, Jr.",
+   "their_amount": "$1,001-$15,000",
+   "their_date": "2026-11-20",
+   "filed": "2026-12-15",
+   "asset": "ST"
+  },
+  {
+   "side": "SELL",
+   "ticker": "WDAY",
+   "bioguide": "C001123",
+   "member": "Gilbert Ray Cisneros, Jr.",
+   "their_amount": "$1,001-$15,000",
+   "their_date": "2026-11-20",
+   "filed": "2026-12-15",
+   "asset": "ST"
+  }
+ ]
 }
