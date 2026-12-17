@@ -4,5 +4,8 @@
  "per_trade_usd": 5.0,
  "sim_start_cash": 100.0,
  "copy_options_as_stock": true,
- "max_buys_per_filing": 3
+ "max_buys_per_filing": 3,
+ "no_limit_top_n": 10,
+ "bigger_buys_top_n": 15,
+ "bigger_buy_usd": 10.0
 }

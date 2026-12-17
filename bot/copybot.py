@@ -232,15 +232,23 @@ def main():
             px = last_prices([q["ticker"] for q in queue])
             keep = []
             cap = int(cfg.get("max_buys_per_filing", 3)); capped = 0
+            # member rank = position in the follow list (best copy record first)
+            ranks = {m["bioguide"]: i + 1 for i, m in enumerate(load("../data/follow.json", {"members": []})["members"])}
+            no_cap_top = int(cfg.get("no_limit_top_n", 10))
+            big_top = int(cfg.get("bigger_buys_top_n", 15)); big_usd = float(cfg.get("bigger_buy_usd", 10.0))
+            rank = lambda q: ranks.get(q["bioguide"], 999)
+            # sells first (they free up cash), then buys from the best-ranked members
+            queue = sorted(queue, key=lambda q: (q["side"] != "SELL", rank(q)))
             for q in queue:
                 t = q["ticker"]; p = px.get(t)
+                per = big_usd if rank(q) <= big_top else float(cfg.get("per_trade_usd", 5.0))
                 if p is None:
                     say(f"No price for {t} - skipped (delisted or not a US stock)"); continue
                 if q["side"] == "BUY":
                     fk = (q["bioguide"], q["filed"])
                     used = sum(1 for x in trades if x.get("side") == "BUY" and x.get("mode") == ("LIVE" if live else "SIM")
                                and (x.get("bioguide"), x.get("filed")) == fk)
-                    if used >= cap:
+                    if used >= cap and rank(q) > no_cap_top:
                         capped += 1; continue
                 pos = port["positions"].setdefault(t, {})
                 if q["side"] == "BUY":
@@ -262,7 +270,7 @@ def main():
                     lot["qty"] += qty; lot["cost"] += per
                     trades.append(dict(q, time=NOW.isoformat(timespec="seconds"), usd=per, qty=round(qty, 6), price=p,
                                        mode="LIVE" if live else "SIM", order=oid))
-                    say(f"{'LIVE' if live else 'SIM'} BUY ${per:.2f} of {t} @ ${p:,.2f} - copying {q['member']}")
+                    say(f"{'LIVE' if live else 'SIM'} BUY ${per:.2f} of {t} @ ${p:,.2f} - copying {q['member']} (#{rank(q)})")
                 else:
                     lot = pos.get(q["bioguide"])
                     if not lot or lot["qty"] <= 0:
@@ -282,7 +290,7 @@ def main():
                     del pos[q["bioguide"]]
                 if not pos: port["positions"].pop(t, None)
                 time.sleep(0.3)
-            if capped: say(f"Skipped {capped} buy(s): limit of {cap} copied buys per filing")
+            if capped: say(f"Skipped {capped} buy(s): limit of {cap} copied buys per filing (members ranked below #{no_cap_top})")
             queue = keep
         # value the book
         port["positions"] = {k: v for k, v in port["positions"].items() if v}
