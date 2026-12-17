@@ -285,6 +285,7 @@ def main():
             if capped: say(f"Skipped {capped} buy(s): limit of {cap} copied buys per filing")
             queue = keep
         # value the book
+        port["positions"] = {k: v for k, v in port["positions"].items() if v}
         held = list(port["positions"])
         px = last_prices(held) if held else {}
         val = 0.0
