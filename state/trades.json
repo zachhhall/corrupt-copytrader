@@ -126,5 +126,22 @@
   "price": 49.689998626708984,
   "mode": "LIVE",
   "order": "af8be9c1-9c8b-4b0d-8dad-b0a7fba78f56"
+ },
+ {
+  "side": "SELL",
+  "ticker": "BE",
+  "bioguide": "C001123",
+  "member": "Gilbert Ray Cisneros, Jr.",
+  "their_amount": "$1,001-$15,000",
+  "their_date": "2026-11-09",
+  "filed": "2026-12-15",
+  "asset": "ST",
+  "time": "2026-12-17T14:39:05+00:00",
+  "usd": 5.58,
+  "qty": 0.026616,
+  "price": 209.8350067138672,
+  "mode": "LIVE",
+  "order": "29a6f6e4-5e7f-4b24-b0f1-0dea54db45c7",
+  "pnl": 0.58
  }
 ]
