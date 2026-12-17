@@ -194,11 +194,18 @@ def main():
             seen["_init"] = str(NOW.date())
             say(f"First run: recorded {len(seen) - 1} existing filings as already seen. Watching {len(fol)} members for NEW filings.")
         for meta, rows in found:
-            buys = [r for r in rows if r["type"] == "buy" and not r.get("put") and (r["asset"] == "ST" or cfg.get("copy_options_as_stock", True))]
-            sells = [r for r in rows if r["type"] == "sell"]
+            # judge each stock by the member's LATEST transaction in this filing:
+            # bought then sold = already closed -> don't buy; sold then bought = holding -> buy
+            last = {}
+            for r in sorted(rows, key=lambda r: r["traded"]):
+                if r["type"] in ("buy", "sell"): last[r["ticker"]] = r
+            buys = [r for r in last.values() if r["type"] == "buy" and not r.get("put") and (r["asset"] == "ST" or cfg.get("copy_options_as_stock", True))]
+            sells = [r for r in last.values() if r["type"] == "sell"]
             say(f"New {meta['chamber']} filing by {meta['member']} ({meta['filed']}): {len(buys)} buys, {len(sells)} sells"
                 + ("" if meta["status"] == "ok" else f" [{meta['status']}]"))
-            for r in {x["ticker"]: x for x in buys}.values():
+            def lo(a):
+                m = re.search(r"\$([\d,]+)", str(a)); return int(m.group(1).replace(",", "")) if m else 0
+            for r in sorted({x["ticker"]: x for x in buys}.values(), key=lambda x: -lo(x["amount"])):
                 queue.append({"side": "BUY", "ticker": r["ticker"], "bioguide": meta["bioguide"], "member": meta["member"],
                               "their_amount": r["amount"], "their_date": r["traded"], "filed": meta["filed"], "asset": r["asset"]})
             for r in {x["ticker"]: x for x in sells}.values():
@@ -224,16 +231,30 @@ def main():
             broker = Public() if live else None
             px = last_prices([q["ticker"] for q in queue])
             keep = []
+            cap = int(cfg.get("max_buys_per_filing", 3)); capped = 0
             for q in queue:
                 t = q["ticker"]; p = px.get(t)
                 if p is None:
                     say(f"No price for {t} - skipped (delisted or not a US stock)"); continue
+                if q["side"] == "BUY":
+                    fk = (q["bioguide"], q["filed"])
+                    used = sum(1 for x in trades if x.get("side") == "BUY" and x.get("mode") == ("LIVE" if live else "SIM")
+                               and (x.get("bioguide"), x.get("filed")) == fk)
+                    if used >= cap:
+                        capped += 1; continue
                 pos = port["positions"].setdefault(t, {})
                 if q["side"] == "BUY":
                     cash = broker.cash() if live else port["cash"]
                     if cash < per:
-                        say(f"Not enough cash for {t} (${cash:.2f}) - skipped"); continue
-                    oid = broker.order(t, True, usd=per) if live else "sim"
+                        say(f"Not enough cash for {t} (${cash:.2f}) - skipped")
+                        if not pos: port["positions"].pop(t, None)
+                        continue
+                    try:
+                        oid = broker.order(t, True, usd=per) if live else "sim"
+                    except Exception as e:
+                        say(f"Public rejected BUY {t} ({str(e)[:120]}) - skipped")
+                        if not pos: port["positions"].pop(t, None)
+                        continue
                     qty = per / p
                     if not live: port["cash"] -= per
                     else: port["invested_cost"] = round(port.get("invested_cost", 0) + per, 2)
@@ -245,9 +266,14 @@ def main():
                 else:
                     lot = pos.get(q["bioguide"])
                     if not lot or lot["qty"] <= 0:
+                        if not pos: port["positions"].pop(t, None)
                         continue      # we never copied this member into this stock
                     qty = lot["qty"]
-                    oid = broker.order(t, False, qty=qty) if live else "sim"
+                    try:
+                        oid = broker.order(t, False, qty=qty) if live else "sim"
+                    except Exception as e:
+                        say(f"Public rejected SELL {t} ({str(e)[:120]}) - will retry next run")
+                        keep.append(q); continue
                     usd = qty * p
                     if not live: port["cash"] += usd
                     trades.append(dict(q, time=NOW.isoformat(timespec="seconds"), usd=round(usd, 2), qty=round(qty, 6), price=p,
@@ -256,6 +282,7 @@ def main():
                     del pos[q["bioguide"]]
                 if not pos: port["positions"].pop(t, None)
                 time.sleep(0.3)
+            if capped: say(f"Skipped {capped} buy(s): limit of {cap} copied buys per filing")
             queue = keep
         # value the book
         held = list(port["positions"])
