@@ -7,20 +7,15 @@ DST="$HOME/CopyTrader"
 APP="$HOME/Applications/Corrupt Copytrader.app"
 echo "== Installing Corrupt Copytrader =="
 mkdir -p "$DST" "$HOME/Applications"
-cp "$SRC/copytrader_app.py" "$SRC/panel.html" "$DST/"
+cp "$SRC/copytrader_app.py" "$SRC/panel.html" "$SRC/account.py" "$DST/"
 RUN=""; if [ "$(sysctl -n hw.optional.arm64 2>/dev/null)" = "1" ]; then RUN="arch -arm64"; fi
 
-PY=""
-if [ -x "$HOME/JARVIS-BTC/.venv/bin/python" ] && $RUN "$HOME/JARVIS-BTC/.venv/bin/python" -c "import webview" >/dev/null 2>&1; then
-  PY="$HOME/JARVIS-BTC/.venv/bin/python"; echo "Using the Python setup from DLO."
-else
-  echo "Setting up Python for the app (about a minute)..."
-  [ -x "$DST/.venv/bin/python" ] || $RUN python3 -m venv "$DST/.venv"
-  $RUN "$DST/.venv/bin/python" -m pip install -q --disable-pip-version-check --upgrade pip
-  $RUN "$DST/.venv/bin/python" -m pip install -q --disable-pip-version-check pywebview
-  PY="$DST/.venv/bin/python"
-fi
-$RUN "$PY" -c "import webview" && echo "Window component: OK"
+echo "Setting up Python for the app (about a minute)..."
+[ -x "$DST/.venv/bin/python" ] || $RUN python3 -m venv "$DST/.venv"
+PY="$DST/.venv/bin/python"
+$RUN "$PY" -m pip install -q --disable-pip-version-check --upgrade pip
+$RUN "$PY" -m pip install -q --disable-pip-version-check --upgrade pywebview publicdotcom-py
+$RUN "$PY" -c "import webview, public_api_sdk" && echo "Window + Public components: OK"
 echo "$PY" > "$DST/python_path"
 
 rm -rf "$APP"; mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"

@@ -24,6 +24,37 @@ LINKS = {
     "repo": f"https://github.com/{REPO}",
 }
 CACHE = {"t": 0, "data": None}
+import account as ACC
+PUB = ACC.PublicAccount()
+ACCT = {"snap": None, "rows": None, "err": None, "t": 0, "busy": False}
+
+
+def refresh_account(force=False):
+    """Live total every ~2 min; the daily history is rebuilt in the background (cached 30 min)."""
+    if ACCT["busy"] or (not force and time.time() - ACCT["t"] < 110): return
+    ACCT["busy"] = True
+    try:
+        if not PUB.connect():
+            ACCT.update(err=PUB.err, snap=None); return
+        snap = PUB.snapshot()
+        ACCT.update(snap=snap, err=None, t=time.time())
+        try:
+            ACCT["rows"] = PUB.history(snap)
+        except Exception as e:
+            ACCT["hist_err"] = f"History unavailable ({type(e).__name__}: {str(e)[:120]})"
+    except Exception as e:
+        ACCT["err"] = f"Public error ({type(e).__name__}: {str(e)[:120]})"
+    finally:
+        ACCT["busy"] = False
+
+
+def account_state():
+    try:
+        snaps = json.load(open(ACC.SNAP_F))[-400:]
+    except Exception:
+        snaps = []
+    return {"snap": ACCT["snap"], "rows": ACCT["rows"], "err": ACCT["err"], "hist_err": ACCT.get("hist_err"),
+            "loading": ACCT["busy"] and not ACCT["rows"], "snaps": snaps}
 SEEN = {"n": None}
 
 
@@ -85,11 +116,21 @@ class H(BaseHTTPRequestHandler):
             return self.send(200, open(os.path.join(HERE, "panel.html"), "rb").read(), "text/html; charset=utf-8")
         if self.path.startswith("/api/state"):
             return self.send(200, json.dumps(fetch(force="force" in self.path)))
+        if self.path.startswith("/api/account"):
+            threading.Thread(target=refresh_account, daemon=True).start()
+            return self.send(200, json.dumps(account_state(), default=str))
         self.send(404, '{"error":"not found"}')
 
     def do_POST(self):
         if not self.ok(): return self.send(403, '{"error":"forbidden"}')
         body = json.loads(self.rfile.read(int(self.headers.get("Content-Length") or 0)) or b"{}")
+        if self.path == "/api/public_key":
+            k = str(body.get("key", "")).strip()
+            if len(k) < 10: return self.send(400, '{"error":"That doesn\'t look like a Public API key"}')
+            ACC.save_key(k); PUB.c = None
+            refresh_account(force=True)
+            if ACCT["err"]: return self.send(400, json.dumps({"error": ACCT["err"]}))
+            return self.send(200, json.dumps(account_state(), default=str))
         if self.path == "/api/open" and body.get("link") in LINKS:      # only our own GitHub pages
             webbrowser.open(LINKS[body["link"]])
             return self.send(200, '{"ok":true}')
@@ -99,6 +140,8 @@ class H(BaseHTTPRequestHandler):
 def poller():
     while True:
         try: fetch(force=True)
+        except Exception: pass
+        try: refresh_account()
         except Exception: pass
         time.sleep(120)
 

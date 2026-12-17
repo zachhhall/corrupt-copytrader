@@ -68,6 +68,22 @@ code{font-family:'JetBrains Mono',Menlo,monospace;background:var(--s2);border:1p
 .box input{width:100%;padding:11px 12px;background:var(--bg);border:1px solid var(--bd2);border-radius:10px;color:var(--tx);font-size:14px;margin-bottom:14px;outline:none}
 .box input:focus{border-color:var(--b1)}
 .mrow{display:flex;gap:10px}.mrow .btn{margin:0}.btn.danger{background:var(--dn);color:#fff}
+
+.acct-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:6px}
+.acct-k{font-size:12px;color:var(--mu);font-weight:600}
+.acct-v{font-size:32px;font-weight:700;letter-spacing:-.01em;margin-top:2px}
+.acct-pl{font-size:14px;font-weight:600;margin-top:4px}
+.tabs{display:flex;gap:4px;background:var(--s2);border:1px solid var(--bd);border-radius:10px;padding:3px}
+.tabs button{border:0;background:transparent;color:var(--mu);font-size:12px;font-weight:600;padding:6px 10px;border-radius:7px;cursor:pointer}
+.tabs button.act{background:var(--s3);color:var(--tx)}
+.acct-ctl{display:flex;gap:8px;flex-wrap:wrap}
+.acw{position:relative;height:260px;margin-top:10px}
+#acanvas{position:absolute;inset:0;width:100%;height:100%}
+.tip{position:absolute;pointer-events:none;background:var(--s3);border:1px solid var(--bd2);border-radius:9px;padding:8px 10px;font-size:12px;display:none;white-space:nowrap;box-shadow:0 8px 24px rgba(0,0,0,.4)}
+.tip b{display:block;font-size:13px;margin-bottom:2px}
+.minis{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--bd);border:1px solid var(--bd);border-radius:12px;overflow:hidden;margin-top:14px}
+.connect{display:flex;gap:10px;margin-top:10px}.connect input{flex:1;padding:11px 12px;background:var(--bg);border:1px solid var(--bd2);border-radius:10px;color:var(--tx);font-size:14px;outline:none}
+.connect .btn{width:auto;margin:0;padding:11px 18px}
 @media (max-width:1100px){main{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}.meta{display:none}}
 </style>
 </head>
@@ -83,6 +99,30 @@ code{font-family:'JetBrains Mono',Menlo,monospace;background:var(--s2);border:1p
 
 <main>
   <div class="col">
+    <section class="card" id="acctcard">
+      <div class="acct-head">
+        <div><div class="acct-k">Your Public account · everything in it</div>
+          <div class="acct-v num" id="a-total">—</div>
+          <div class="acct-pl num" id="a-pl">Loading from Public…</div></div>
+        <div class="acct-ctl">
+          <div class="tabs" id="a-mode"><button data-m="value" class="act">Value</button><button data-m="pnl">Profit / loss</button></div>
+          <div class="tabs" id="a-range"><button data-r="7">1W</button><button data-r="30" class="act">1M</button><button data-r="90">3M</button><button data-r="365">1Y</button><button data-r="0">All</button></div>
+        </div>
+      </div>
+      <div id="a-connect" style="display:none">
+        <p class="note">Connect your Public account to see its total and profit/loss here. Your key stays on this Mac. It isn't sent to GitHub or shown anywhere.</p>
+        <div class="connect"><input id="a-key" type="password" placeholder="Paste your Public API key" autocomplete="off"><button class="btn pri" id="a-save">Connect</button></div>
+        <div class="err" id="a-err"></div>
+      </div>
+      <div class="acw" id="a-wrap"><canvas id="acanvas"></canvas><div class="tip" id="a-tip"></div></div>
+      <div class="minis" id="a-minis">
+        <div class="st"><div class="k">Cash</div><div class="v num" id="a-cash">—</div></div>
+        <div class="st"><div class="k">Invested</div><div class="v num" id="a-inv">—</div></div>
+        <div class="st"><div class="k">Deposited in range</div><div class="v num" id="a-dep">—</div></div>
+        <div class="st"><div class="k">Bot's copied trades</div><div class="v num" id="a-bot">—</div></div>
+      </div>
+      <div class="note" id="a-note" style="margin-top:10px"></div>
+    </section>
     <section class="card">
       <div class="stats">
         <div class="st"><div class="k">Cash</div><div class="v num" id="cash">—</div></div>
@@ -203,6 +243,58 @@ $("b-mode").onclick=()=>{if(!D||!D.status)return;const live=D.status.mode==="liv
 $("runnow").onclick=()=>how("Watch the bot work",`<p>The bot already checks for new filings <b>every 15 minutes, around the clock</b>, so there's nothing to start.</p><p>Click <b>Open GitHub</b> to see its runs live. A yellow dot means it's running right now.</p>`,"run");
 async function poll(force){try{render(await api("/api/state"+(force?"?force":"")))}catch(e){$("err").textContent="App engine offline"}}
 poll(true);setInterval(()=>poll(false),20000);
+
+// ---------------- Public account card
+let A=null,AM="value",AR=30;
+const fmtD=d=>new Date(d+"T12:00:00").toLocaleDateString([],{month:"short",day:"numeric",year:"2-digit"});
+function arows(){if(!A||!A.rows)return[];let r=A.rows;if(AR>0)r=r.slice(-AR-1);return r}
+function arender(){
+  const need=A&&A.err==="no_key";$("a-connect").style.display=need?"block":"none";
+  $("a-wrap").style.display=need?"none":"block";$("a-minis").style.display=need?"none":"grid";
+  if(need){$("a-total").textContent="—";$("a-pl").textContent="Not connected";return}
+  if(A&&A.err){$("a-pl").textContent=A.err;$("a-pl").className="acct-pl neg";}
+  const sn=A&&A.snap;if(!sn){adraw();return}
+  $("a-total").textContent=usd(sn.total);$("a-cash").textContent=usd(sn.cash);$("a-inv").textContent=usd(sn.invested);
+  const R=arows();
+  if(R.length>1){const f=R[0],l=R[R.length-1],pl=l.pnl-f.pnl,dep=l.deposits-f.deposits,base=f.value+dep;
+    const pct=base>0?pl/base*100:0;
+    $("a-pl").textContent=`${pl>=0?"+":""}${usd(pl)} (${pct>=0?"+":""}${pct.toFixed(2)}%) · ${({7:"past week",30:"past month",90:"past 3 months",365:"past year",0:"all time"})[AR]}`;
+    $("a-pl").className="acct-pl num "+(pl>=0?"pos":"neg");$("a-dep").textContent=usd(dep)}
+  else if(!A.err){$("a-pl").textContent=A.loading?"Building your history from Public…":(A.hist_err||"");$("a-pl").className="acct-pl"}
+  // bot's own copied positions (live book) from GitHub data
+  if(D&&D.portfolio_live){const lb=D.portfolio_live,c=lb.invested_cost||0,v=lb.total_value||0;
+    $("a-bot").innerHTML=c?`<span class="${v-c>=0?"pos":"neg"}">${v-c>=0?"+":""}${usd(v-c)}</span>`:"—"}
+  $("a-note").textContent=A.hist_err?A.hist_err:(R.length?"History is rebuilt from your Public deposits, trades and daily prices; the latest point is Public's live total. Deposits and withdrawals aren't counted as profit.":"");
+  adraw();
+}
+function adraw(){
+  const c=$("acanvas"),dpr=window.devicePixelRatio||1,W=c.clientWidth,H=c.clientHeight;if(!W)return;
+  c.width=W*dpr;c.height=H*dpr;const x=c.getContext("2d");x.scale(dpr,dpr);x.clearRect(0,0,W,H);
+  const R=arows();if(R.length<2){x.fillStyle="#5d6375";x.font="13px Inter";x.fillText(A&&A.loading?"Loading your account history from Public…":"Waiting for data…",4,22);return}
+  const key=AM==="value"?"value":"pnl",base=AM==="pnl"?R[0].pnl:0,ys=R.map(r=>r[key]-base);
+  let lo=Math.min(...ys),hi=Math.max(...ys);if(AM==="pnl"){lo=Math.min(lo,0);hi=Math.max(hi,0)}const pad=(hi-lo)*.12||1;lo-=pad;hi+=pad;
+  const L=8,Rr=64,T=10,B=24,X=i=>L+(W-L-Rr)*i/(R.length-1),Y=v=>T+(H-T-B)*(1-(v-lo)/(hi-lo));
+  const up=ys[ys.length-1]>=(AM==="pnl"?0:ys[0]),col=up?"#16c784":"#ea3943";
+  x.font="11px 'JetBrains Mono',Menlo,monospace";x.fillStyle="#5d6375";x.strokeStyle="#1c2029";x.lineWidth=1;
+  for(let k=0;k<=4;k++){const v=lo+(hi-lo)*k/4,y=Y(v);x.beginPath();x.moveTo(L,y);x.lineTo(W-Rr,y);x.stroke();x.fillText((v<0?"-$":"$")+Math.abs(v).toFixed(Math.abs(hi-lo)<20?2:0),W-Rr+8,y+4)}
+  [0,Math.floor((R.length-1)/2),R.length-1].forEach((i,j)=>{const t=fmtD(R[i].date);x.fillText(t,j===2?X(i)-x.measureText(t).width:j===1?X(i)-x.measureText(t).width/2:X(i),H-6)});
+  if(AM==="pnl"){x.strokeStyle="#3a4050";x.setLineDash([4,4]);x.beginPath();x.moveTo(L,Y(0));x.lineTo(W-Rr,Y(0));x.stroke();x.setLineDash([])}
+  const g=x.createLinearGradient(0,T,0,H-B);g.addColorStop(0,up?"rgba(22,199,132,.22)":"rgba(234,57,67,.22)");g.addColorStop(1,"rgba(0,0,0,0)");
+  x.beginPath();ys.forEach((v,i)=>i?x.lineTo(X(i),Y(v)):x.moveTo(X(i),Y(v)));x.lineTo(X(R.length-1),H-B);x.lineTo(X(0),H-B);x.closePath();x.fillStyle=g;x.fill();
+  x.strokeStyle=col;x.lineWidth=2;x.lineJoin="round";x.beginPath();ys.forEach((v,i)=>i?x.lineTo(X(i),Y(v)):x.moveTo(X(i),Y(v)));x.stroke();
+  x.fillStyle=col;x.beginPath();x.arc(X(R.length-1),Y(ys[ys.length-1]),4,0,7);x.fill();
+  c.onmousemove=e=>{const rect=c.getBoundingClientRect(),mx=e.clientX-rect.left,i=Math.max(0,Math.min(R.length-1,Math.round((mx-L)/(W-L-Rr)*(R.length-1)))),r=R[i],tp=$("a-tip");
+    adraw();const xx=c.getContext("2d");xx.setTransform(dpr,0,0,dpr,0,0);xx.strokeStyle="#5d6375";xx.beginPath();xx.moveTo(X(i),T);xx.lineTo(X(i),H-B);xx.stroke();
+    xx.fillStyle=col;xx.beginPath();xx.arc(X(i),Y(ys[i]),4,0,7);xx.fill();
+    const pl=r.pnl-R[0].pnl;tp.innerHTML=`<b>${fmtD(r.date)}</b>Value ${usd(r.value)}<br><span class="${pl>=0?"pos":"neg"}">P/L ${pl>=0?"+":""}${usd(pl)}</span>`;
+    tp.style.display="block";tp.style.left=Math.min(X(i)+12,W-150)+"px";tp.style.top="8px"};
+  c.onmouseleave=()=>{$("a-tip").style.display="none";adraw()};
+}
+document.querySelectorAll("#a-range button").forEach(b=>b.onclick=()=>{AR=+b.dataset.r;document.querySelectorAll("#a-range button").forEach(z=>z.classList.toggle("act",z===b));arender()});
+document.querySelectorAll("#a-mode button").forEach(b=>b.onclick=()=>{AM=b.dataset.m;document.querySelectorAll("#a-mode button").forEach(z=>z.classList.toggle("act",z===b));adraw()});
+$("a-save").onclick=async()=>{$("a-err").textContent="Connecting…";try{A=await api("/api/public_key",{key:$("a-key").value});$("a-key").value="";$("a-err").textContent="";arender()}catch(e){$("a-err").textContent=e.message}};
+async function apoll(){try{A=await api("/api/account");arender()}catch(e){}}
+apoll();setInterval(apoll,15000);window.addEventListener("resize",adraw);
 </script>
 </body>
 </html>
