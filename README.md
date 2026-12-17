@@ -10,7 +10,7 @@ Copies new stock purchases disclosed by selected members of Congress. Runs on Gi
 - **When:** every 15 minutes, 24/7 (`copybot` workflow; each run lasts ~5.5h and starts its replacement).
 - **Mode:** simulation by default (a $100 paper account). The app's **Go live** button creates `control/LIVE`, which switches to real orders on Public
   using the `PUBLIC_API_SECRET` repository secret. `"enabled": false` pauses it.
-- **Mac app:** `mac/` — shows copied trades and holdings with no login (reads this public repo); control buttons open the right GitHub page.
+- **Mac app (AIPAC Trader):** `mac/` — shows copied trades and holdings with no login (reads this public repo); control buttons open the right GitHub page.
 
 Reality check (from `research/rank.py`): ranked on filings up to mid-2025 and judged on later filings, copies of the
 top group beat the S&P 500 by about +0.02% per trade — roughly the same as holding the index. Filings arrive about

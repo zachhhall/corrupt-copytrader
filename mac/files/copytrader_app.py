@@ -1,5 +1,5 @@
 """
-Corrupt Copytrader - Mac app. Shows what the GitHub bot is doing. No login needed.
+AIPAC Trader - Mac app. Shows what the GitHub bot is doing. No login needed.
 
 The bot runs on GitHub's servers (your Mac can be off). The repository is public, so this app reads the bot's
 files straight from GitHub with no token. Control buttons (pause, simulation/live, run now) open the right
@@ -19,7 +19,7 @@ LINKS = {
     "config": f"https://github.com/{REPO}/edit/main/state/config.json",
     "run": f"https://github.com/{REPO}/actions/workflows/copybot.yml",
     "secret": f"https://github.com/{REPO}/settings/secrets/actions/new",
-    "golive": f"https://github.com/{REPO}/new/main?filename=control/LIVE&value=Live%20trading%20switched%20on%20from%20the%20Copytrader%20app",
+    "golive": f"https://github.com/{REPO}/new/main?filename=control/LIVE&value=Live%20trading%20switched%20on%20from%20the%20AIPAC%20Trader%20app",
     "gosim": f"https://github.com/{REPO}/delete/main/control/LIVE",
     "repo": f"https://github.com/{REPO}",
 }
@@ -83,7 +83,7 @@ def fetch(force=False):
         n = len(d["trades"])
         if SEEN["n"] is not None and n > SEEN["n"]:
             for t in d["trades"][SEEN["n"]:]:
-                notify("Copytrader " + t["side"], f"{t['mode']} {t['side']} ${t['usd']:.2f} of {t['ticker']} - copying {t['member']}")
+                notify("AIPAC Trader " + t["side"], f"{t['mode']} {t['side']} ${t['usd']:.2f} of {t['ticker']} - copying {t['member']}")
         SEEN["n"] = n
         CACHE.update(t=time.time(), data=d)
         return d
@@ -156,7 +156,7 @@ def main():
     except Exception:
         webbrowser.open(url)
         while True: time.sleep(3600)
-    webview.create_window("Corrupt Copytrader", url, width=1440, height=940, min_size=(1100, 720), background_color="#0a0b0f")
+    webview.create_window("AIPAC Trader", url, width=1440, height=940, min_size=(1100, 720), background_color="#0a0b0f")
     webview.start()
     srv.shutdown()
 
