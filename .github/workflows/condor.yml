@@ -1,0 +1,46 @@
+name: condor-paper
+# Live PAPER test of the 0DTE iron-condor bot with real Public quotes. No orders are ever sent.
+# Each run lasts ~5.5h, then starts its own replacement; the schedule is only a backup.
+on:
+  schedule:
+    - cron: "41 */4 * * *"
+  push:
+    paths: ["jobs/condor.txt"]
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: write
+concurrency: { group: condor-paper, cancel-in-progress: false }
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11", cache: pip }
+      - name: Install
+        run: pip install -q numpy scipy pandas yfinance publicdotcom-py
+      - name: Paper-trade condors on real quotes
+        env:
+          PUBLIC_API_SECRET: ${{ secrets.PUBLIC_API_SECRET }}
+        run: |
+          git config user.name "copytrader-bot"
+          git config user.email "copytrader-bot@users.noreply.github.com"
+          python -u condor/paper.py 325 > condor_run.log 2>&1 &
+          PID=$!
+          save() {
+            python condor/summary.py > /dev/null 2>&1 || true
+            git add -A condor/state
+            if git commit -q -m "condor paper $(date -u +%Y-%m-%dT%H:%MZ) [skip ci]"; then
+              for i in 1 2 3; do git pull -q --rebase origin main && git push -q origin main && break; sleep 5; done
+            fi
+          }
+          while kill -0 $PID 2>/dev/null; do sleep 600; save; done
+          tail -20 condor_run.log
+          save
+      - name: Start the next run
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run condor.yml --ref main
