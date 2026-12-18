@@ -1,5 +1,5 @@
 {
- "last_run": "2026-12-18T17:49:48+00:00",
+ "last_run": "2026-12-18T18:04:53+00:00",
  "mode": "live",
  "enabled": true,
  "market_open": true,
@@ -8,8 +8,6 @@
  "public_ok": true,
  "following": 18,
  "log": [
-  "2026-12-16 22:49 ET  Market closed - 63 order(s) will fill at the next run during market hours",
-  "2026-12-16 22:49 ET  Done (LIVE). 9 positions copied, worth $40.52",
   "2026-12-16 23:05 ET  Market closed - 63 order(s) will fill at the next run during market hours",
   "2026-12-16 23:05 ET  Done (LIVE). 9 positions copied, worth $40.52",
   "2026-12-16 23:20 ET  Market closed - 63 order(s) will fill at the next run during market hours",
@@ -207,7 +205,9 @@
   "2026-12-18 12:04 ET  Done (LIVE). 7 positions copied, worth $38.46",
   "2026-12-18 12:19 ET  Done (LIVE). 7 positions copied, worth $38.44",
   "2026-12-18 12:34 ET  Done (LIVE). 7 positions copied, worth $38.43",
-  "2026-12-18 12:49 ET  Done (LIVE). 7 positions copied, worth $38.26"
+  "2026-12-18 12:49 ET  Done (LIVE). 7 positions copied, worth $38.26",
+  "2026-12-18 13:04 ET  Senate filing site problem (JSONDecodeError: Expecting value: line 1 column 1 (char 0)) - will retry next run",
+  "2026-12-18 13:04 ET  Done (LIVE). 7 positions copied, worth $38.24"
  ],
  "queue": []
 }
