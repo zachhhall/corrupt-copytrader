@@ -143,5 +143,53 @@
   "mode": "LIVE",
   "order": "29a6f6e4-5e7f-4b24-b0f1-0dea54db45c7",
   "pnl": 0.58
+ },
+ {
+  "side": "BUY",
+  "ticker": "MTZ",
+  "bioguide": "K000398",
+  "member": "Thomas H. Kean, Jr.",
+  "their_amount": "$1,001-$15,000",
+  "their_date": "2026-11-03",
+  "filed": "2026-12-17",
+  "asset": "ST",
+  "time": "2026-12-18T20:36:20+00:00",
+  "usd": 10.0,
+  "qty": 0.053342,
+  "price": 187.47000122070312,
+  "mode": "LIVE",
+  "order": "c12c9b80-3b06-4b50-a374-0e357ca3ea99"
+ },
+ {
+  "side": "BUY",
+  "ticker": "TLN",
+  "bioguide": "K000398",
+  "member": "Thomas H. Kean, Jr.",
+  "their_amount": "$1,001-$15,000",
+  "their_date": "2026-11-10",
+  "filed": "2026-12-17",
+  "asset": "ST",
+  "time": "2026-12-18T20:36:20+00:00",
+  "usd": 10.0,
+  "qty": 0.024361,
+  "price": 410.489990234375,
+  "mode": "LIVE",
+  "order": "c25cf74b-2d2a-4ead-a4d5-f479a75aa7e9"
+ },
+ {
+  "side": "BUY",
+  "ticker": "AKAM",
+  "bioguide": "K000398",
+  "member": "Thomas H. Kean, Jr.",
+  "their_amount": "$1,001-$15,000",
+  "their_date": "2026-11-25",
+  "filed": "2026-12-17",
+  "asset": "ST",
+  "time": "2026-12-18T20:36:20+00:00",
+  "usd": 10.0,
+  "qty": 0.084115,
+  "price": 118.88500213623047,
+  "mode": "LIVE",
+  "order": "ba916d27-6b88-40bd-bcbf-a97095bef35d"
  }
 ]
