@@ -6,7 +6,7 @@
     "qty": 0.023021317481447635,
     "cost": 5.0,
     "member": "Gilbert Ray Cisneros, Jr.",
-    "price": 223.52000427246094,
+    "price": 223.7050018310547,
     "value": 5.15
    }
   },
@@ -15,8 +15,8 @@
     "qty": 0.01129248111952158,
     "cost": 5.0,
     "member": "Gilbert Ray Cisneros, Jr.",
-    "price": 514.385009765625,
-    "value": 5.81
+    "price": 513.9249877929688,
+    "value": 5.8
    }
   },
   "APP": {
@@ -24,7 +24,7 @@
     "qty": 0.01138601999113803,
     "cost": 5.0,
     "member": "Gilbert Ray Cisneros, Jr.",
-    "price": 485.3999938964844,
+    "price": 486.0849914550781,
     "value": 5.53
    }
   },
@@ -33,7 +33,7 @@
     "qty": 0.10356255439973351,
     "cost": 5.0,
     "member": "Gilbert Ray Cisneros, Jr.",
-    "price": 50.349998474121094,
+    "price": 50.34000015258789,
     "value": 5.21
    }
   },
@@ -42,8 +42,8 @@
     "qty": 0.06444959889132844,
     "cost": 5.0,
     "member": "Gilbert Ray Cisneros, Jr.",
-    "price": 79.11000061035156,
-    "value": 5.1
+    "price": 79.04000091552734,
+    "value": 5.09
    }
   },
   "BOOT": {
@@ -51,8 +51,8 @@
     "qty": 0.037522042826062064,
     "cost": 5.0,
     "member": "Gilbert Ray Cisneros, Jr.",
-    "price": 144.19000244140625,
-    "value": 5.41
+    "price": 143.01499938964844,
+    "value": 5.37
    }
   },
   "KMX": {
@@ -60,14 +60,14 @@
     "qty": 0.1006238707624443,
     "cost": 5.0,
     "member": "Gilbert Ray Cisneros, Jr.",
-    "price": 60.474998474121094,
-    "value": 6.09
+    "price": 60.439998626708984,
+    "value": 6.08
    }
   }
  },
  "start_cash": null,
- "invested_value": 38.29,
- "total_value": 38.29,
- "updated": "2026-12-18T19:05:58+00:00",
+ "invested_value": 38.24,
+ "total_value": 38.24,
+ "updated": "2026-12-18T19:21:02+00:00",
  "invested_cost": 40.0
 }
