@@ -6,8 +6,8 @@
     "qty": 0.023021317481447635,
     "cost": 5.0,
     "member": "Gilbert Ray Cisneros, Jr.",
-    "price": null,
-    "value": null
+    "price": 222.14999389648438,
+    "value": 5.11
    }
   },
   "AMD": {
@@ -93,8 +93,8 @@
   }
  },
  "start_cash": null,
- "invested_value": 67.94,
- "total_value": 67.94,
- "updated": "2026-12-20T09:50:38+00:00",
+ "invested_value": 68.05,
+ "total_value": 68.05,
+ "updated": "2026-12-20T10:05:43+00:00",
  "invested_cost": 70.0
 }
