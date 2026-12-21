@@ -1,5 +1,5 @@
 {
- "last_run": "2026-12-21T17:48:02+00:00",
+ "last_run": "2026-12-21T18:03:07+00:00",
  "mode": "live",
  "enabled": true,
  "market_open": true,
@@ -8,12 +8,6 @@
  "public_ok": true,
  "following": 18,
  "log": [
-  "2026-12-19 11:28 ET  Done (LIVE). 10 positions copied, worth $68.05",
-  "2026-12-19 11:43 ET  Done (LIVE). 10 positions copied, worth $68.05",
-  "2026-12-19 11:58 ET  Done (LIVE). 10 positions copied, worth $68.05",
-  "2026-12-19 12:14 ET  Done (LIVE). 10 positions copied, worth $68.05",
-  "2026-12-19 12:29 ET  Done (LIVE). 10 positions copied, worth $68.05",
-  "2026-12-19 12:44 ET  Done (LIVE). 10 positions copied, worth $68.05",
   "2026-12-19 12:59 ET  Done (LIVE). 10 positions copied, worth $68.05",
   "2026-12-19 13:14 ET  Done (LIVE). 10 positions copied, worth $68.05",
   "2026-12-19 13:29 ET  Done (LIVE). 10 positions copied, worth $68.05",
@@ -207,7 +201,13 @@
   "2026-12-21 12:02 ET  Done (LIVE). 10 positions copied, worth $67.83",
   "2026-12-21 12:17 ET  Done (LIVE). 10 positions copied, worth $67.83",
   "2026-12-21 12:32 ET  Done (LIVE). 10 positions copied, worth $68.02",
-  "2026-12-21 12:48 ET  Done (LIVE). 10 positions copied, worth $68.19"
+  "2026-12-21 12:48 ET  Done (LIVE). 10 positions copied, worth $68.19",
+  "2026-12-21 13:03 ET  New house filing by Dan Newhouse (2026-12-18): 18 buys, 8 sells",
+  "2026-12-21 13:03 ET  LIVE BUY $10.00 of AEIS @ $228.41 - copying Dan Newhouse (#13)",
+  "2026-12-21 13:03 ET  LIVE BUY $10.00 of AMD @ $498.23 - copying Dan Newhouse (#13)",
+  "2026-12-21 13:03 ET  LIVE BUY $10.00 of ALB @ $84.29 - copying Dan Newhouse (#13)",
+  "2026-12-21 13:03 ET  Skipped 15 buy(s): limit of 3 copied buys per filing (members ranked below #10)",
+  "2026-12-21 13:03 ET  Done (LIVE). 12 positions copied, worth $97.99"
  ],
  "queue": []
 }

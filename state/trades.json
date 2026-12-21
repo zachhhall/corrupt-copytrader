@@ -191,5 +191,53 @@
   "price": 118.88500213623047,
   "mode": "LIVE",
   "order": "ba916d27-6b88-40bd-bcbf-a97095bef35d"
+ },
+ {
+  "side": "BUY",
+  "ticker": "AEIS",
+  "bioguide": "N000189",
+  "member": "Dan Newhouse",
+  "their_amount": "$1,001-$15,000",
+  "their_date": "2026-12-11",
+  "filed": "2026-12-18",
+  "asset": "ST",
+  "time": "2026-12-21T18:03:07+00:00",
+  "usd": 10.0,
+  "qty": 0.043781,
+  "price": 228.41000366210938,
+  "mode": "LIVE",
+  "order": "6d17a303-10c1-4564-a87d-64afb747ae4c"
+ },
+ {
+  "side": "BUY",
+  "ticker": "AMD",
+  "bioguide": "N000189",
+  "member": "Dan Newhouse",
+  "their_amount": "$1,001-$15,000",
+  "their_date": "2026-12-11",
+  "filed": "2026-12-18",
+  "asset": "ST",
+  "time": "2026-12-21T18:03:07+00:00",
+  "usd": 10.0,
+  "qty": 0.020071,
+  "price": 498.2250061035156,
+  "mode": "LIVE",
+  "order": "e9b3ddb1-37ad-4047-bef5-cd793e912d48"
+ },
+ {
+  "side": "BUY",
+  "ticker": "ALB",
+  "bioguide": "N000189",
+  "member": "Dan Newhouse",
+  "their_amount": "$1,001-$15,000",
+  "their_date": "2026-12-11",
+  "filed": "2026-12-18",
+  "asset": "ST",
+  "time": "2026-12-21T18:03:07+00:00",
+  "usd": 10.0,
+  "qty": 0.118645,
+  "price": 84.28500366210938,
+  "mode": "LIVE",
+  "order": "9b0c139a-97fe-451d-b10f-922a0c0fb6a2"
  }
 ]
