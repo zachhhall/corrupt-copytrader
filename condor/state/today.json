@@ -3,5 +3,9 @@
  "done_slots": [],
  "open": [],
  "skips": {},
- "exp_today": {}
+ "exp_today": {
+  "SPY": true,
+  "QQQ": true,
+  "IWM": true
+ }
 }
