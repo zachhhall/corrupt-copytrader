@@ -6,8 +6,8 @@
     "qty": 0.023021317481447635,
     "cost": 5.0,
     "member": "Gilbert Ray Cisneros, Jr.",
-    "price": 222.7899932861328,
-    "value": 5.13
+    "price": 222.02999877929688,
+    "value": 5.11
    }
   },
   "AMD": {
@@ -15,7 +15,7 @@
     "qty": 0.01129248111952158,
     "cost": 5.0,
     "member": "Gilbert Ray Cisneros, Jr.",
-    "price": 495.5299987792969,
+    "price": 495.6700134277344,
     "value": 5.6
    }
   },
@@ -24,8 +24,8 @@
     "qty": 0.01138601999113803,
     "cost": 5.0,
     "member": "Gilbert Ray Cisneros, Jr.",
-    "price": 499.0050048828125,
-    "value": 5.68
+    "price": 497.5249938964844,
+    "value": 5.66
    }
   },
   "AZTA": {
@@ -33,7 +33,7 @@
     "qty": 0.10356255439973351,
     "cost": 5.0,
     "member": "Gilbert Ray Cisneros, Jr.",
-    "price": 50.91999816894531,
+    "price": 50.90999984741211,
     "value": 5.27
    }
   },
@@ -42,7 +42,7 @@
     "qty": 0.06444959889132844,
     "cost": 5.0,
     "member": "Gilbert Ray Cisneros, Jr.",
-    "price": 78.96499633789062,
+    "price": 78.9800033569336,
     "value": 5.09
    }
   },
@@ -51,8 +51,8 @@
     "qty": 0.037522042826062064,
     "cost": 5.0,
     "member": "Gilbert Ray Cisneros, Jr.",
-    "price": 129.89999389648438,
-    "value": 4.87
+    "price": 130.30999755859375,
+    "value": 4.89
    }
   },
   "KMX": {
@@ -60,8 +60,8 @@
     "qty": 0.1006238707624443,
     "cost": 5.0,
     "member": "Gilbert Ray Cisneros, Jr.",
-    "price": 59.48500061035156,
-    "value": 5.99
+    "price": 59.40999984741211,
+    "value": 5.98
    }
   },
   "MTZ": {
@@ -69,8 +69,8 @@
     "qty": 0.05334186768488513,
     "cost": 10.0,
     "member": "Thomas H. Kean, Jr.",
-    "price": 191.58900451660156,
-    "value": 10.22
+    "price": 190.97000122070312,
+    "value": 10.19
    }
   },
   "TLN": {
@@ -78,8 +78,8 @@
     "qty": 0.024361129961513458,
     "cost": 10.0,
     "member": "Thomas H. Kean, Jr.",
-    "price": 416.739990234375,
-    "value": 10.15
+    "price": 417.67498779296875,
+    "value": 10.18
    }
   },
   "AKAM": {
@@ -87,14 +87,14 @@
     "qty": 0.08411489944325347,
     "cost": 10.0,
     "member": "Thomas H. Kean, Jr.",
-    "price": 117.30000305175781,
-    "value": 9.87
+    "price": 117.26750183105469,
+    "value": 9.86
    }
   }
  },
  "start_cash": null,
- "invested_value": 67.87,
- "total_value": 67.87,
- "updated": "2026-12-21T16:32:39+00:00",
+ "invested_value": 67.83,
+ "total_value": 67.83,
+ "updated": "2026-12-21T16:47:44+00:00",
  "invested_cost": 70.0
 }
