@@ -1,41 +1,7 @@
 {
- "date": "2026-12-21",
- "done_slots": [
-  "SPY-90",
-  "SPY-120",
-  "SPY-150",
-  "QQQ-150",
-  "IWM-150",
-  "SPY-180",
-  "QQQ-180",
-  "IWM-180",
-  "SPY-210",
-  "QQQ-210",
-  "IWM-210",
-  "QQQ-240",
-  "IWM-240",
-  "IWM-270"
- ],
+ "date": "2026-12-22",
+ "done_slots": [],
  "open": [],
- "skips": {
-  "SPY-90": "IV/RV 0.50 < 1.2",
-  "SPY-120": "IV/RV 0.55 < 1.2",
-  "SPY-150": "IV/RV 0.57 < 1.2",
-  "QQQ-150": "IV/RV 0.50 < 1.2",
-  "IWM-150": "IV/RV 0.56 < 1.2",
-  "SPY-180": "IV/RV 0.61 < 1.2",
-  "QQQ-180": "IV/RV 0.52 < 1.2",
-  "IWM-180": "IV/RV 0.59 < 1.2",
-  "SPY-210": "IV/RV 0.57 < 1.2",
-  "QQQ-210": "IV/RV 0.50 < 1.2",
-  "IWM-210": "IV/RV 0.60 < 1.2",
-  "QQQ-240": "IV/RV 0.50 < 1.2",
-  "IWM-240": "IV/RV 0.60 < 1.2",
-  "IWM-270": "IV/RV 0.61 < 1.2"
- },
- "exp_today": {
-  "SPY": true,
-  "QQQ": true,
-  "IWM": true
- }
+ "skips": {},
+ "exp_today": {}
 }
