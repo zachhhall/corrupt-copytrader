@@ -1,11 +1,13 @@
 {
  "date": "2026-12-22",
  "done_slots": [
-  "SPY-90"
+  "SPY-90",
+  "SPY-120"
  ],
  "open": [],
  "skips": {
-  "SPY-90": "IV/RV 0.57 < 1.2"
+  "SPY-90": "IV/RV 0.57 < 1.2",
+  "SPY-120": "IV/RV 0.61 < 1.2"
  },
  "exp_today": {
   "SPY": true,
