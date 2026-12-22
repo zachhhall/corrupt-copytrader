@@ -6,8 +6,8 @@
     "qty": 0.023021317481447635,
     "cost": 5.0,
     "member": "Gilbert Ray Cisneros, Jr.",
-    "price": 222.4199981689453,
-    "value": 5.12
+    "price": 222.94000244140625,
+    "value": 5.13
    }
   },
   "AMD": {
@@ -15,15 +15,15 @@
     "qty": 0.01129248111952158,
     "cost": 5.0,
     "member": "Gilbert Ray Cisneros, Jr.",
-    "price": 466.44000244140625,
+    "price": 466.92999267578125,
     "value": 5.27
    },
    "N000189": {
     "qty": 0.02007125270208198,
     "cost": 10.0,
     "member": "Dan Newhouse",
-    "price": 466.44000244140625,
-    "value": 9.36
+    "price": 466.92999267578125,
+    "value": 9.37
    }
   },
   "APP": {
@@ -31,7 +31,7 @@
     "qty": 0.01138601999113803,
     "cost": 5.0,
     "member": "Gilbert Ray Cisneros, Jr.",
-    "price": 495.1199951171875,
+    "price": 495.44000244140625,
     "value": 5.64
    }
   },
@@ -40,7 +40,7 @@
     "qty": 0.10356255439973351,
     "cost": 5.0,
     "member": "Gilbert Ray Cisneros, Jr.",
-    "price": 50.470001220703125,
+    "price": 50.4900016784668,
     "value": 5.23
    }
   },
@@ -49,8 +49,8 @@
     "qty": 0.06444959889132844,
     "cost": 5.0,
     "member": "Gilbert Ray Cisneros, Jr.",
-    "price": 78.87999725341797,
-    "value": 5.08
+    "price": 78.91000366210938,
+    "value": 5.09
    }
   },
   "BOOT": {
@@ -58,7 +58,7 @@
     "qty": 0.037522042826062064,
     "cost": 5.0,
     "member": "Gilbert Ray Cisneros, Jr.",
-    "price": 133.35009765625,
+    "price": 133.13999938964844,
     "value": 5.0
    }
   },
@@ -67,8 +67,8 @@
     "qty": 0.1006238707624443,
     "cost": 5.0,
     "member": "Gilbert Ray Cisneros, Jr.",
-    "price": 59.59000015258789,
-    "value": 6.0
+    "price": 59.54999923706055,
+    "value": 5.99
    }
   },
   "MTZ": {
@@ -76,8 +76,8 @@
     "qty": 0.05334186768488513,
     "cost": 10.0,
     "member": "Thomas H. Kean, Jr.",
-    "price": 183.6750030517578,
-    "value": 9.8
+    "price": 183.46499633789062,
+    "value": 9.79
    }
   },
   "TLN": {
@@ -85,8 +85,8 @@
     "qty": 0.024361129961513458,
     "cost": 10.0,
     "member": "Thomas H. Kean, Jr.",
-    "price": 419.4800109863281,
-    "value": 10.22
+    "price": 420.8900146484375,
+    "value": 10.25
    }
   },
   "AKAM": {
@@ -94,8 +94,8 @@
     "qty": 0.08411489944325347,
     "cost": 10.0,
     "member": "Thomas H. Kean, Jr.",
-    "price": 119.6500015258789,
-    "value": 10.06
+    "price": 119.9197006225586,
+    "value": 10.09
    }
   },
   "AEIS": {
@@ -103,7 +103,7 @@
     "qty": 0.043780919573002425,
     "cost": 10.0,
     "member": "Dan Newhouse",
-    "price": 217.3498992919922,
+    "price": 217.47999572753906,
     "value": 9.52
    }
   },
@@ -112,14 +112,14 @@
     "qty": 0.11864506810830852,
     "cost": 10.0,
     "member": "Dan Newhouse",
-    "price": 82.63999938964844,
-    "value": 9.8
+    "price": 82.89849853515625,
+    "value": 9.84
    }
   }
  },
  "start_cash": null,
- "invested_value": 96.1,
- "total_value": 96.1,
- "updated": "2026-12-22T17:28:35+00:00",
+ "invested_value": 96.2,
+ "total_value": 96.2,
+ "updated": "2026-12-22T17:43:38+00:00",
  "invested_cost": 100.0
 }
