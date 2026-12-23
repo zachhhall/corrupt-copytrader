@@ -169,8 +169,8 @@ def try_entry(mk, sym, slot, m, exp):
     bars = [b for b in mk.minute_bars(sym) if 5 <= b["m"] < m]
     rv = gk_rv(bars)
     if rv is None or len(bars) < 30: return None, f"not enough minute bars ({len(bars)})"
-    if atm_iv / max(rv, 1e-6) < CFG["min_iv_rv"]:
-        return None, f"IV/RV {atm_iv / rv:.2f} < 1.2"
+    ratio = atm_iv / max(rv, 1e-6)
+    filter_ok = ratio >= CFG["min_iv_rv"]
 
     def pick(cp):
         best = None
@@ -192,14 +192,17 @@ def try_entry(mk, sym, slot, m, exp):
     credit_mid = mid(legs["sc"]) + mid(legs["sp"]) - mid(legs["lc"]) - mid(legs["lp"])
     width = CFG["wing"]
     if credit < CFG["min_credit_pct"] * width:
-        return None, f"credit {credit:.3f} at real bid/ask < 4% of width"
-    pos = {"id": f"{now_et().date()}-{sym}-{slot}", "date": str(now_et().date()), "sym": sym, "slot": slot, "entry_m": m,
+        return None, f"credit {credit:.3f} at real bid/ask < 4% of width (IV {atm_iv:.3f}, RV {rv:.3f})"
+    variant = "rules" if filter_ok else "no-filter"
+    pos = {"id": f"{now_et().date()}-{sym}-{slot}" + ("" if filter_ok else "-nf"), "variant": variant,
+           "iv_rv": round(ratio, 3), "katm": katm,
+           "date": str(now_et().date()), "sym": sym, "slot": slot, "entry_m": m,
            "entry_time": now_et().strftime("%H:%M"), "S": round(S, 2), "vix": round(vix, 2), "atm_iv": round(atm_iv, 4),
            "rv": round(rv, 4), "strikes": {"sc": kc, "lc": lc, "sp": kp, "lp": lp},
            "osi": {k: v["osi"] for k, v in legs.items()}, "entry_quotes": legs,
            "credit": round(credit, 4), "credit_mid": round(credit_mid, 4), "width": width,
            "stop_level": round(CFG["stop_mult"] * credit_mid, 4)}
-    return pos, "ok"
+    return pos, ("ok" if filter_ok else f"IV/RV {ratio:.2f} < 1.2 (IV {atm_iv:.3f}, RV {rv:.3f}) - tracked as no-filter")
 
 
 def close_cost(q, o):
@@ -272,7 +275,9 @@ def step(mk, state):
                 pos, why = None, f"error: {type(ex).__name__}: {str(ex)[:150]}"
             if pos:
                 state["open"].append(pos)
-                log_event({"event": "entry", **{k: pos[k] for k in ("id", "S", "strikes", "credit", "credit_mid", "atm_iv", "rv", "vix")}})
+                log_event({"event": "entry", "variant": pos["variant"], "note": why,
+                           **{k: pos[k] for k in ("id", "S", "strikes", "credit", "credit_mid", "atm_iv", "rv", "iv_rv", "vix")}})
+                if pos["variant"] != "rules": state["skips"][key] = why
             else:
                 state["skips"][key] = why
                 log_event({"event": "skip", "slot": key, "why": why})

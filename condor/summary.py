@@ -3,9 +3,7 @@ the backtest (each position risks at most 2% of the account)."""
 import json, os, math
 ST = os.path.join(os.path.dirname(os.path.abspath(__file__)), "state")
 
-def main():
-    try: tr = json.load(open(os.path.join(ST, "trades.json")))
-    except Exception: tr = []
+def stats(tr):
     tr = sorted(tr, key=lambda t: (t["date"], t["exit_time"]))
     out = {"trades": len(tr), "days": len({t["date"] for t in tr})}
     if tr:
@@ -24,9 +22,19 @@ def main():
                    by_reason={r: sum(1 for t in tr if t["reason"] == r) for r in sorted({t["reason"] for t in tr})},
                    curve=curve[-500:])
         # what the original (simulated-price) backtest expected per trade, for comparison
-        out["backtest_expected"] = {"win_rate": 0.82, "note": "original backtest used formula prices, not real quotes"}
+    return out
+
+
+def main():
+    try: tr = json.load(open(os.path.join(ST, "trades.json")))
+    except Exception: tr = []
+    out = {"rules": stats([t for t in tr if t.get("variant", "rules") == "rules"]),
+           "no_filter": stats([t for t in tr if t.get("variant") == "no-filter"]),
+           "note": "rules = the original bot's exact rules; no_filter = same trades but ignoring the IV/RV filter. "
+                   "All fills at real Public bid/ask (sell at bid, buy at ask) + $0.05/contract/leg. "
+                   "Original backtest (formula prices) expected an 82% win rate."}
     json.dump(out, open(os.path.join(ST, "summary.json"), "w"), indent=1)
-    print({k: v for k, v in out.items() if k != "curve"})
+    for k in ("rules", "no_filter"): print(k, {a: b for a, b in out[k].items() if a != "curve"})
 
 if __name__ == "__main__":
     main()
