@@ -1,0 +1,1 @@
+{"event": "entry", "variant": "no-filter", "note": "IV/RV 0.58 < 1.2 (IV 0.064, RV 0.111) - tracked as no-filter", "id": "2026-12-23-SPY-90-nf", "S": 728.86, "strikes": {"sc": 732.0, "lc": 733.0, "sp": 726.0, "lp": 725.0}, "credit": 0.14, "credit_mid": 0.16, "atm_iv": 0.0641, "rv": 0.1115, "iv_rv": 0.575, "vix": 17.0, "t": "2026-12-23T11:01:05-05:00"}
