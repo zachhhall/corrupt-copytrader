@@ -1,0 +1,51 @@
+{
+ "SPY": {
+  "bars": 385,
+  "gk_1min": 0.0785,
+  "close_to_close_1min": 0.0783,
+  "close_to_close_5min": 0.0734,
+  "gk_5min": 0.0769,
+  "yahoo_gk_1min": 0.0787,
+  "first_bar": {
+   "m": 5,
+   "o": 727.47,
+   "h": 727.94,
+   "l": 727.03,
+   "c": 727.86
+  },
+  "day_range_pct": 0.62
+ },
+ "QQQ": {
+  "bars": 385,
+  "gk_1min": 0.131,
+  "close_to_close_1min": 0.1274,
+  "close_to_close_5min": 0.1178,
+  "gk_5min": 0.1299,
+  "yahoo_gk_1min": 0.1307,
+  "first_bar": {
+   "m": 5,
+   "o": 668.24,
+   "h": 668.65,
+   "l": 667.8,
+   "c": 668.61
+  },
+  "day_range_pct": 0.98
+ },
+ "IWM": {
+  "bars": 385,
+  "gk_1min": 0.0808,
+  "close_to_close_1min": 0.093,
+  "close_to_close_5min": 0.0967,
+  "gk_5min": 0.0867,
+  "yahoo_gk_1min": 0.0809,
+  "first_bar": {
+   "m": 5,
+   "o": 266.6,
+   "h": 266.74,
+   "l": 266.38,
+   "c": 266.62
+  },
+  "day_range_pct": 0.74
+ },
+ "vix_prior_close": 17.0
+}
