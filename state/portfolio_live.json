@@ -6,8 +6,8 @@
     "qty": 0.023021317481447635,
     "cost": 5.0,
     "member": "Gilbert Ray Cisneros, Jr.",
-    "price": 223.94500732421875,
-    "value": 5.16
+    "price": 223.88999938964844,
+    "value": 5.15
    }
   },
   "AMD": {
@@ -58,7 +58,7 @@
     "qty": 0.037522042826062064,
     "cost": 5.0,
     "member": "Gilbert Ray Cisneros, Jr.",
-    "price": 130.39999389648438,
+    "price": 130.3800048828125,
     "value": 4.89
    }
   },
@@ -76,8 +76,8 @@
     "qty": 0.05334186768488513,
     "cost": 10.0,
     "member": "Thomas H. Kean, Jr.",
-    "price": 187.22999572753906,
-    "value": 9.99
+    "price": 187.1199951171875,
+    "value": 9.98
    }
   },
   "TLN": {
@@ -112,8 +112,8 @@
     "qty": 0.11864506810830852,
     "cost": 10.0,
     "member": "Dan Newhouse",
-    "price": 82.56500244140625,
-    "value": 9.8
+    "price": 82.54000091552734,
+    "value": 9.79
    }
   },
   "DXCM": {
@@ -127,8 +127,8 @@
   }
  },
  "start_cash": null,
- "invested_value": 102.45,
- "total_value": 102.45,
- "updated": "2026-12-23T21:09:53+00:00",
+ "invested_value": 102.44,
+ "total_value": 102.44,
+ "updated": "2026-12-23T21:24:57+00:00",
  "invested_cost": 105.0
 }
