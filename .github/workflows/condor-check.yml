@@ -15,8 +15,8 @@ jobs:
       - run: pip install -q numpy scipy pandas yfinance publicdotcom-py
       - env:
           PUBLIC_API_SECRET: ${{ secrets.PUBLIC_API_SECRET }}
-        run: python -u condor/selfcheck.py
+        run: python -u condor/selfcheck.py && python -u condor/diag.py
       - if: always()
         run: |
           git config user.name "copytrader-bot"; git config user.email "copytrader-bot@users.noreply.github.com"
-          git add condor/state/selfcheck.json && git commit -q -m "condor selfcheck [skip ci]" && for i in 1 2 3; do git pull -q --rebase origin main && git push -q origin main && break; sleep 5; done || true
+          git add condor/state/selfcheck.json condor/state/diag.json && git commit -q -m "condor selfcheck [skip ci]" && for i in 1 2 3; do git pull -q --rebase origin main && git push -q origin main && break; sleep 5; done || true
