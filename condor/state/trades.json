@@ -432,5 +432,67 @@
   "pnl": -20.4,
   "pnl_mid": -15.9,
   "max_loss": 85.4
+ },
+ {
+  "id": "2026-12-23-SPY-210-nf",
+  "variant": "no-filter",
+  "iv_rv": 0.611,
+  "katm": 731.0,
+  "date": "2026-12-23",
+  "sym": "SPY",
+  "slot": 210,
+  "entry_m": 211,
+  "entry_time": "13:01",
+  "S": 731.38,
+  "vix": 17.0,
+  "atm_iv": 0.0516,
+  "rv": 0.0844,
+  "strikes": {
+   "sc": 733.0,
+   "lc": 734.0,
+   "sp": 729.0,
+   "lp": 728.0
+  },
+  "osi": {
+   "sc": "SPY261223C00733000",
+   "lc": "SPY261223C00734000",
+   "sp": "SPY261223P00729000",
+   "lp": "SPY261223P00728000"
+  },
+  "entry_quotes": {
+   "sc": {
+    "osi": "SPY261223C00733000",
+    "bid": 0.16,
+    "ask": 0.17
+   },
+   "lc": {
+    "osi": "SPY261223C00734000",
+    "bid": 0.07,
+    "ask": 0.08
+   },
+   "sp": {
+    "osi": "SPY261223P00729000",
+    "bid": 0.11,
+    "ask": 0.12
+   },
+   "lp": {
+    "osi": "SPY261223P00728000",
+    "bid": 0.07,
+    "ask": 0.08
+   }
+  },
+  "credit": 0.11,
+  "credit_mid": 0.13,
+  "width": 1.0,
+  "stop_level": 0.26,
+  "last_cost": 0.27,
+  "exit_time": "13:35",
+  "reason": "stop",
+  "exit_cost": 0.27,
+  "exit_mid": 0.25,
+  "S_exit": 732.55495,
+  "pnl": -16.4,
+  "pnl_mid": -12.4,
+  "max_loss": 89.4
  }
 ]
