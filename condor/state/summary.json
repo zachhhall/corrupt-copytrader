@@ -4,8 +4,55 @@
   "days": 0
  },
  "no_filter": {
-  "trades": 0,
-  "days": 0
+  "trades": 7,
+  "days": 1,
+  "win_rate": 0.0,
+  "avg_pnl_per_contract": -19.54,
+  "avg_pnl_mid": -15.4,
+  "avg_win": null,
+  "avg_loss": -19.54,
+  "total_per_contract": -136.8,
+  "account_10k": 9726.4,
+  "account_return": -0.0274,
+  "max_drawdown": -0.0274,
+  "by_symbol": {
+   "IWM": -17.4,
+   "QQQ": -40.8,
+   "SPY": -78.6
+  },
+  "by_reason": {
+   "stop": 7
+  },
+  "curve": [
+   {
+    "date": "2026-12-23",
+    "equity": 9959.2
+   },
+   {
+    "date": "2026-12-23",
+    "equity": 9914.4
+   },
+   {
+    "date": "2026-12-23",
+    "equity": 9869.6
+   },
+   {
+    "date": "2026-12-23",
+    "equity": 9834.8
+   },
+   {
+    "date": "2026-12-23",
+    "equity": 9808.0
+   },
+   {
+    "date": "2026-12-23",
+    "equity": 9767.2
+   },
+   {
+    "date": "2026-12-23",
+    "equity": 9726.4
+   }
+  ]
  },
  "note": "rules = the original bot's exact rules; no_filter = same trades but ignoring the IV/RV filter. All fills at real Public bid/ask (sell at bid, buy at ask) + $0.05/contract/leg. Original backtest (formula prices) expected an 82% win rate."
 }
