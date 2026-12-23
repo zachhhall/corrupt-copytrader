@@ -1,5 +1,5 @@
 {
- "last_run": "2026-12-23T17:08:03+00:00",
+ "last_run": "2026-12-23T17:23:08+00:00",
  "mode": "live",
  "enabled": true,
  "market_open": true,
@@ -8,7 +8,6 @@
  "public_ok": true,
  "following": 18,
  "log": [
-  "2026-12-21 12:48 ET  Done (LIVE). 10 positions copied, worth $68.19",
   "2026-12-21 13:03 ET  New house filing by Dan Newhouse (2026-12-18): 18 buys, 8 sells",
   "2026-12-21 13:03 ET  LIVE BUY $10.00 of AEIS @ $228.41 - copying Dan Newhouse (#13)",
   "2026-12-21 13:03 ET  LIVE BUY $10.00 of AMD @ $498.23 - copying Dan Newhouse (#13)",
@@ -207,7 +206,8 @@
   "2026-12-23 11:37 ET  Done (LIVE). 13 positions copied, worth $101.57",
   "2026-12-23 11:52 ET  Done (LIVE). 13 positions copied, worth $101.37",
   "2026-12-23 12:08 ET  Senate filing site problem (JSONDecodeError: Expecting value: line 1 column 1 (char 0)) - will retry next run",
-  "2026-12-23 12:08 ET  Done (LIVE). 13 positions copied, worth $101.38"
+  "2026-12-23 12:08 ET  Done (LIVE). 13 positions copied, worth $101.38",
+  "2026-12-23 12:23 ET  Done (LIVE). 13 positions copied, worth $101.35"
  ],
  "queue": []
 }
