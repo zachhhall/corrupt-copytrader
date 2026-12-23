@@ -239,5 +239,21 @@
   "price": 84.28500366210938,
   "mode": "LIVE",
   "order": "9b0c139a-97fe-451d-b10f-922a0c0fb6a2"
+ },
+ {
+  "side": "BUY",
+  "ticker": "DXCM",
+  "bioguide": "D000032",
+  "member": "Byron Donalds",
+  "their_amount": "$1,001-$15,000",
+  "their_date": "2026-11-10",
+  "filed": "2026-12-22",
+  "asset": "ST",
+  "time": "2026-12-23T15:52:37+00:00",
+  "usd": 5.0,
+  "qty": 0.062367,
+  "price": 80.16999816894531,
+  "mode": "LIVE",
+  "order": "a4b76e55-7dda-457c-9bba-3f61ac2011b8"
  }
 ]
