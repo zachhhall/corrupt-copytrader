@@ -1,4 +1,11 @@
 {
- "trades": 0,
- "days": 0
+ "rules": {
+  "trades": 0,
+  "days": 0
+ },
+ "no_filter": {
+  "trades": 0,
+  "days": 0
+ },
+ "note": "rules = the original bot's exact rules; no_filter = same trades but ignoring the IV/RV filter. All fills at real Public bid/ask (sell at bid, buy at ask) + $0.05/contract/leg. Original backtest (formula prices) expected an 82% win rate."
 }
