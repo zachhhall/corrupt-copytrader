@@ -6,7 +6,7 @@
     "qty": 0.023021317481447635,
     "cost": 5.0,
     "member": "Gilbert Ray Cisneros, Jr.",
-    "price": 225.6699981689453,
+    "price": 225.75999450683594,
     "value": 5.2
    }
   },
@@ -76,8 +76,8 @@
     "qty": 0.05334186768488513,
     "cost": 10.0,
     "member": "Thomas H. Kean, Jr.",
-    "price": 189.8249969482422,
-    "value": 10.13
+    "price": 190.0399932861328,
+    "value": 10.14
    }
   },
   "TLN": {
@@ -127,8 +127,8 @@
   }
  },
  "start_cash": null,
- "invested_value": 102.71,
- "total_value": 102.71,
- "updated": "2026-12-24T18:18:55+00:00",
+ "invested_value": 102.72,
+ "total_value": 102.72,
+ "updated": "2026-12-24T18:33:58+00:00",
  "invested_cost": 105.0
 }
