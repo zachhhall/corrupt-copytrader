@@ -63,7 +63,7 @@
    "credit_mid": 0.13,
    "width": 1.0,
    "stop_level": 0.26,
-   "last_cost": 0.05
+   "last_cost": 0.03
   },
   {
    "id": "2026-12-24-IWM-150-nf",
@@ -117,7 +117,7 @@
    "credit_mid": 0.07,
    "width": 1.0,
    "stop_level": 0.14,
-   "last_cost": 0.05
+   "last_cost": 0.07
   }
  ],
  "skips": {
