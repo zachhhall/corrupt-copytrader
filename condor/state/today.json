@@ -1,7 +1,8 @@
 {
  "date": "2026-12-24",
  "done_slots": [
-  "SPY-90"
+  "SPY-90",
+  "SPY-120"
  ],
  "open": [
   {
@@ -56,11 +57,12 @@
    "credit_mid": 0.13,
    "width": 1.0,
    "stop_level": 0.26,
-   "last_cost": 0.15
+   "last_cost": 0.08
   }
  ],
  "skips": {
-  "SPY-90": "IV/RV 0.44 < 1.2 (IV 0.032, RV 0.073) - tracked as no-filter"
+  "SPY-90": "IV/RV 0.44 < 1.2 (IV 0.032, RV 0.073) - tracked as no-filter",
+  "SPY-120": "missed (bot was restarting)"
  },
  "exp_today": {
   "SPY": true,
