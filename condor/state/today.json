@@ -63,61 +63,7 @@
    "credit_mid": 0.13,
    "width": 1.0,
    "stop_level": 0.26,
-   "last_cost": 0.06
-  },
-  {
-   "id": "2026-12-24-SPY-150-nf",
-   "variant": "no-filter",
-   "iv_rv": 0.383,
-   "katm": 740.0,
-   "date": "2026-12-24",
-   "sym": "SPY",
-   "slot": 150,
-   "entry_m": 151,
-   "entry_time": "12:01",
-   "S": 739.89,
-   "vix": 15.68,
-   "atm_iv": 0.0245,
-   "rv": 0.0641,
-   "strikes": {
-    "sc": 741.0,
-    "lc": 742.0,
-    "sp": 739.0,
-    "lp": 738.0
-   },
-   "osi": {
-    "sc": "SPY261224C00741000",
-    "lc": "SPY261224C00742000",
-    "sp": "SPY261224P00739000",
-    "lp": "SPY261224P00738000"
-   },
-   "entry_quotes": {
-    "sc": {
-     "osi": "SPY261224C00741000",
-     "bid": 0.08,
-     "ask": 0.09
-    },
-    "lc": {
-     "osi": "SPY261224C00742000",
-     "bid": 0.03,
-     "ask": 0.04
-    },
-    "sp": {
-     "osi": "SPY261224P00739000",
-     "bid": 0.09,
-     "ask": 0.1
-    },
-    "lp": {
-     "osi": "SPY261224P00738000",
-     "bid": 0.03,
-     "ask": 0.04
-    }
-   },
-   "credit": 0.09,
-   "credit_mid": 0.11,
-   "width": 1.0,
-   "stop_level": 0.22,
-   "last_cost": 0.09
+   "last_cost": 0.05
   },
   {
    "id": "2026-12-24-IWM-150-nf",
@@ -172,60 +118,6 @@
    "width": 1.0,
    "stop_level": 0.14,
    "last_cost": 0.05
-  },
-  {
-   "id": "2026-12-24-QQQ-180-nf",
-   "variant": "no-filter",
-   "iv_rv": 0.478,
-   "katm": 681.0,
-   "date": "2026-12-24",
-   "sym": "QQQ",
-   "slot": 180,
-   "entry_m": 181,
-   "entry_time": "12:31",
-   "S": 681.27,
-   "vix": 15.68,
-   "atm_iv": 0.0434,
-   "rv": 0.0909,
-   "strikes": {
-    "sc": 683.0,
-    "lc": 684.0,
-    "sp": 680.0,
-    "lp": 679.0
-   },
-   "osi": {
-    "sc": "QQQ261224C00683000",
-    "lc": "QQQ261224C00684000",
-    "sp": "QQQ261224P00680000",
-    "lp": "QQQ261224P00679000"
-   },
-   "entry_quotes": {
-    "sc": {
-     "osi": "QQQ261224C00683000",
-     "bid": 0.09,
-     "ask": 0.1
-    },
-    "lc": {
-     "osi": "QQQ261224C00684000",
-     "bid": 0.04,
-     "ask": 0.05
-    },
-    "sp": {
-     "osi": "QQQ261224P00680000",
-     "bid": 0.15,
-     "ask": 0.16
-    },
-    "lp": {
-     "osi": "QQQ261224P00679000",
-     "bid": 0.06,
-     "ask": 0.07
-    }
-   },
-   "credit": 0.12,
-   "credit_mid": 0.14,
-   "width": 1.0,
-   "stop_level": 0.28,
-   "last_cost": 0.09
   }
  ],
  "skips": {
