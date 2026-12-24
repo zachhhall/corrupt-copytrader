@@ -13,7 +13,8 @@
   "QQQ-210",
   "IWM-210",
   "QQQ-240",
-  "IWM-240"
+  "IWM-240",
+  "IWM-270"
  ],
  "open": [
   {
@@ -84,7 +85,8 @@
   "QQQ-210": "credit 0.010 at real bid/ask < 4% of width (IV 0.019, RV 0.101)",
   "IWM-210": "credit 0.000 at real bid/ask < 4% of width (IV 0.022, RV 0.086)",
   "QQQ-240": "credit -0.020 at real bid/ask < 4% of width (IV 0.034, RV 0.101)",
-  "IWM-240": "credit -0.020 at real bid/ask < 4% of width (IV 0.016, RV 0.086)"
+  "IWM-240": "credit -0.020 at real bid/ask < 4% of width (IV 0.016, RV 0.086)",
+  "IWM-270": "credit -0.020 at real bid/ask < 4% of width (IV 0.017, RV 0.086)"
  },
  "exp_today": {
   "SPY": true,
