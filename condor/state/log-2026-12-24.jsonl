@@ -15,3 +15,4 @@
 {"event": "skip", "slot": "QQQ-240", "why": "credit -0.020 at real bid/ask < 4% of width (IV 0.034, RV 0.101)", "t": "2026-12-24T13:31:54-05:00"}
 {"event": "skip", "slot": "IWM-240", "why": "credit -0.020 at real bid/ask < 4% of width (IV 0.016, RV 0.086)", "t": "2026-12-24T13:31:54-05:00"}
 {"event": "skip", "slot": "IWM-270", "why": "credit -0.020 at real bid/ask < 4% of width (IV 0.017, RV 0.086)", "t": "2026-12-24T14:01:53-05:00"}
+{"event": "exit", "id": "2026-12-24-SPY-90-nf", "reason": "expired", "credit": 0.11, "exit_cost": 0.0, "pnl": 10.8, "pnl_mid": 12.8, "t": "2026-12-24T16:00:53-05:00"}
