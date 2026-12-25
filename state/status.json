@@ -1,5 +1,5 @@
 {
- "last_run": "2026-12-25T16:27:52+00:00",
+ "last_run": "2026-12-25T16:42:55+00:00",
  "mode": "live",
  "enabled": true,
  "market_open": true,
@@ -8,7 +8,6 @@
  "public_ok": true,
  "following": 18,
  "log": [
-  "2026-12-23 10:52 ET  New house filing by Byron Donalds (2026-12-22): 1 buys, 0 sells",
   "2026-12-23 10:52 ET  LIVE BUY $5.00 of DXCM @ $80.17 - copying Byron Donalds (#17)",
   "2026-12-23 10:52 ET  Done (LIVE). 13 positions copied, worth $101.64",
   "2026-12-23 11:07 ET  Senate filing site problem (JSONDecodeError: Expecting value: line 1 column 1 (char 0)) - will retry next run",
@@ -207,7 +206,8 @@
   "2026-12-25 10:42 ET  Done (LIVE). 13 positions copied, worth $102.76",
   "2026-12-25 10:57 ET  Done (LIVE). 13 positions copied, worth $102.76",
   "2026-12-25 11:12 ET  Done (LIVE). 13 positions copied, worth $102.76",
-  "2026-12-25 11:27 ET  Done (LIVE). 13 positions copied, worth $102.76"
+  "2026-12-25 11:27 ET  Done (LIVE). 13 positions copied, worth $102.76",
+  "2026-12-25 11:42 ET  Done (LIVE). 13 positions copied, worth $102.76"
  ],
  "queue": []
 }
