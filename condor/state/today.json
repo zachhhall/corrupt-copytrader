@@ -13,7 +13,8 @@
   "QQQ-210",
   "IWM-210",
   "QQQ-240",
-  "IWM-240"
+  "IWM-240",
+  "IWM-270"
  ],
  "open": [],
  "skips": {
@@ -29,7 +30,8 @@
   "QQQ-210": "no option expiring today",
   "IWM-210": "no option expiring today",
   "QQQ-240": "no option expiring today",
-  "IWM-240": "no option expiring today"
+  "IWM-240": "no option expiring today",
+  "IWM-270": "no option expiring today"
  },
  "exp_today": {
   "SPY": false,
