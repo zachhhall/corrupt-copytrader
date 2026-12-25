@@ -1,8 +1,12 @@
 {
  "date": "2026-12-25",
- "done_slots": [],
+ "done_slots": [
+  "SPY-90"
+ ],
  "open": [],
- "skips": {},
+ "skips": {
+  "SPY-90": "no option expiring today"
+ },
  "exp_today": {
   "SPY": false,
   "QQQ": false,
