@@ -1,41 +1,7 @@
 {
- "date": "2026-12-24",
- "done_slots": [
-  "SPY-90",
-  "SPY-120",
-  "SPY-150",
-  "QQQ-150",
-  "IWM-150",
-  "SPY-180",
-  "QQQ-180",
-  "IWM-180",
-  "SPY-210",
-  "QQQ-210",
-  "IWM-210",
-  "QQQ-240",
-  "IWM-240",
-  "IWM-270"
- ],
+ "date": "2026-12-25",
+ "done_slots": [],
  "open": [],
- "skips": {
-  "SPY-90": "IV/RV 0.44 < 1.2 (IV 0.032, RV 0.073) - tracked as no-filter",
-  "SPY-120": "missed (bot was restarting)",
-  "SPY-150": "IV/RV 0.38 < 1.2 (IV 0.025, RV 0.064) - tracked as no-filter",
-  "QQQ-150": "IV/RV 0.36 < 1.2 (IV 0.034, RV 0.095) - tracked as no-filter",
-  "IWM-150": "IV/RV 0.42 < 1.2 (IV 0.036, RV 0.086) - tracked as no-filter",
-  "SPY-180": "credit 0.040 at real bid/ask < 4% of width (IV 0.026, RV 0.061)",
-  "QQQ-180": "IV/RV 0.48 < 1.2 (IV 0.043, RV 0.091) - tracked as no-filter",
-  "IWM-180": "credit 0.030 at real bid/ask < 4% of width (IV 0.037, RV 0.082)",
-  "SPY-210": "credit 0.010 at real bid/ask < 4% of width (IV 0.007, RV 0.067)",
-  "QQQ-210": "credit 0.010 at real bid/ask < 4% of width (IV 0.019, RV 0.101)",
-  "IWM-210": "credit 0.000 at real bid/ask < 4% of width (IV 0.022, RV 0.086)",
-  "QQQ-240": "credit -0.020 at real bid/ask < 4% of width (IV 0.034, RV 0.101)",
-  "IWM-240": "credit -0.020 at real bid/ask < 4% of width (IV 0.016, RV 0.086)",
-  "IWM-270": "credit -0.020 at real bid/ask < 4% of width (IV 0.017, RV 0.086)"
- },
- "exp_today": {
-  "SPY": true,
-  "QQQ": true,
-  "IWM": true
- }
+ "skips": {},
+ "exp_today": {}
 }
