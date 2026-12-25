@@ -158,10 +158,6 @@ code{font-family:'JetBrains Mono',Menlo,monospace;background:var(--s2);border:1p
       <div id="follow"></div>
     </section>
     <section class="card">
-      <div class="ch"><h3>Reality check</h3></div>
-      <div class="note" id="oos"></div>
-    </section>
-    <section class="card">
       <div class="ch"><h3>Bot activity</h3></div>
       <div class="log" id="log"></div>
     </section>
@@ -181,13 +177,17 @@ const esc=s=>String(s??"").replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt
 const when=s=>s?new Date(s).toLocaleString([],{month:"short",day:"numeric",hour:"numeric",minute:"2-digit"}):"—";
 async function api(p,b){const o=b===undefined?{}:{method:"POST",headers:{"Content-Type":"application/json","X-CT":"1"},body:JSON.stringify(b)};
   const r=await fetch(p,o);const j=await r.json();if(!r.ok)throw new Error(j.error||r.status);return j}
+// profit on live copied trades = gain on what's still held + gain already locked in by sales
+function livePL(d){const p=d.portfolio_live||{},cost=Object.values(p.positions||{}).flatMap(l=>Object.values(l)).reduce((a,l)=>a+(l.cost||0),0);
+  const sold=(d.trades||[]).filter(t=>t.mode==="LIVE"&&t.side==="SELL");
+  return {any:cost>0||sold.length>0,pl:(p.total_value||0)-cost+sold.reduce((a,t)=>a+(t.pnl||0),0)}}
 function render(d){
   D=d;
   $("err").textContent=d.error||"";
   if(!d.status)return;
   const s=d.status,c=d.config,live=s.mode==="live",p=live?d.portfolio_live:d.portfolio,T=(d.trades||[]).filter(t=>t.mode===(live?"LIVE":"SIM"));
   $("total").textContent=usd(p.total_value);
-  const pl=live?(p.total_value-(p.invested_cost||0)):(p.total_value-(p.start_cash||100));$("pl").textContent=(pl>=0?"+":"")+usd(pl);$("pl").className="chg num "+(pl>=0?"up":"dn");
+  const pl=live?livePL(d).pl:(p.total_value-(p.start_cash||100));$("pl").textContent=(pl>=0?"+":"")+usd(pl);$("pl").className="chg num "+(pl>=0?"up":"dn");
   $("vk").textContent=live?"Live positions":"Paper value";
   $("cash").textContent=live?"in Public":usd(p.cash);
   $("runchip").className="chip"+(c.enabled?" run":"");$("runtxt").textContent=c.enabled?"Running":"Paused";
@@ -220,8 +220,6 @@ function render(d){
   const nc=c.no_limit_top_n||10,bt=c.bigger_buys_top_n||15,bu=c.bigger_buy_usd||10,su=c.per_trade_usd||5,cap=c.max_buys_per_filing||3;
   $("follow").innerHTML=F.map((m,i)=>{const r=i+1,amt=r<=bt?bu:su,lim=r<=nc?"no limit":`max ${cap}/filing`,cls=r<=nc?"t1":r<=bt?"t2":"t3";
     return `<div class="mem"><span><span class="rk ${cls}">${r}</span>${esc(m.name)}<div class="tier">$${amt} per buy · ${lim}</div></span><span class="num ${m.score>0?"pos":""}">${m.score!=null?(m.score>0?"+":"")+(m.score*100).toFixed(1)+"%":"—"}</span></div>`}).join("");
-  const o=(d.follow&&d.follow.oos)||{};
-  $("oos").innerHTML=`Scores are each member's past copied trades vs the S&amp;P 500 (2024–now). When I ranked members on data up to mid-2025 and then copied the top group afterwards, each copied trade beat the S&amp;P 500 by only <b>${o.top50_excess!=null?(o.top50_excess*100).toFixed(2)+"%":"—"}</b> on average (${o.top50_n||0} trades) — about the same as just holding the index. Filings arrive ~4 weeks after the real trade.`;
   const L=$("log"),b=L.scrollHeight-L.scrollTop-L.clientHeight<30;L.innerHTML=(s.log||[]).slice(-60).map(l=>`<div>${esc(l)}</div>`).join("");if(b)L.scrollTop=L.scrollHeight;
 }
 async function _unused(p,b,btn){const x=btn&&$(btn);if(x)x.disabled=true;$("busy").textContent="Saving to GitHub…";
@@ -267,8 +265,8 @@ function arender(){
     $("a-pl").className="acct-pl num "+(pl>=0?"pos":"neg");$("a-dep").textContent=usd(dep)}
   else if(!A.err){$("a-pl").textContent=A.loading?"Building your history from Public…":(A.hist_err||"");$("a-pl").className="acct-pl"}
   // bot's own copied positions (live book) from GitHub data
-  if(D&&D.portfolio_live){const lb=D.portfolio_live,c=lb.invested_cost||0,v=lb.total_value||0;
-    $("a-bot").innerHTML=c?`<span class="${v-c>=0?"pos":"neg"}">${v-c>=0?"+":""}${usd(v-c)}</span>`:"—"}
+  if(D&&D.portfolio_live){const b=livePL(D);
+    $("a-bot").innerHTML=b.any?`<span class="${b.pl>=0?"pos":"neg"}">${b.pl>=0?"+":""}${usd(b.pl)}</span>`:"—"}
   $("a-note").textContent=A.hist_err?A.hist_err:(R.length?"History is rebuilt from your Public deposits, trades and daily prices; the latest point is Public's live total. Deposits and withdrawals aren't counted as profit.":"");
   adraw();
 }

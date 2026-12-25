@@ -166,7 +166,7 @@ class PublicAccount:
         for _ in range(200):
             page = self.c.get_history(HistoryRequest(start=start, page_size=100, next_token=token))
             for t in page.transactions:
-                out.append({"timestamp": t.timestamp, "type": _v(t.type), "sub_type": _v(t.sub_type), "symbol": t.symbol,
+                out.append({"timestamp": t.timestamp.astimezone(), "type": _v(t.type), "sub_type": _v(t.sub_type), "symbol": t.symbol,
                             "security_type": _v(t.security_type), "side": _v(t.side), "net_amount": t.net_amount,
                             "quantity": t.quantity, "direction": _v(t.direction), "description": t.description})
             token = page.next_token
@@ -187,9 +187,10 @@ class PublicAccount:
         return out
 
     def history(self, snap):
-        """Daily account value + P&L since the first transaction (max ~5 years). Cached for 30 minutes."""
-        if self.cache.get("t", 0) > time.time() - 1800:
-            return self.cache["rows"]
+        """Daily account value + P&L since the first transaction (max ~5 years). Only daily prices are cached (30 minutes);
+        the total, deposits and trades are always current, so profit/loss matches the live total."""
+        if self.cache.get("t", 0) < time.time() - 1800:
+            self.cache = {"t": time.time(), "prices": {}}
         end = dt.date.today()
         start_dt = dt.datetime.combine(end - dt.timedelta(days=5 * 365), dt.time(), dt.timezone.utc)
         tx = self.transactions(start_dt)
@@ -201,12 +202,13 @@ class PublicAccount:
         held = {p["symbol"]: p for p in snap["positions"]}
         symbols = set(held) | {t["symbol"] for t in tx if t.get("type") == "TRADE" and t.get("symbol")}
         types = {s: held[s]["type"] if s in held else next((t["security_type"] for t in tx if t.get("symbol") == s), "EQUITY") for s in symbols}
-        prices = {}
+        prices = dict(self.cache["prices"])
         for s in symbols:
+            if s in prices: continue
             if types[s] not in ("EQUITY", "CRYPTO"):
                 continue                                   # options etc: valued only today (Public's live number)
             try:
-                prices[s] = self.daily_closes(s, types[s], start)
+                prices[s] = self.cache["prices"][s] = self.daily_closes(s, types[s], start)
             except Exception:
                 pass
             time.sleep(0.12)                              # stay under Public's 10 requests/second limit
@@ -215,6 +217,4 @@ class PublicAccount:
             if s not in prices and p["qty"]:
                 prices[s] = {end: p["value"] / p["qty"]}
         qty_now = {s: p["qty"] for s, p in held.items()}
-        rows = reconstruct(tx, snap["cash"], qty_now, prices, start, end, value_now=snap["total"])
-        self.cache = {"t": time.time(), "rows": rows}
-        return rows
+        return reconstruct(tx, snap["cash"], qty_now, prices, start, end, value_now=snap["total"])
