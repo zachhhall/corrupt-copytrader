@@ -1,41 +1,7 @@
 {
- "date": "2026-12-25",
- "done_slots": [
-  "SPY-90",
-  "SPY-120",
-  "SPY-150",
-  "QQQ-150",
-  "IWM-150",
-  "SPY-180",
-  "QQQ-180",
-  "IWM-180",
-  "SPY-210",
-  "QQQ-210",
-  "IWM-210",
-  "QQQ-240",
-  "IWM-240",
-  "IWM-270"
- ],
+ "date": "2026-12-26",
+ "done_slots": [],
  "open": [],
- "skips": {
-  "SPY-90": "no option expiring today",
-  "SPY-120": "no option expiring today",
-  "SPY-150": "no option expiring today",
-  "QQQ-150": "no option expiring today",
-  "IWM-150": "no option expiring today",
-  "SPY-180": "no option expiring today",
-  "QQQ-180": "no option expiring today",
-  "IWM-180": "no option expiring today",
-  "SPY-210": "no option expiring today",
-  "QQQ-210": "no option expiring today",
-  "IWM-210": "no option expiring today",
-  "QQQ-240": "no option expiring today",
-  "IWM-240": "no option expiring today",
-  "IWM-270": "no option expiring today"
- },
- "exp_today": {
-  "SPY": false,
-  "QQQ": false,
-  "IWM": false
- }
+ "skips": {},
+ "exp_today": {}
 }
