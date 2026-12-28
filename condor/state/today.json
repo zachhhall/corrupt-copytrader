@@ -57,7 +57,7 @@
    "credit_mid": 0.15,
    "width": 1.0,
    "stop_level": 0.3,
-   "last_cost": 0.16
+   "last_cost": 0.17
   },
   {
    "id": "2026-12-28-SPY-120-nf",
@@ -111,7 +111,7 @@
    "credit_mid": 0.11,
    "width": 1.0,
    "stop_level": 0.22,
-   "last_cost": 0.12
+   "last_cost": 0.13
   }
  ],
  "skips": {
