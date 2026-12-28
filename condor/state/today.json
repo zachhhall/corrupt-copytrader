@@ -11,7 +11,9 @@
   "IWM-180",
   "SPY-210",
   "QQQ-210",
-  "IWM-210"
+  "IWM-210",
+  "QQQ-240",
+  "IWM-240"
  ],
  "open": [
   {
@@ -66,7 +68,7 @@
    "credit_mid": 0.11,
    "width": 1.0,
    "stop_level": 0.22,
-   "last_cost": 0.09
+   "last_cost": 0.21
   },
   {
    "id": "2026-12-28-SPY-150-nf",
@@ -120,7 +122,7 @@
    "credit_mid": 0.15,
    "width": 1.0,
    "stop_level": 0.3,
-   "last_cost": 0.11
+   "last_cost": 0.22
   },
   {
    "id": "2026-12-28-QQQ-150-nf",
@@ -174,7 +176,7 @@
    "credit_mid": 0.11,
    "width": 1.0,
    "stop_level": 0.22,
-   "last_cost": 0.1
+   "last_cost": 0.18
   },
   {
    "id": "2026-12-28-IWM-150-nf",
@@ -231,114 +233,6 @@
    "last_cost": 0.06
   },
   {
-   "id": "2026-12-28-SPY-180-nf",
-   "variant": "no-filter",
-   "iv_rv": 0.671,
-   "katm": 737.0,
-   "date": "2026-12-28",
-   "sym": "SPY",
-   "slot": 180,
-   "entry_m": 181,
-   "entry_time": "12:31",
-   "S": 737.39,
-   "vix": 14.82,
-   "atm_iv": 0.0454,
-   "rv": 0.0676,
-   "strikes": {
-    "sc": 739.0,
-    "lc": 740.0,
-    "sp": 735.0,
-    "lp": 734.0
-   },
-   "osi": {
-    "sc": "SPY261228C00739000",
-    "lc": "SPY261228C00740000",
-    "sp": "SPY261228P00735000",
-    "lp": "SPY261228P00734000"
-   },
-   "entry_quotes": {
-    "sc": {
-     "osi": "SPY261228C00739000",
-     "bid": 0.15,
-     "ask": 0.16
-    },
-    "lc": {
-     "osi": "SPY261228C00740000",
-     "bid": 0.08,
-     "ask": 0.09
-    },
-    "sp": {
-     "osi": "SPY261228P00735000",
-     "bid": 0.1,
-     "ask": 0.11
-    },
-    "lp": {
-     "osi": "SPY261228P00734000",
-     "bid": 0.06,
-     "ask": 0.07
-    }
-   },
-   "credit": 0.09,
-   "credit_mid": 0.11,
-   "width": 1.0,
-   "stop_level": 0.22,
-   "last_cost": 0.11
-  },
-  {
-   "id": "2026-12-28-QQQ-180-nf",
-   "variant": "no-filter",
-   "iv_rv": 0.554,
-   "katm": 676.0,
-   "date": "2026-12-28",
-   "sym": "QQQ",
-   "slot": 180,
-   "entry_m": 181,
-   "entry_time": "12:31",
-   "S": 675.83,
-   "vix": 14.82,
-   "atm_iv": 0.0617,
-   "rv": 0.1113,
-   "strikes": {
-    "sc": 678.0,
-    "lc": 679.0,
-    "sp": 673.0,
-    "lp": 672.0
-   },
-   "osi": {
-    "sc": "QQQ261228C00678000",
-    "lc": "QQQ261228C00679000",
-    "sp": "QQQ261228P00673000",
-    "lp": "QQQ261228P00672000"
-   },
-   "entry_quotes": {
-    "sc": {
-     "osi": "QQQ261228C00678000",
-     "bid": 0.16,
-     "ask": 0.17
-    },
-    "lc": {
-     "osi": "QQQ261228C00679000",
-     "bid": 0.08,
-     "ask": 0.09
-    },
-    "sp": {
-     "osi": "QQQ261228P00673000",
-     "bid": 0.13,
-     "ask": 0.14
-    },
-    "lp": {
-     "osi": "QQQ261228P00672000",
-     "bid": 0.09,
-     "ask": 0.1
-    }
-   },
-   "credit": 0.1,
-   "credit_mid": 0.12,
-   "width": 1.0,
-   "stop_level": 0.24,
-   "last_cost": 0.15
-  },
-  {
    "id": "2026-12-28-IWM-180-nf",
    "variant": "no-filter",
    "iv_rv": 0.718,
@@ -393,112 +287,58 @@
    "last_cost": 0.06
   },
   {
-   "id": "2026-12-28-SPY-210-nf",
+   "id": "2026-12-28-QQQ-240-nf",
    "variant": "no-filter",
-   "iv_rv": 0.661,
-   "katm": 737.0,
-   "date": "2026-12-28",
-   "sym": "SPY",
-   "slot": 210,
-   "entry_m": 211,
-   "entry_time": "13:01",
-   "S": 737.2,
-   "vix": 14.82,
-   "atm_iv": 0.0424,
-   "rv": 0.0641,
-   "strikes": {
-    "sc": 739.0,
-    "lc": 740.0,
-    "sp": 735.0,
-    "lp": 734.0
-   },
-   "osi": {
-    "sc": "SPY261228C00739000",
-    "lc": "SPY261228C00740000",
-    "sp": "SPY261228P00735000",
-    "lp": "SPY261228P00734000"
-   },
-   "entry_quotes": {
-    "sc": {
-     "osi": "SPY261228C00739000",
-     "bid": 0.09,
-     "ask": 0.1
-    },
-    "lc": {
-     "osi": "SPY261228C00740000",
-     "bid": 0.05,
-     "ask": 0.06
-    },
-    "sp": {
-     "osi": "SPY261228P00735000",
-     "bid": 0.09,
-     "ask": 0.1
-    },
-    "lp": {
-     "osi": "SPY261228P00734000",
-     "bid": 0.06,
-     "ask": 0.07
-    }
-   },
-   "credit": 0.05,
-   "credit_mid": 0.07,
-   "width": 1.0,
-   "stop_level": 0.14,
-   "last_cost": 0.11
-  },
-  {
-   "id": "2026-12-28-QQQ-210-nf",
-   "variant": "no-filter",
-   "iv_rv": 0.564,
-   "katm": 676.0,
+   "iv_rv": 0.69,
+   "katm": 677.0,
    "date": "2026-12-28",
    "sym": "QQQ",
-   "slot": 210,
-   "entry_m": 211,
-   "entry_time": "13:01",
-   "S": 675.54,
+   "slot": 240,
+   "entry_m": 241,
+   "entry_time": "13:31",
+   "S": 677.1,
    "vix": 14.82,
-   "atm_iv": 0.0592,
-   "rv": 0.1049,
+   "atm_iv": 0.0688,
+   "rv": 0.0997,
    "strikes": {
-    "sc": 678.0,
-    "lc": 679.0,
-    "sp": 673.0,
-    "lp": 672.0
+    "sc": 679.0,
+    "lc": 680.0,
+    "sp": 675.0,
+    "lp": 674.0
    },
    "osi": {
-    "sc": "QQQ261228C00678000",
-    "lc": "QQQ261228C00679000",
-    "sp": "QQQ261228P00673000",
-    "lp": "QQQ261228P00672000"
+    "sc": "QQQ261228C00679000",
+    "lc": "QQQ261228C00680000",
+    "sp": "QQQ261228P00675000",
+    "lp": "QQQ261228P00674000"
    },
    "entry_quotes": {
     "sc": {
-     "osi": "QQQ261228C00678000",
-     "bid": 0.1,
-     "ask": 0.11
+     "osi": "QQQ261228C00679000",
+     "bid": 0.19,
+     "ask": 0.2
     },
     "lc": {
-     "osi": "QQQ261228C00679000",
-     "bid": 0.05,
-     "ask": 0.06
+     "osi": "QQQ261228C00680000",
+     "bid": 0.09,
+     "ask": 0.1
     },
     "sp": {
-     "osi": "QQQ261228P00673000",
-     "bid": 0.11,
-     "ask": 0.12
+     "osi": "QQQ261228P00675000",
+     "bid": 0.13,
+     "ask": 0.14
     },
     "lp": {
-     "osi": "QQQ261228P00672000",
+     "osi": "QQQ261228P00674000",
      "bid": 0.07,
      "ask": 0.08
     }
    },
-   "credit": 0.07,
-   "credit_mid": 0.09,
+   "credit": 0.14,
+   "credit_mid": 0.16,
    "width": 1.0,
-   "stop_level": 0.18,
-   "last_cost": 0.15
+   "stop_level": 0.32,
+   "last_cost": 0.21
   }
  ],
  "skips": {
@@ -512,7 +352,9 @@
   "IWM-180": "IV/RV 0.72 < 1.2 (IV 0.060, RV 0.084) - tracked as no-filter",
   "SPY-210": "IV/RV 0.66 < 1.2 (IV 0.042, RV 0.064) - tracked as no-filter",
   "QQQ-210": "IV/RV 0.56 < 1.2 (IV 0.059, RV 0.105) - tracked as no-filter",
-  "IWM-210": "credit 0.030 at real bid/ask < 4% of width (IV 0.058, RV 0.079)"
+  "IWM-210": "credit 0.030 at real bid/ask < 4% of width (IV 0.058, RV 0.079)",
+  "QQQ-240": "IV/RV 0.69 < 1.2 (IV 0.069, RV 0.100) - tracked as no-filter",
+  "IWM-240": "credit 0.020 at real bid/ask < 4% of width (IV 0.060, RV 0.076)"
  },
  "exp_today": {
   "SPY": true,
