@@ -8,7 +8,10 @@
   "IWM-150",
   "SPY-180",
   "QQQ-180",
-  "IWM-180"
+  "IWM-180",
+  "SPY-210",
+  "QQQ-210",
+  "IWM-210"
  ],
  "open": [
   {
@@ -63,7 +66,7 @@
    "credit_mid": 0.11,
    "width": 1.0,
    "stop_level": 0.22,
-   "last_cost": 0.08
+   "last_cost": 0.06
   },
   {
    "id": "2026-12-28-SPY-150-nf",
@@ -117,7 +120,7 @@
    "credit_mid": 0.15,
    "width": 1.0,
    "stop_level": 0.3,
-   "last_cost": 0.09
+   "last_cost": 0.08
   },
   {
    "id": "2026-12-28-QQQ-150-nf",
@@ -171,7 +174,7 @@
    "credit_mid": 0.11,
    "width": 1.0,
    "stop_level": 0.22,
-   "last_cost": 0.09
+   "last_cost": 0.07
   },
   {
    "id": "2026-12-28-IWM-150-nf",
@@ -225,7 +228,7 @@
    "credit_mid": 0.09,
    "width": 1.0,
    "stop_level": 0.18,
-   "last_cost": 0.07
+   "last_cost": 0.08
   },
   {
    "id": "2026-12-28-SPY-180-nf",
@@ -279,7 +282,7 @@
    "credit_mid": 0.11,
    "width": 1.0,
    "stop_level": 0.22,
-   "last_cost": 0.09
+   "last_cost": 0.08
   },
   {
    "id": "2026-12-28-QQQ-180-nf",
@@ -333,7 +336,7 @@
    "credit_mid": 0.12,
    "width": 1.0,
    "stop_level": 0.24,
-   "last_cost": 0.11
+   "last_cost": 0.1
   },
   {
    "id": "2026-12-28-IWM-180-nf",
@@ -387,7 +390,115 @@
    "credit_mid": 0.09,
    "width": 1.0,
    "stop_level": 0.18,
-   "last_cost": 0.07
+   "last_cost": 0.08
+  },
+  {
+   "id": "2026-12-28-SPY-210-nf",
+   "variant": "no-filter",
+   "iv_rv": 0.661,
+   "katm": 737.0,
+   "date": "2026-12-28",
+   "sym": "SPY",
+   "slot": 210,
+   "entry_m": 211,
+   "entry_time": "13:01",
+   "S": 737.2,
+   "vix": 14.82,
+   "atm_iv": 0.0424,
+   "rv": 0.0641,
+   "strikes": {
+    "sc": 739.0,
+    "lc": 740.0,
+    "sp": 735.0,
+    "lp": 734.0
+   },
+   "osi": {
+    "sc": "SPY261228C00739000",
+    "lc": "SPY261228C00740000",
+    "sp": "SPY261228P00735000",
+    "lp": "SPY261228P00734000"
+   },
+   "entry_quotes": {
+    "sc": {
+     "osi": "SPY261228C00739000",
+     "bid": 0.09,
+     "ask": 0.1
+    },
+    "lc": {
+     "osi": "SPY261228C00740000",
+     "bid": 0.05,
+     "ask": 0.06
+    },
+    "sp": {
+     "osi": "SPY261228P00735000",
+     "bid": 0.09,
+     "ask": 0.1
+    },
+    "lp": {
+     "osi": "SPY261228P00734000",
+     "bid": 0.06,
+     "ask": 0.07
+    }
+   },
+   "credit": 0.05,
+   "credit_mid": 0.07,
+   "width": 1.0,
+   "stop_level": 0.14,
+   "last_cost": 0.08
+  },
+  {
+   "id": "2026-12-28-QQQ-210-nf",
+   "variant": "no-filter",
+   "iv_rv": 0.564,
+   "katm": 676.0,
+   "date": "2026-12-28",
+   "sym": "QQQ",
+   "slot": 210,
+   "entry_m": 211,
+   "entry_time": "13:01",
+   "S": 675.54,
+   "vix": 14.82,
+   "atm_iv": 0.0592,
+   "rv": 0.1049,
+   "strikes": {
+    "sc": 678.0,
+    "lc": 679.0,
+    "sp": 673.0,
+    "lp": 672.0
+   },
+   "osi": {
+    "sc": "QQQ261228C00678000",
+    "lc": "QQQ261228C00679000",
+    "sp": "QQQ261228P00673000",
+    "lp": "QQQ261228P00672000"
+   },
+   "entry_quotes": {
+    "sc": {
+     "osi": "QQQ261228C00678000",
+     "bid": 0.1,
+     "ask": 0.11
+    },
+    "lc": {
+     "osi": "QQQ261228C00679000",
+     "bid": 0.05,
+     "ask": 0.06
+    },
+    "sp": {
+     "osi": "QQQ261228P00673000",
+     "bid": 0.11,
+     "ask": 0.12
+    },
+    "lp": {
+     "osi": "QQQ261228P00672000",
+     "bid": 0.07,
+     "ask": 0.08
+    }
+   },
+   "credit": 0.07,
+   "credit_mid": 0.09,
+   "width": 1.0,
+   "stop_level": 0.18,
+   "last_cost": 0.1
   }
  ],
  "skips": {
@@ -398,7 +509,10 @@
   "IWM-150": "IV/RV 0.69 < 1.2 (IV 0.062, RV 0.090) - tracked as no-filter",
   "SPY-180": "IV/RV 0.67 < 1.2 (IV 0.045, RV 0.068) - tracked as no-filter",
   "QQQ-180": "IV/RV 0.55 < 1.2 (IV 0.062, RV 0.111) - tracked as no-filter",
-  "IWM-180": "IV/RV 0.72 < 1.2 (IV 0.060, RV 0.084) - tracked as no-filter"
+  "IWM-180": "IV/RV 0.72 < 1.2 (IV 0.060, RV 0.084) - tracked as no-filter",
+  "SPY-210": "IV/RV 0.66 < 1.2 (IV 0.042, RV 0.064) - tracked as no-filter",
+  "QQQ-210": "IV/RV 0.56 < 1.2 (IV 0.059, RV 0.105) - tracked as no-filter",
+  "IWM-210": "credit 0.030 at real bid/ask < 4% of width (IV 0.058, RV 0.079)"
  },
  "exp_today": {
   "SPY": true,
