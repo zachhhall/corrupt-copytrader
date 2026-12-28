@@ -103,8 +103,8 @@
     "qty": 0.043780919573002425,
     "cost": 10.0,
     "member": "Dan Newhouse",
-    "price": null,
-    "value": null
+    "price": 218.75999450683594,
+    "value": 9.58
    }
   },
   "ALB": {
@@ -127,8 +127,8 @@
   }
  },
  "start_cash": null,
- "invested_value": 103.06,
- "total_value": 103.06,
- "updated": "2026-12-28T11:40:47+00:00",
+ "invested_value": 102.64,
+ "total_value": 102.64,
+ "updated": "2026-12-28T11:55:53+00:00",
  "invested_cost": 105.0
 }
