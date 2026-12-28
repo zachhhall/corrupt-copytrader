@@ -4,26 +4,26 @@
   "days": 0
  },
  "no_filter": {
-  "trades": 16,
-  "days": 2,
-  "win_rate": 0.125,
-  "avg_pnl_per_contract": -12.76,
-  "avg_pnl_mid": -8.73,
+  "trades": 17,
+  "days": 3,
+  "win_rate": 0.118,
+  "avg_pnl_per_contract": -13.04,
+  "avg_pnl_mid": -9.01,
   "avg_win": 5.7,
-  "avg_loss": -15.4,
-  "total_per_contract": -204.2,
-  "account_10k": 9591.6,
-  "account_return": -0.0408,
-  "max_drawdown": -0.043,
+  "avg_loss": -15.53,
+  "total_per_contract": -221.6,
+  "account_10k": 9556.8,
+  "account_return": -0.0443,
+  "max_drawdown": -0.0443,
   "by_symbol": {
    "IWM": -26.6,
    "QQQ": -78.0,
-   "SPY": -99.6
+   "SPY": -117.0
   },
   "by_reason": {
    "close": 3,
    "expired": 1,
-   "stop": 12
+   "stop": 13
   },
   "curve": [
    {
@@ -89,6 +89,10 @@
    {
     "date": "2026-12-24",
     "equity": 9591.6
+   },
+   {
+    "date": "2026-12-28",
+    "equity": 9556.8
    }
   ]
  },
