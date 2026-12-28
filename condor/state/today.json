@@ -230,7 +230,7 @@
    "credit_mid": 0.09,
    "width": 1.0,
    "stop_level": 0.18,
-   "last_cost": 0.06
+   "last_cost": 0.05
   },
   {
    "id": "2026-12-28-IWM-180-nf",
@@ -284,7 +284,7 @@
    "credit_mid": 0.09,
    "width": 1.0,
    "stop_level": 0.18,
-   "last_cost": 0.06
+   "last_cost": 0.05
   },
   {
    "id": "2026-12-28-QQQ-240-nf",
