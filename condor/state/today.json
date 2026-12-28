@@ -18,114 +18,6 @@
  ],
  "open": [
   {
-   "id": "2026-12-28-SPY-150-nf",
-   "variant": "no-filter",
-   "iv_rv": 0.665,
-   "katm": 737.0,
-   "date": "2026-12-28",
-   "sym": "SPY",
-   "slot": 150,
-   "entry_m": 151,
-   "entry_time": "12:01",
-   "S": 737.31,
-   "vix": 14.82,
-   "atm_iv": 0.0479,
-   "rv": 0.072,
-   "strikes": {
-    "sc": 739.0,
-    "lc": 740.0,
-    "sp": 735.0,
-    "lp": 734.0
-   },
-   "osi": {
-    "sc": "SPY261228C00739000",
-    "lc": "SPY261228C00740000",
-    "sp": "SPY261228P00735000",
-    "lp": "SPY261228P00734000"
-   },
-   "entry_quotes": {
-    "sc": {
-     "osi": "SPY261228C00739000",
-     "bid": 0.19,
-     "ask": 0.2
-    },
-    "lc": {
-     "osi": "SPY261228C00740000",
-     "bid": 0.1,
-     "ask": 0.11
-    },
-    "sp": {
-     "osi": "SPY261228P00735000",
-     "bid": 0.13,
-     "ask": 0.14
-    },
-    "lp": {
-     "osi": "SPY261228P00734000",
-     "bid": 0.07,
-     "ask": 0.08
-    }
-   },
-   "credit": 0.13,
-   "credit_mid": 0.15,
-   "width": 1.0,
-   "stop_level": 0.3,
-   "last_cost": 0.26
-  },
-  {
-   "id": "2026-12-28-QQQ-150-nf",
-   "variant": "no-filter",
-   "iv_rv": 0.557,
-   "katm": 676.0,
-   "date": "2026-12-28",
-   "sym": "QQQ",
-   "slot": 150,
-   "entry_m": 151,
-   "entry_time": "12:01",
-   "S": 676.1,
-   "vix": 14.82,
-   "atm_iv": 0.0668,
-   "rv": 0.12,
-   "strikes": {
-    "sc": 679.0,
-    "lc": 680.0,
-    "sp": 673.0,
-    "lp": 672.0
-   },
-   "osi": {
-    "sc": "QQQ261228C00679000",
-    "lc": "QQQ261228C00680000",
-    "sp": "QQQ261228P00673000",
-    "lp": "QQQ261228P00672000"
-   },
-   "entry_quotes": {
-    "sc": {
-     "osi": "QQQ261228C00679000",
-     "bid": 0.15,
-     "ask": 0.16
-    },
-    "lc": {
-     "osi": "QQQ261228C00680000",
-     "bid": 0.09,
-     "ask": 0.1
-    },
-    "sp": {
-     "osi": "QQQ261228P00673000",
-     "bid": 0.14,
-     "ask": 0.15
-    },
-    "lp": {
-     "osi": "QQQ261228P00672000",
-     "bid": 0.09,
-     "ask": 0.1
-    }
-   },
-   "credit": 0.09,
-   "credit_mid": 0.11,
-   "width": 1.0,
-   "stop_level": 0.22,
-   "last_cost": 0.2
-  },
-  {
    "id": "2026-12-28-IWM-150-nf",
    "variant": "no-filter",
    "iv_rv": 0.685,
@@ -285,7 +177,7 @@
    "credit_mid": 0.16,
    "width": 1.0,
    "stop_level": 0.32,
-   "last_cost": 0.21
+   "last_cost": 0.23
   }
  ],
  "skips": {
