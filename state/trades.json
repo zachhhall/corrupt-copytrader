@@ -255,5 +255,21 @@
   "price": 80.16999816894531,
   "mode": "LIVE",
   "order": "a4b76e55-7dda-457c-9bba-3f61ac2011b8"
+ },
+ {
+  "side": "BUY",
+  "ticker": "MPC",
+  "bioguide": "T000490",
+  "member": "David J. Taylor",
+  "their_amount": "$1,001-$15,000",
+  "their_date": "2026-12-21",
+  "filed": "2026-12-28",
+  "asset": "ST",
+  "time": "2026-12-29T18:54:08+00:00",
+  "usd": 10.0,
+  "qty": 0.026668,
+  "price": 374.9800109863281,
+  "mode": "LIVE",
+  "order": "b12e9c59-5aea-4bcd-adf2-4c1a77c5d0c7"
  }
 ]
