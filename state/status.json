@@ -1,5 +1,5 @@
 {
- "last_run": "2026-12-29T18:54:08+00:00",
+ "last_run": "2026-12-29T19:09:12+00:00",
  "mode": "live",
  "enabled": true,
  "market_open": true,
@@ -8,7 +8,6 @@
  "public_ok": true,
  "following": 18,
  "log": [
-  "2026-12-27 13:18 ET  Done (LIVE). 13 positions copied, worth $102.64",
   "2026-12-27 13:33 ET  Done (LIVE). 13 positions copied, worth $102.64",
   "2026-12-27 13:48 ET  Done (LIVE). 13 positions copied, worth $102.64",
   "2026-12-27 14:04 ET  Done (LIVE). 13 positions copied, worth $102.64",
@@ -207,7 +206,8 @@
   "2026-12-29 13:39 ET  Done (LIVE). 13 positions copied, worth $102.57",
   "2026-12-29 13:54 ET  New house filing by David J. Taylor (2026-12-28): 1 buys, 0 sells",
   "2026-12-29 13:54 ET  LIVE BUY $10.00 of MPC @ $374.98 - copying David J. Taylor (#10)",
-  "2026-12-29 13:54 ET  Done (LIVE). 14 positions copied, worth $112.70"
+  "2026-12-29 13:54 ET  Done (LIVE). 14 positions copied, worth $112.70",
+  "2026-12-29 14:09 ET  Done (LIVE). 14 positions copied, worth $112.62"
  ],
  "queue": []
 }
