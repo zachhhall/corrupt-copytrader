@@ -1672,5 +1672,67 @@
   "pnl": 6.8,
   "pnl_mid": 8.8,
   "max_loss": 93.2
+ },
+ {
+  "id": "2026-12-29-IWM-150-nf",
+  "variant": "no-filter",
+  "iv_rv": 0.647,
+  "katm": 267.0,
+  "date": "2026-12-29",
+  "sym": "IWM",
+  "slot": 150,
+  "entry_m": 151,
+  "entry_time": "12:01",
+  "S": 266.67,
+  "vix": 15.43,
+  "atm_iv": 0.0594,
+  "rv": 0.0917,
+  "strikes": {
+   "sc": 268.0,
+   "lc": 269.0,
+   "sp": 266.0,
+   "lp": 265.0
+  },
+  "osi": {
+   "sc": "IWM261229C00268000",
+   "lc": "IWM261229C00269000",
+   "sp": "IWM261229P00266000",
+   "lp": "IWM261229P00265000"
+  },
+  "entry_quotes": {
+   "sc": {
+    "osi": "IWM261229C00268000",
+    "bid": 0.03,
+    "ask": 0.04
+   },
+   "lc": {
+    "osi": "IWM261229C00269000",
+    "bid": 0.01,
+    "ask": 0.02
+   },
+   "sp": {
+    "osi": "IWM261229P00266000",
+    "bid": 0.09,
+    "ask": 0.1
+   },
+   "lp": {
+    "osi": "IWM261229P00265000",
+    "bid": 0.02,
+    "ask": 0.03
+   }
+  },
+  "credit": 0.07,
+  "credit_mid": 0.09,
+  "width": 1.0,
+  "stop_level": 0.18,
+  "last_cost": 0.19,
+  "exit_time": "13:00",
+  "reason": "stop",
+  "exit_cost": 0.19,
+  "exit_mid": 0.17,
+  "S_exit": 266.21000000000004,
+  "pnl": -12.4,
+  "pnl_mid": -8.4,
+  "max_loss": 93.4
  }
 ]
