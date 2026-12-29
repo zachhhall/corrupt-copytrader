@@ -17,3 +17,5 @@
 {"event": "exit", "id": "2026-12-29-SPY-120-nf", "reason": "stop", "credit": 0.07, "exit_cost": 0.19, "pnl": -12.4, "pnl_mid": -8.4, "t": "2026-12-29T13:37:49-05:00"}
 {"event": "skip", "slot": "IWM-270", "why": "credit 0.020 at real bid/ask < 4% of width (IV 0.065, RV 0.076)", "t": "2026-12-29T14:01:50-05:00"}
 {"event": "exit", "id": "2026-12-29-QQQ-210-nf", "reason": "stop", "credit": 0.1, "exit_cost": 0.25, "pnl": -15.4, "pnl_mid": -11.4, "t": "2026-12-29T14:27:49-05:00"}
+{"event": "exit", "id": "2026-12-29-QQQ-180-nf", "reason": "close", "credit": 0.15, "exit_cost": 0.08, "pnl": 6.6, "pnl_mid": 10.6, "t": "2026-12-29T15:45:49-05:00"}
+{"event": "exit", "id": "2026-12-29-SPY-210-nf", "reason": "close", "credit": 0.12, "exit_cost": 0.1, "pnl": 1.6, "pnl_mid": 5.6, "t": "2026-12-29T15:45:49-05:00"}
