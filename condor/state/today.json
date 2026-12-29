@@ -174,7 +174,7 @@
    "credit_mid": 0.12,
    "width": 1.0,
    "stop_level": 0.24,
-   "last_cost": 0.07
+   "last_cost": 0.09
   },
   {
    "id": "2026-12-29-QQQ-150-nf",
@@ -228,7 +228,7 @@
    "credit_mid": 0.17,
    "width": 1.0,
    "stop_level": 0.34,
-   "last_cost": 0.13
+   "last_cost": 0.16
   },
   {
    "id": "2026-12-29-SPY-180-nf",
@@ -282,7 +282,7 @@
    "credit_mid": 0.11,
    "width": 1.0,
    "stop_level": 0.22,
-   "last_cost": 0.07
+   "last_cost": 0.09
   },
   {
    "id": "2026-12-29-QQQ-180-nf",
@@ -336,7 +336,7 @@
    "credit_mid": 0.17,
    "width": 1.0,
    "stop_level": 0.34,
-   "last_cost": 0.13
+   "last_cost": 0.11
   },
   {
    "id": "2026-12-29-SPY-210-nf",
@@ -390,7 +390,7 @@
    "credit_mid": 0.14,
    "width": 1.0,
    "stop_level": 0.28,
-   "last_cost": 0.15
+   "last_cost": 0.13
   },
   {
    "id": "2026-12-29-QQQ-210-nf",
@@ -444,7 +444,7 @@
    "credit_mid": 0.12,
    "width": 1.0,
    "stop_level": 0.24,
-   "last_cost": 0.13
+   "last_cost": 0.11
   },
   {
    "id": "2026-12-29-IWM-210-nf",
@@ -498,7 +498,7 @@
    "credit_mid": 0.06,
    "width": 1.0,
    "stop_level": 0.12,
-   "last_cost": 0.08
+   "last_cost": 0.07
   }
  ],
  "skips": {
