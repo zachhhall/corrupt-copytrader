@@ -69,7 +69,7 @@
    "credit_mid": 0.13,
    "width": 1.0,
    "stop_level": 0.26,
-   "last_cost": 0.07
+   "last_cost": 0.09
   },
   {
    "id": "2026-12-29-SPY-150-nf",
@@ -231,7 +231,7 @@
    "credit_mid": 0.17,
    "width": 1.0,
    "stop_level": 0.34,
-   "last_cost": 0.16
+   "last_cost": 0.19
   },
   {
    "id": "2026-12-29-SPY-210-nf",
@@ -285,7 +285,7 @@
    "credit_mid": 0.14,
    "width": 1.0,
    "stop_level": 0.28,
-   "last_cost": 0.12
+   "last_cost": 0.13
   },
   {
    "id": "2026-12-29-QQQ-210-nf",
@@ -339,7 +339,7 @@
    "credit_mid": 0.12,
    "width": 1.0,
    "stop_level": 0.24,
-   "last_cost": 0.16
+   "last_cost": 0.19
   },
   {
    "id": "2026-12-29-IWM-210-nf",
