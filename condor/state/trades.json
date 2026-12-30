@@ -2416,5 +2416,253 @@
   "pnl": 10.8,
   "pnl_mid": 12.8,
   "max_loss": 89.2
+ },
+ {
+  "id": "2026-12-30-SPY-90-nf",
+  "variant": "no-filter",
+  "iv_rv": 0.768,
+  "katm": 733.0,
+  "date": "2026-12-30",
+  "sym": "SPY",
+  "slot": 90,
+  "entry_m": 91,
+  "entry_time": "11:01",
+  "S": 733.47,
+  "vix": 15.55,
+  "atm_iv": 0.0628,
+  "rv": 0.0817,
+  "strikes": {
+   "sc": 736.0,
+   "lc": 737.0,
+   "sp": 730.0,
+   "lp": 729.0
+  },
+  "osi": {
+   "sc": "SPY261230C00736000",
+   "lc": "SPY261230C00737000",
+   "sp": "SPY261230P00730000",
+   "lp": "SPY261230P00729000"
+  },
+  "entry_quotes": {
+   "sc": {
+    "osi": "SPY261230C00736000",
+    "bid": 0.2,
+    "ask": 0.21
+   },
+   "lc": {
+    "osi": "SPY261230C00737000",
+    "bid": 0.11,
+    "ask": 0.12
+   },
+   "sp": {
+    "osi": "SPY261230P00730000",
+    "bid": 0.19,
+    "ask": 0.2
+   },
+   "lp": {
+    "osi": "SPY261230P00729000",
+    "bid": 0.12,
+    "ask": 0.13
+   }
+  },
+  "credit": 0.14,
+  "credit_mid": 0.16,
+  "width": 1.0,
+  "stop_level": 0.32,
+  "last_cost": 0.39,
+  "exit_time": "12:50",
+  "reason": "stop",
+  "exit_cost": 0.39,
+  "exit_mid": 0.37,
+  "S_exit": 730.08,
+  "pnl": -25.4,
+  "pnl_mid": -21.4,
+  "max_loss": 86.4
+ },
+ {
+  "id": "2026-12-30-SPY-180-nf",
+  "variant": "no-filter",
+  "iv_rv": 0.845,
+  "katm": 731.0,
+  "date": "2026-12-30",
+  "sym": "SPY",
+  "slot": 180,
+  "entry_m": 181,
+  "entry_time": "12:31",
+  "S": 731.45,
+  "vix": 15.55,
+  "atm_iv": 0.061,
+  "rv": 0.0722,
+  "strikes": {
+   "sc": 734.0,
+   "lc": 735.0,
+   "sp": 729.0,
+   "lp": 728.0
+  },
+  "osi": {
+   "sc": "SPY261230C00734000",
+   "lc": "SPY261230C00735000",
+   "sp": "SPY261230P00729000",
+   "lp": "SPY261230P00728000"
+  },
+  "entry_quotes": {
+   "sc": {
+    "osi": "SPY261230C00734000",
+    "bid": 0.14,
+    "ask": 0.15
+   },
+   "lc": {
+    "osi": "SPY261230C00735000",
+    "bid": 0.09,
+    "ask": 0.1
+   },
+   "sp": {
+    "osi": "SPY261230P00729000",
+    "bid": 0.17,
+    "ask": 0.18
+   },
+   "lp": {
+    "osi": "SPY261230P00728000",
+    "bid": 0.09,
+    "ask": 0.1
+   }
+  },
+  "credit": 0.11,
+  "credit_mid": 0.13,
+  "width": 1.0,
+  "stop_level": 0.26,
+  "last_cost": 0.27,
+  "exit_time": "12:50",
+  "reason": "stop",
+  "exit_cost": 0.27,
+  "exit_mid": 0.25,
+  "S_exit": 730.1,
+  "pnl": -16.4,
+  "pnl_mid": -12.4,
+  "max_loss": 89.4
+ },
+ {
+  "id": "2026-12-30-SPY-150-nf",
+  "variant": "no-filter",
+  "iv_rv": 0.838,
+  "katm": 732.0,
+  "date": "2026-12-30",
+  "sym": "SPY",
+  "slot": 150,
+  "entry_m": 151,
+  "entry_time": "12:01",
+  "S": 731.71,
+  "vix": 15.55,
+  "atm_iv": 0.063,
+  "rv": 0.0752,
+  "strikes": {
+   "sc": 734.0,
+   "lc": 735.0,
+   "sp": 729.0,
+   "lp": 728.0
+  },
+  "osi": {
+   "sc": "SPY261230C00734000",
+   "lc": "SPY261230C00735000",
+   "sp": "SPY261230P00729000",
+   "lp": "SPY261230P00728000"
+  },
+  "entry_quotes": {
+   "sc": {
+    "osi": "SPY261230C00734000",
+    "bid": 0.21,
+    "ask": 0.22
+   },
+   "lc": {
+    "osi": "SPY261230C00735000",
+    "bid": 0.13,
+    "ask": 0.14
+   },
+   "sp": {
+    "osi": "SPY261230P00729000",
+    "bid": 0.21,
+    "ask": 0.22
+   },
+   "lp": {
+    "osi": "SPY261230P00728000",
+    "bid": 0.13,
+    "ask": 0.14
+   }
+  },
+  "credit": 0.14,
+  "credit_mid": 0.16,
+  "width": 1.0,
+  "stop_level": 0.32,
+  "last_cost": 0.34,
+  "exit_time": "12:52",
+  "reason": "stop",
+  "exit_cost": 0.34,
+  "exit_mid": 0.32,
+  "S_exit": 729.64,
+  "pnl": -20.4,
+  "pnl_mid": -16.4,
+  "max_loss": 86.4
+ },
+ {
+  "id": "2026-12-30-QQQ-180-nf",
+  "variant": "no-filter",
+  "iv_rv": 0.689,
+  "katm": 671.0,
+  "date": "2026-12-30",
+  "sym": "QQQ",
+  "slot": 180,
+  "entry_m": 181,
+  "entry_time": "12:31",
+  "S": 671.12,
+  "vix": 15.55,
+  "atm_iv": 0.0841,
+  "rv": 0.1221,
+  "strikes": {
+   "sc": 674.0,
+   "lc": 675.0,
+   "sp": 668.0,
+   "lp": 667.0
+  },
+  "osi": {
+   "sc": "QQQ261230C00674000",
+   "lc": "QQQ261230C00675000",
+   "sp": "QQQ261230P00668000",
+   "lp": "QQQ261230P00667000"
+  },
+  "entry_quotes": {
+   "sc": {
+    "osi": "QQQ261230C00674000",
+    "bid": 0.19,
+    "ask": 0.2
+   },
+   "lc": {
+    "osi": "QQQ261230C00675000",
+    "bid": 0.11,
+    "ask": 0.12
+   },
+   "sp": {
+    "osi": "QQQ261230P00668000",
+    "bid": 0.22,
+    "ask": 0.23
+   },
+   "lp": {
+    "osi": "QQQ261230P00667000",
+    "bid": 0.14,
+    "ask": 0.15
+   }
+  },
+  "credit": 0.14,
+  "credit_mid": 0.16,
+  "width": 1.0,
+  "stop_level": 0.32,
+  "last_cost": 0.36,
+  "exit_time": "12:52",
+  "reason": "stop",
+  "exit_cost": 0.36,
+  "exit_mid": 0.34,
+  "S_exit": 668.6700000000001,
+  "pnl": -22.4,
+  "pnl_mid": -18.4,
+  "max_loss": 86.4
  }
 ]
