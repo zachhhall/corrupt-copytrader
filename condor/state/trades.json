@@ -2664,5 +2664,67 @@
   "pnl": -22.4,
   "pnl_mid": -18.4,
   "max_loss": 86.4
+ },
+ {
+  "id": "2026-12-30-QQQ-150-nf",
+  "variant": "no-filter",
+  "iv_rv": 0.693,
+  "katm": 671.0,
+  "date": "2026-12-30",
+  "sym": "QQQ",
+  "slot": 150,
+  "entry_m": 151,
+  "entry_time": "12:01",
+  "S": 671.27,
+  "vix": 15.55,
+  "atm_iv": 0.0894,
+  "rv": 0.1289,
+  "strikes": {
+   "sc": 674.0,
+   "lc": 675.0,
+   "sp": 668.0,
+   "lp": 667.0
+  },
+  "osi": {
+   "sc": "QQQ261230C00674000",
+   "lc": "QQQ261230C00675000",
+   "sp": "QQQ261230P00668000",
+   "lp": "QQQ261230P00667000"
+  },
+  "entry_quotes": {
+   "sc": {
+    "osi": "QQQ261230C00674000",
+    "bid": 0.27,
+    "ask": 0.28
+   },
+   "lc": {
+    "osi": "QQQ261230C00675000",
+    "bid": 0.15,
+    "ask": 0.16
+   },
+   "sp": {
+    "osi": "QQQ261230P00668000",
+    "bid": 0.29,
+    "ask": 0.3
+   },
+   "lp": {
+    "osi": "QQQ261230P00667000",
+    "bid": 0.19,
+    "ask": 0.2
+   }
+  },
+  "credit": 0.2,
+  "credit_mid": 0.22,
+  "width": 1.0,
+  "stop_level": 0.44,
+  "last_cost": 0.44,
+  "exit_time": "13:54",
+  "reason": "stop",
+  "exit_cost": 0.44,
+  "exit_mid": 0.42,
+  "S_exit": 667.9449500000001,
+  "pnl": -24.4,
+  "pnl_mid": -20.4,
+  "max_loss": 80.4
  }
 ]
