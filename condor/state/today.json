@@ -177,7 +177,7 @@
    "credit_mid": 0.11,
    "width": 1.0,
    "stop_level": 0.22,
-   "last_cost": 0.12
+   "last_cost": 0.1
   }
  ],
  "skips": {
