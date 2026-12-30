@@ -177,7 +177,7 @@
    "credit_mid": 0.15,
    "width": 1.0,
    "stop_level": 0.3,
-   "last_cost": 0.27
+   "last_cost": 0.3
   },
   {
    "id": "2026-12-30-QQQ-210-nf",
@@ -231,7 +231,7 @@
    "credit_mid": 0.14,
    "width": 1.0,
    "stop_level": 0.28,
-   "last_cost": 0.21
+   "last_cost": 0.22
   },
   {
    "id": "2026-12-30-QQQ-240-nf",
@@ -339,7 +339,7 @@
    "credit_mid": 0.11,
    "width": 1.0,
    "stop_level": 0.22,
-   "last_cost": 0.13
+   "last_cost": 0.11
   }
  ],
  "skips": {
