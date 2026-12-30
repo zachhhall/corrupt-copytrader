@@ -21,3 +21,6 @@
 {"event": "exit", "id": "2026-12-30-SPY-210-nf", "reason": "stop", "credit": 0.13, "exit_cost": 0.32, "pnl": -19.4, "pnl_mid": -15.4, "t": "2026-12-30T14:15:36-05:00"}
 {"event": "exit", "id": "2026-12-30-QQQ-210-nf", "reason": "stop", "credit": 0.12, "exit_cost": 0.29, "pnl": -17.4, "pnl_mid": -13.4, "t": "2026-12-30T14:21:36-05:00"}
 {"event": "exit", "id": "2026-12-30-QQQ-240-nf", "reason": "stop", "credit": 0.15, "exit_cost": 0.35, "pnl": -20.4, "pnl_mid": -16.4, "t": "2026-12-30T14:24:36-05:00"}
+{"event": "exit", "id": "2026-12-30-IWM-150-nf", "reason": "expired", "credit": 0.05, "exit_cost": 0.0, "pnl": 4.8, "pnl_mid": 6.8, "t": "2026-12-30T16:00:36-05:00"}
+{"event": "exit", "id": "2026-12-30-IWM-180-nf", "reason": "expired", "credit": 0.04, "exit_cost": 0.0, "pnl": 3.8, "pnl_mid": 5.8, "t": "2026-12-30T16:00:36-05:00"}
+{"event": "exit", "id": "2026-12-30-IWM-270-nf", "reason": "expired", "credit": 0.09, "exit_cost": 0.0, "pnl": 8.8, "pnl_mid": 10.8, "t": "2026-12-30T16:00:36-05:00"}
