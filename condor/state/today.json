@@ -68,7 +68,7 @@
    "credit_mid": 0.21,
    "width": 1.0,
    "stop_level": 0.42,
-   "last_cost": 0.15
+   "last_cost": 0.14
   },
   {
    "id": "2026-12-31-SPY-120-nf",
@@ -122,7 +122,7 @@
    "credit_mid": 0.18,
    "width": 1.0,
    "stop_level": 0.36,
-   "last_cost": 0.12
+   "last_cost": 0.1
   },
   {
    "id": "2026-12-31-SPY-150-nf",
@@ -176,7 +176,7 @@
    "credit_mid": 0.18,
    "width": 1.0,
    "stop_level": 0.36,
-   "last_cost": 0.15
+   "last_cost": 0.13
   },
   {
    "id": "2026-12-31-QQQ-150-nf",
@@ -230,7 +230,7 @@
    "credit_mid": 0.2,
    "width": 1.0,
    "stop_level": 0.4,
-   "last_cost": 0.14
+   "last_cost": 0.13
   },
   {
    "id": "2026-12-31-SPY-180-nf",
@@ -284,7 +284,7 @@
    "credit_mid": 0.19,
    "width": 1.0,
    "stop_level": 0.38,
-   "last_cost": 0.19
+   "last_cost": 0.15
   },
   {
    "id": "2026-12-31-QQQ-180-nf",
@@ -338,7 +338,7 @@
    "credit_mid": 0.19,
    "width": 1.0,
    "stop_level": 0.38,
-   "last_cost": 0.19
+   "last_cost": 0.16
   },
   {
    "id": "2026-12-31-IWM-180-nf",
@@ -392,7 +392,7 @@
    "credit_mid": 0.1,
    "width": 1.0,
    "stop_level": 0.2,
-   "last_cost": 0.11
+   "last_cost": 0.09
   },
   {
    "id": "2026-12-31-SPY-210-nf",
@@ -446,7 +446,7 @@
    "credit_mid": 0.16,
    "width": 1.0,
    "stop_level": 0.32,
-   "last_cost": 0.16
+   "last_cost": 0.13
   },
   {
    "id": "2026-12-31-QQQ-210-nf",
@@ -500,7 +500,7 @@
    "credit_mid": 0.24,
    "width": 1.0,
    "stop_level": 0.48,
-   "last_cost": 0.25
+   "last_cost": 0.22
   },
   {
    "id": "2026-12-31-IWM-210-nf",
@@ -554,7 +554,7 @@
    "credit_mid": 0.1,
    "width": 1.0,
    "stop_level": 0.2,
-   "last_cost": 0.11
+   "last_cost": 0.09
   },
   {
    "id": "2026-12-31-QQQ-240-nf",
@@ -608,7 +608,7 @@
    "credit_mid": 0.19,
    "width": 1.0,
    "stop_level": 0.38,
-   "last_cost": 0.25
+   "last_cost": 0.22
   },
   {
    "id": "2026-12-31-IWM-240-nf",
@@ -662,7 +662,7 @@
    "credit_mid": 0.07,
    "width": 1.0,
    "stop_level": 0.14,
-   "last_cost": 0.11
+   "last_cost": 0.09
   }
  ],
  "skips": {
