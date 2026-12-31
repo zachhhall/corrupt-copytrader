@@ -13,7 +13,8 @@
   "QQQ-210",
   "IWM-210",
   "QQQ-240",
-  "IWM-240"
+  "IWM-240",
+  "IWM-270"
  ],
  "open": [
   {
@@ -68,7 +69,7 @@
    "credit_mid": 0.21,
    "width": 1.0,
    "stop_level": 0.42,
-   "last_cost": 0.15
+   "last_cost": 0.12
   },
   {
    "id": "2026-12-31-SPY-120-nf",
@@ -176,7 +177,7 @@
    "credit_mid": 0.18,
    "width": 1.0,
    "stop_level": 0.36,
-   "last_cost": 0.12
+   "last_cost": 0.13
   },
   {
    "id": "2026-12-31-QQQ-150-nf",
@@ -230,7 +231,7 @@
    "credit_mid": 0.2,
    "width": 1.0,
    "stop_level": 0.4,
-   "last_cost": 0.1
+   "last_cost": 0.12
   },
   {
    "id": "2026-12-31-SPY-180-nf",
@@ -284,7 +285,7 @@
    "credit_mid": 0.19,
    "width": 1.0,
    "stop_level": 0.38,
-   "last_cost": 0.15
+   "last_cost": 0.17
   },
   {
    "id": "2026-12-31-QQQ-180-nf",
@@ -338,7 +339,7 @@
    "credit_mid": 0.19,
    "width": 1.0,
    "stop_level": 0.38,
-   "last_cost": 0.14
+   "last_cost": 0.15
   },
   {
    "id": "2026-12-31-IWM-180-nf",
@@ -392,7 +393,7 @@
    "credit_mid": 0.1,
    "width": 1.0,
    "stop_level": 0.2,
-   "last_cost": 0.08
+   "last_cost": 0.14
   },
   {
    "id": "2026-12-31-SPY-210-nf",
@@ -446,7 +447,7 @@
    "credit_mid": 0.16,
    "width": 1.0,
    "stop_level": 0.32,
-   "last_cost": 0.12
+   "last_cost": 0.15
   },
   {
    "id": "2026-12-31-QQQ-210-nf",
@@ -500,7 +501,7 @@
    "credit_mid": 0.24,
    "width": 1.0,
    "stop_level": 0.48,
-   "last_cost": 0.18
+   "last_cost": 0.23
   },
   {
    "id": "2026-12-31-IWM-210-nf",
@@ -554,7 +555,7 @@
    "credit_mid": 0.1,
    "width": 1.0,
    "stop_level": 0.2,
-   "last_cost": 0.08
+   "last_cost": 0.14
   },
   {
    "id": "2026-12-31-QQQ-240-nf",
@@ -608,61 +609,61 @@
    "credit_mid": 0.19,
    "width": 1.0,
    "stop_level": 0.38,
-   "last_cost": 0.18
+   "last_cost": 0.23
   },
   {
-   "id": "2026-12-31-IWM-240-nf",
+   "id": "2026-12-31-IWM-270-nf",
    "variant": "no-filter",
-   "iv_rv": 0.982,
+   "iv_rv": 1.01,
    "katm": 259.0,
    "date": "2026-12-31",
    "sym": "IWM",
-   "slot": 240,
-   "entry_m": 241,
-   "entry_time": "13:31",
-   "S": 258.62,
+   "slot": 270,
+   "entry_m": 271,
+   "entry_time": "14:01",
+   "S": 258.94,
    "vix": 16.82,
-   "atm_iv": 0.1028,
-   "rv": 0.1046,
+   "atm_iv": 0.1034,
+   "rv": 0.1024,
    "strikes": {
     "sc": 260.0,
     "lc": 261.0,
-    "sp": 257.0,
-    "lp": 256.0
+    "sp": 258.0,
+    "lp": 257.0
    },
    "osi": {
     "sc": "IWM261231C00260000",
     "lc": "IWM261231C00261000",
-    "sp": "IWM261231P00257000",
-    "lp": "IWM261231P00256000"
+    "sp": "IWM261231P00258000",
+    "lp": "IWM261231P00257000"
    },
    "entry_quotes": {
     "sc": {
      "osi": "IWM261231C00260000",
-     "bid": 0.07,
-     "ask": 0.08
+     "bid": 0.08,
+     "ask": 0.09
     },
     "lc": {
      "osi": "IWM261231C00261000",
-     "bid": 0.03,
-     "ask": 0.04
-    },
-    "sp": {
-     "osi": "IWM261231P00257000",
-     "bid": 0.05,
-     "ask": 0.06
-    },
-    "lp": {
-     "osi": "IWM261231P00256000",
      "bid": 0.02,
      "ask": 0.03
+    },
+    "sp": {
+     "osi": "IWM261231P00258000",
+     "bid": 0.09,
+     "ask": 0.1
+    },
+    "lp": {
+     "osi": "IWM261231P00257000",
+     "bid": 0.03,
+     "ask": 0.04
     }
    },
-   "credit": 0.05,
-   "credit_mid": 0.07,
+   "credit": 0.1,
+   "credit_mid": 0.12,
    "width": 1.0,
-   "stop_level": 0.14,
-   "last_cost": 0.08
+   "stop_level": 0.24,
+   "last_cost": 0.16
   }
  ],
  "skips": {
@@ -678,7 +679,8 @@
   "QQQ-210": "IV/RV 0.83 < 1.2 (IV 0.125, RV 0.151) - tracked as no-filter",
   "IWM-210": "IV/RV 0.99 < 1.2 (IV 0.107, RV 0.108) - tracked as no-filter",
   "QQQ-240": "IV/RV 0.84 < 1.2 (IV 0.123, RV 0.146) - tracked as no-filter",
-  "IWM-240": "IV/RV 0.98 < 1.2 (IV 0.103, RV 0.105) - tracked as no-filter"
+  "IWM-240": "IV/RV 0.98 < 1.2 (IV 0.103, RV 0.105) - tracked as no-filter",
+  "IWM-270": "IV/RV 1.01 < 1.2 (IV 0.103, RV 0.102) - tracked as no-filter"
  },
  "exp_today": {
   "SPY": true,
