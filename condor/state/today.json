@@ -1,7 +1,8 @@
 {
  "date": "2026-12-31",
  "done_slots": [
-  "SPY-90"
+  "SPY-90",
+  "SPY-120"
  ],
  "open": [
   {
@@ -56,11 +57,66 @@
    "credit_mid": 0.21,
    "width": 1.0,
    "stop_level": 0.42,
+   "last_cost": 0.23
+  },
+  {
+   "id": "2026-12-31-SPY-120-nf",
+   "variant": "no-filter",
+   "iv_rv": 0.84,
+   "katm": 722.0,
+   "date": "2026-12-31",
+   "sym": "SPY",
+   "slot": 120,
+   "entry_m": 121,
+   "entry_time": "11:31",
+   "S": 721.51,
+   "vix": 16.82,
+   "atm_iv": 0.1027,
+   "rv": 0.1222,
+   "strikes": {
+    "sc": 726.0,
+    "lc": 727.0,
+    "sp": 717.0,
+    "lp": 716.0
+   },
+   "osi": {
+    "sc": "SPY261231C00726000",
+    "lc": "SPY261231C00727000",
+    "sp": "SPY261231P00717000",
+    "lp": "SPY261231P00716000"
+   },
+   "entry_quotes": {
+    "sc": {
+     "osi": "SPY261231C00726000",
+     "bid": 0.24,
+     "ask": 0.25
+    },
+    "lc": {
+     "osi": "SPY261231C00727000",
+     "bid": 0.16,
+     "ask": 0.17
+    },
+    "sp": {
+     "osi": "SPY261231P00717000",
+     "bid": 0.34,
+     "ask": 0.35
+    },
+    "lp": {
+     "osi": "SPY261231P00716000",
+     "bid": 0.24,
+     "ask": 0.25
+    }
+   },
+   "credit": 0.16,
+   "credit_mid": 0.18,
+   "width": 1.0,
+   "stop_level": 0.36,
    "last_cost": 0.21
   }
  ],
  "skips": {
-  "SPY-90": "IV/RV 0.78 < 1.2 (IV 0.102, RV 0.131) - tracked as no-filter"
+  "SPY-90": "IV/RV 0.78 < 1.2 (IV 0.102, RV 0.131) - tracked as no-filter",
+  "SPY-120": "IV/RV 0.84 < 1.2 (IV 0.103, RV 0.122) - tracked as no-filter"
  },
  "exp_today": {
   "SPY": true,
