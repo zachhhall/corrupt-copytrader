@@ -25,3 +25,4 @@
 {"event": "exit", "id": "2026-12-31-SPY-150-nf", "reason": "close", "credit": 0.16, "exit_cost": 0.13, "pnl": 2.6, "pnl_mid": 6.6, "t": "2026-12-31T15:45:28-05:00"}
 {"event": "exit", "id": "2026-12-31-QQQ-150-nf", "reason": "close", "credit": 0.18, "exit_cost": 0.16, "pnl": 1.6, "pnl_mid": 5.6, "t": "2026-12-31T15:45:28-05:00"}
 {"event": "exit", "id": "2026-12-31-SPY-180-nf", "reason": "close", "credit": 0.17, "exit_cost": 0.2, "pnl": -3.4, "pnl_mid": 0.6, "t": "2026-12-31T15:45:28-05:00"}
+{"event": "exit", "id": "2026-12-31-SPY-90-nf", "reason": "expired", "credit": 0.19, "exit_cost": 0.0, "pnl": 18.8, "pnl_mid": 20.8, "t": "2026-12-31T16:00:28-05:00"}
