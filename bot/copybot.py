@@ -6,6 +6,7 @@ Each run:
   2. looks for NEW House + Senate trade filings by the members in data/follow.json
   3. member bought a stock (or a call option)  -> buy $5 of that stock
      member sold a stock we copied from them   -> sell the shares we bought because of them
+     a copied stock is up take_profit_pct (20%) or more vs what we paid -> sell all our copied shares of it
   4. trades found outside market hours wait in a queue and fill at the next run during market hours
   5. writes state/portfolio.json, state/trades.json, state/status.json (the Mac app reads these)
 
@@ -147,6 +148,15 @@ class Public:
         p = self.c.get_portfolio(); bp = p.buying_power
         return float(bp.cash_only_buying_power if bp.cash_only_buying_power is not None else bp.buying_power or 0)
 
+    def holdings(self):
+        """{symbol: (shares really held, Public's own price per share)} for stocks."""
+        out = {}
+        for x in self.c.get_portfolio().positions:
+            if str(getattr(x.instrument.type, "value", x.instrument.type)) != "EQUITY": continue
+            q = float(x.quantity)
+            if q > 0: out[x.instrument.symbol] = (q, float(x.current_value or 0) / q)
+        return out
+
     def order(self, ticker, buy, usd=None, qty=None):
         from decimal import Decimal, ROUND_DOWN
         from public_api_sdk import (OrderRequest, OrderInstrument, InstrumentType, OrderSide, OrderType,
@@ -158,6 +168,40 @@ class Public:
             amount=Decimal(f"{usd:.2f}") if usd else None,
             quantity=Decimal(str(qty)).quantize(Decimal("0.00001"), rounding=ROUND_DOWN) if qty else None))
         return str(o.order_id)
+
+
+# ----------------------------------------------------------------------------- take profit
+def take_profit(port, trades, pct, broker):
+    """Sell every copied stock whose total gain (all copied lots together vs their cost) is at least pct %.
+
+    Live: uses Public's own price and never sells more shares than Public says are held. broker=None means simulation.
+    """
+    held = broker.holdings() if broker else None
+    px = {} if broker else last_prices(list(port["positions"]))
+    for t in list(port["positions"]):
+        lots = port["positions"][t]
+        qty = sum(l["qty"] for l in lots.values()); cost = sum(l["cost"] for l in lots.values())
+        if broker: have, p = held.get(t, (0.0, 0.0))
+        else: have, p = qty, px.get(t) or 0.0
+        if qty <= 0 or cost <= 0 or p <= 0 or have <= 0: continue
+        gain = qty * p / cost - 1
+        if gain * 100 < pct - 1e-9: continue
+        sell = min(qty, have)
+        try:
+            oid = broker.order(t, False, qty=sell) if broker else "sim"
+        except Exception as e:
+            say(f"Public rejected the +{pct:g}% sale of {t} ({str(e)[:120]}) - will retry next run"); continue
+        for bio, l in lots.items():
+            usd = l["qty"] * sell / qty * p
+            if not broker: port["cash"] += usd
+            trades.append({"side": "SELL", "ticker": t, "bioguide": bio, "member": l["member"], "reason": "take_profit",
+                           "their_amount": f"+{pct:g}% rule", "their_date": NOW.astimezone(ET).date().isoformat(), "filed": "auto-sell",
+                           "asset": "ST", "time": NOW.isoformat(timespec="seconds"), "usd": round(usd, 2),
+                           "qty": round(l["qty"] * sell / qty, 6), "price": p, "mode": "LIVE" if broker else "SIM", "order": oid,
+                           "pnl": round(usd - l["cost"], 2)})
+        del port["positions"][t]
+        say(f"{'LIVE' if broker else 'SIM'} SELL {t} (${sell * p:.2f}, P&L {sell * p - cost:+.2f}) - up {gain:.1%}, +{pct:g}% rule")
+        time.sleep(0.3)
 
 
 # ----------------------------------------------------------------------------- main
@@ -292,6 +336,13 @@ def main():
                 time.sleep(0.3)
             if capped: say(f"Skipped {capped} buy(s): limit of {cap} copied buys per filing (members ranked below #{no_cap_top})")
             queue = keep
+        # take profit: sell anything up take_profit_pct or more (0 = off)
+        tp = float(cfg.get("take_profit_pct", 0) or 0)
+        if tp > 0 and cfg.get("enabled", True) and market_open() and port["positions"] and (not live or status.get("public_ok")):
+            try:
+                take_profit(port, trades, tp, Public() if live else None)
+            except Exception as e:
+                say(f"Couldn't check the +{tp:g}% rule ({type(e).__name__}: {str(e)[:120]}) - will retry next run")
         # value the book
         port["positions"] = {k: v for k, v in port["positions"].items() if v}
         held = list(port["positions"])
