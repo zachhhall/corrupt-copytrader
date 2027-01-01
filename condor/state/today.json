@@ -1,41 +1,7 @@
 {
- "date": "2026-12-31",
- "done_slots": [
-  "SPY-90",
-  "SPY-120",
-  "SPY-150",
-  "QQQ-150",
-  "IWM-150",
-  "SPY-180",
-  "QQQ-180",
-  "IWM-180",
-  "SPY-210",
-  "QQQ-210",
-  "IWM-210",
-  "QQQ-240",
-  "IWM-240",
-  "IWM-270"
- ],
+ "date": "2027-01-01",
+ "done_slots": [],
  "open": [],
- "skips": {
-  "SPY-90": "IV/RV 0.78 < 1.2 (IV 0.102, RV 0.131) - tracked as no-filter",
-  "SPY-120": "IV/RV 0.84 < 1.2 (IV 0.103, RV 0.122) - tracked as no-filter",
-  "SPY-150": "IV/RV 0.86 < 1.2 (IV 0.099, RV 0.116) - tracked as no-filter",
-  "QQQ-150": "IV/RV 0.74 < 1.2 (IV 0.122, RV 0.166) - tracked as no-filter",
-  "IWM-150": "IV/RV 0.83 < 1.2 (IV 0.099, RV 0.119) - tracked as no-filter",
-  "SPY-180": "IV/RV 0.86 < 1.2 (IV 0.095, RV 0.110) - tracked as no-filter",
-  "QQQ-180": "IV/RV 0.73 < 1.2 (IV 0.115, RV 0.157) - tracked as no-filter",
-  "IWM-180": "IV/RV 0.87 < 1.2 (IV 0.098, RV 0.113) - tracked as no-filter",
-  "SPY-210": "IV/RV 0.98 < 1.2 (IV 0.106, RV 0.107) - tracked as no-filter",
-  "QQQ-210": "IV/RV 0.83 < 1.2 (IV 0.125, RV 0.151) - tracked as no-filter",
-  "IWM-210": "IV/RV 0.99 < 1.2 (IV 0.107, RV 0.108) - tracked as no-filter",
-  "QQQ-240": "IV/RV 0.84 < 1.2 (IV 0.123, RV 0.146) - tracked as no-filter",
-  "IWM-240": "IV/RV 0.98 < 1.2 (IV 0.103, RV 0.105) - tracked as no-filter",
-  "IWM-270": "IV/RV 1.01 < 1.2 (IV 0.103, RV 0.102) - tracked as no-filter"
- },
- "exp_today": {
-  "SPY": true,
-  "QQQ": true,
-  "IWM": true
- }
+ "skips": {},
+ "exp_today": {}
 }
