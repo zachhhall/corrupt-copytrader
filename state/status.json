@@ -1,5 +1,5 @@
 {
- "last_run": "2027-01-01T22:47:19+00:00",
+ "last_run": "2027-01-01T23:02:22+00:00",
  "mode": "live",
  "enabled": true,
  "market_open": false,
@@ -8,8 +8,6 @@
  "public_ok": true,
  "following": 17,
  "log": [
-  "2026-12-31 15:17 ET  Done (LIVE). 14 positions copied, worth $111.15",
-  "2026-12-31 15:32 ET  Done (LIVE). 14 positions copied, worth $111.25",
   "2026-12-31 15:47 ET  Done (LIVE). 14 positions copied, worth $111.08",
   "2026-12-31 16:02 ET  Done (LIVE). 14 positions copied, worth $111.36",
   "2026-12-31 16:17 ET  Done (LIVE). 14 positions copied, worth $111.36",
@@ -207,7 +205,9 @@
   "2027-01-01 17:32 ET  House filing site problem (BadZipFile: File is not a zip file) - will retry next run",
   "2027-01-01 17:32 ET  Done (LIVE). 14 positions copied, worth $111.36",
   "2027-01-01 17:47 ET  House filing site problem (BadZipFile: File is not a zip file) - will retry next run",
-  "2027-01-01 17:47 ET  Done (LIVE). 14 positions copied, worth $111.36"
+  "2027-01-01 17:47 ET  Done (LIVE). 14 positions copied, worth $111.36",
+  "2027-01-01 18:02 ET  House filing site problem (BadZipFile: File is not a zip file) - will retry next run",
+  "2027-01-01 18:02 ET  Done (LIVE). 14 positions copied, worth $111.36"
  ],
  "queue": []
 }
