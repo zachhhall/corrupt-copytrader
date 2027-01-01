@@ -1,76 +1,69 @@
 {
- "generated": "2026-12-15",
+ "generated": "2027-01-01",
  "min_trades": 8,
  "members": [
   {
    "bioguide": "W000797",
    "name": "Debbie Wasserman Schultz",
    "chamber": "house",
-   "score": 0.2728,
+   "score": 0.266,
    "n": 8
   },
   {
    "bioguide": "F000485",
    "name": "Clay Fuller",
    "chamber": "house",
-   "score": 0.1689,
+   "score": 0.1932,
    "n": 356
   },
   {
    "bioguide": "P000197",
    "name": "Nancy Pelosi",
    "chamber": "house",
-   "score": 0.0853,
+   "score": 0.1202,
    "n": 20
   },
   {
    "bioguide": "K000398",
    "name": "Thomas H. Kean, Jr.",
    "chamber": "house",
-   "score": 0.0808,
+   "score": 0.0861,
    "n": 65
-  },
-  {
-   "bioguide": "L000566",
-   "name": "Robert E. Latta",
-   "chamber": "house",
-   "score": 0.0683,
-   "n": 15
   },
   {
    "bioguide": "C001047",
    "name": "Shelley Moore Capito",
    "chamber": "senate",
-   "score": 0.0594,
-   "n": 24
-  },
-  {
-   "bioguide": "W000802",
-   "name": "Sheldon Whitehouse",
-   "chamber": "senate",
-   "score": 0.0528,
-   "n": 14
+   "score": 0.0777,
+   "n": 28
   },
   {
    "bioguide": "K000383",
    "name": "Angus S. King, Jr.",
    "chamber": "senate",
-   "score": 0.0462,
-   "n": 24
+   "score": 0.0525,
+   "n": 23
   },
   {
    "bioguide": "J000310",
    "name": "Julie Johnson",
    "chamber": "house",
-   "score": 0.0392,
-   "n": 101
+   "score": 0.0383,
+   "n": 100
   },
   {
-   "bioguide": "T000490",
-   "name": "David J. Taylor",
+   "bioguide": "B001319",
+   "name": "Katie Boyd Britt",
+   "chamber": "senate",
+   "score": 0.0318,
+   "n": 11
+  },
+  {
+   "bioguide": "C001108",
+   "name": "James Comer",
    "chamber": "house",
-   "score": 0.0383,
-   "n": 122
+   "score": 0.0306,
+   "n": 24
   },
   {
    "bioguide": "S000250",
@@ -80,32 +73,32 @@
    "n": 9
   },
   {
-   "bioguide": "B001319",
-   "name": "Katie Boyd Britt",
+   "bioguide": "T000490",
+   "name": "David J. Taylor",
+   "chamber": "house",
+   "score": 0.0292,
+   "n": 122
+  },
+  {
+   "bioguide": "W000802",
+   "name": "Sheldon Whitehouse",
    "chamber": "senate",
-   "score": 0.0272,
-   "n": 12
+   "score": 0.0288,
+   "n": 14
   },
   {
-   "bioguide": "N000189",
-   "name": "Dan Newhouse",
+   "bioguide": "L000566",
+   "name": "Robert E. Latta",
    "chamber": "house",
-   "score": 0.0182,
-   "n": 53
+   "score": 0.0243,
+   "n": 15
   },
   {
-   "bioguide": "H001096",
-   "name": "Harriet M. Hageman",
+   "bioguide": "D000032",
+   "name": "Byron Donalds",
    "chamber": "house",
-   "score": 0.0144,
-   "n": 52
-  },
-  {
-   "bioguide": "C001108",
-   "name": "James Comer",
-   "chamber": "house",
-   "score": 0.0119,
-   "n": 24
+   "score": 0.0207,
+   "n": 40
   },
   {
    "bioguide": "L000595",
@@ -115,24 +108,24 @@
    "n": 114
   },
   {
-   "bioguide": "D000032",
-   "name": "Byron Donalds",
+   "bioguide": "H001096",
+   "name": "Harriet M. Hageman",
    "chamber": "house",
-   "score": 0.005,
-   "n": 40
+   "score": 0.0039,
+   "n": 52
   },
   {
-   "bioguide": "C001123",
-   "name": "Gilbert Ray Cisneros, Jr.",
+   "bioguide": "N000189",
+   "name": "Dan Newhouse",
    "chamber": "house",
-   "score": 0.0001,
-   "n": 838
+   "score": 0.0036,
+   "n": 52
   }
  ],
  "oos": {
-  "top50_excess": 0.000182791221900871,
-  "rest_excess": -0.0021752836107300183,
-  "top50_n": 1563,
-  "rest_n": 1063
+  "top50_excess": -0.009698665638550782,
+  "rest_excess": -0.0016948605877681795,
+  "top50_n": 931,
+  "rest_n": 1707
  }
 }

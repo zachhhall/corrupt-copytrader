@@ -121,7 +121,6 @@ R000599,Raul Ruiz,Raul,Ruiz,,house,CA,25,Democrat,7900,10000,4994,22894
 T000474,Norma J. Torres,Norma,Torres,,house,CA,35,Democrat,7900,10000,4994,22894
 R000603,David Rouzer,David,Rouzer,,house,NC,7,Republican,7900,5000,9994,22894
 K000388,Trent Kelly,Trent,Kelly,,house,MS,1,Republican,7900,5000,9994,22894
-G000585,Jimmy Gomez,Jimmy,Gomez,,house,CA,34,Democrat,7900,10000,4994,22894
 H001066,Steven Horsford,Steven,Horsford,,house,NV,4,Democrat,7900,10000,4994,22894
 F000469,Russ Fulcher,Russ,Fulcher,,house,ID,1,Republican,7900,10000,4994,22894
 M001210,Gregory F. Murphy,Gregory,Murphy,,house,NC,3,Republican,7900,5000,9994,22894
@@ -306,7 +305,6 @@ B001321,Tom Barrett,Tom,Barrett,,house,MI,7,Republican,0,0,9994,9994
 G000602,Laura Gillen,Laura,Gillen,,house,NY,4,Democrat,0,0,9994,9994
 M001230,Ryan Mackenzie,Ryan,Mackenzie,,house,PA,7,Republican,0,0,9994,9994
 B001327,"Robert P. Bresnahan, Jr.",Robert,Bresnahan,,house,PA,8,Republican,0,0,9994,9994
-H001104,Jon Husted,Jon,Husted,,senate,OH,,Republican,0,0,9994,9994
 M001244,Ashley Moody,Ashley,Moody,,senate,FL,,Republican,0,0,9994,9994
 G000555,Kirsten E. Gillibrand,Kirsten,Gillibrand,,senate,NY,,Democrat,0,9500,0,9500
 F000463,Deb Fischer,Deb,Fischer,,senate,NE,,Republican,0,9000,0,9000
@@ -479,7 +477,6 @@ E000299,Veronica Escobar,Veronica,Escobar,,house,TX,16,Democrat,0,0,0,0
 R000614,Chip Roy,Chip,Roy,,house,TX,21,Republican,0,0,0,0
 T000278,Tommy Tuberville,Tommy,Tuberville,,senate,AL,,Republican,0,0,0,0
 J000305,Sara Jacobs,Sara,Jacobs,,house,CA,51,Democrat,0,0,0,0
-B000825,Lauren Boebert,Lauren,Boebert,,house,CO,4,Republican,0,0,0,0
 C001116,Andrew S. Clyde,Andrew,Clyde,,house,GA,9,Republican,0,0,0,0
 O000174,Jon Ossoff,Jon,Ossoff,,senate,GA,,Democrat,0,0,0,0
 W000790,Raphael G. Warnock,Raphael,Warnock,,senate,GA,,Democrat,0,0,0,0
@@ -531,6 +528,7 @@ G000607,James Gallagher,James,Gallagher,,house,CA,1,Republican,0,0,0,0
 G000608,Darline Graham,Darline,Graham Nordone,,senate,SC,,Republican,0,0,0,0
 B001328,Everton Blair Jr.,Everton,Blair,,house,GA,13,Democrat,0,0,0,0
 W000832,Aisha Wahab,Aisha,Wahab,,house,CA,14,Democrat,0,0,0,0
+B000944,Sherrod Brown,Sherrod,Brown,,senate,OH,,Democrat,0,0,0,0
 L000571,Cynthia M. Lummis,Cynthia,Lummis,,senate,WY,,Republican,0,0,-6,-6
 H000273,John W. Hickenlooper,John,Hickenlooper,,senate,CO,,Democrat,0,0,-6,-6
 B001300,Nanette Diaz Barragán,Nanette,Barragán,,house,CA,44,Democrat,2100,-3500,0,-1400

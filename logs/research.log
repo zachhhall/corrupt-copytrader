@@ -1,41 +1,242 @@
-step=rank started Tue Dec 15 17:26:07 UTC 2026
+step=members,senate,house,prices,rank started Fri Jan  1 17:21:20 UTC 2027
+===== members =====
+current legislators: 537
+cycle 2022: 943 AIPAC PAC rows, $2,614,529, types {'24K': 943}
+cycle 2024: 1933 AIPAC PAC rows, $2,455,814, types {'24K': 1931, '24Z': 2}
+cycle 2026: 1307 AIPAC PAC rows, $2,708,061, types {'24K': 1307}
+sitting members with any AIPAC PAC money 2022-26: 397 of 537
+   Josh Gottheimer house Democrat $93,624
+   Josh Riley house Democrat $40,175
+   Ted Lieu house Democrat $36,296
+   Hillary J. Scholten house Democrat $35,384
+   Jared Moskowitz house Democrat $34,994
+   Ronny Jackson house Republican $34,767
+   Steve Womack house Republican $32,894
+   Henry Cuellar house Democrat $30,700
+   Tom Emmer house Republican $30,494
+   Ritchie Torres house Democrat $30,494
+===== senate =====
+senate PTR reports: 455
+  0/455 reports, 0 trades
+  100/455 reports, 806 trades
+  200/455 reports, 1192 trades
+  300/455 reports, 1543 trades
+paper (skipped): 44 | senate trades: 2304
+===== house =====
+2024: 451 PTR filings
+2025: 515 PTR filings
+2026: 539 PTR filings
+Traceback (most recent call last):
+  File "/home/runner/work/corrupt-copytrader/corrupt-copytrader/research/run.py", line 21, in <module>
+    importlib.import_module(f"research.{s}").main()
+  File "/home/runner/work/corrupt-copytrader/corrupt-copytrader/research/house.py", line 60, in main
+    ix = index(y); print(f"{y}: {len(ix)} PTR filings"); metas += ix
+         ^^^^^^^^
+  File "/home/runner/work/corrupt-copytrader/corrupt-copytrader/research/house.py", line 10, in index
+    z = zipfile.ZipFile(io.BytesIO(get(f"{BASE}/financial-pdfs/{year}FD.zip").content))
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/zipfile.py", line 1355, in __init__
+    self._RealGetContents()
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/zipfile.py", line 1422, in _RealGetContents
+    raise BadZipFile("File is not a zip file")
+zipfile.BadZipFile: File is not a zip file
+===== prices =====
+tickers: 1537
+$AMED: possibly delisted; no timezone found
+$AZPN: possibly delisted; no timezone found
+$ALEX: possibly delisted; no price data found  (1d 2023-12-01 -> 2027-01-01)
+$ASHTY: possibly delisted; no timezone found
+$APPL: possibly delisted; no timezone found
+$ASHGY: possibly delisted; no timezone found
+$--: possibly delisted; no timezone found
+$AZSEY: possibly delisted; no timezone found
+$AMEH: possibly delisted; no timezone found
+$AY: possibly delisted; no timezone found
+$ARINA: possibly delisted; no timezone found
+$ALE: possibly delisted; no price data found  (1d 2023-12-01 -> 2027-01-01)
+$ALTM: possibly delisted; no timezone found
+$AHL-C: possibly delisted; no timezone found
+
+14 Failed downloads:
+['AMED', 'AZPN', 'ASHTY', 'APPL', 'ASHGY', '--', 'AZSEY', 'AMEH', 'AY', 'ARINA', 'ALTM', 'AHL-C']: possibly delisted; no timezone found
+['ALEX', 'ALE']: possibly delisted; no price data found  (1d 2023-12-01 -> 2027-01-01)
+  150/1537
+$BSCP: possibly delisted; no price data found  (1d 2023-12-01 -> 2027-01-01)
+$CHX: possibly delisted; no timezone found
+$BK: possibly delisted; no price data found  (1d 2023-12-01 -> 2027-01-01)
+$CHUY: possibly delisted; no timezone found
+$BERY: possibly delisted; no timezone found
+$CBSI: possibly delisted; no timezone found
+$BRCM: possibly delisted; no timezone found
+$CEQP: possibly delisted; no timezone found
+$CMPO: possibly delisted; no price data found  (1d 2023-12-01 -> 2027-01-01)
+$BRK: possibly delisted; no timezone found
+$BRP: possibly delisted; no timezone found
+$BHLB: possibly delisted; no timezone found
+$CIVI: possibly delisted; no price data found  (1d 2023-12-01 -> 2027-01-01)
+$BRY: possibly delisted; no price data found  (1d 2023-12-01 -> 2027-01-01)
+
+14 Failed downloads:
+['BSCP', 'BK', 'CMPO', 'CIVI', 'BRY']: possibly delisted; no price data found  (1d 2023-12-01 -> 2027-01-01)
+['CHX', 'CHUY', 'BERY', 'CBSI', 'BRCM', 'CEQP', 'BRK', 'BRP', 'BHLB']: possibly delisted; no timezone found
+  300/1537
+$DAY: possibly delisted; no timezone found
+$CTRA: possibly delisted; no price data found  (1d 2023-12-01 -> 2027-01-01)
+$CYBR: possibly delisted; no price data found  (1d 2023-12-01 -> 2027-01-01)
+$COLPAL: possibly delisted; no timezone found
+$DFS: possibly delisted; no timezone found
+$DNB: possibly delisted; no timezone found
+
+6 Failed downloads:
+['DAY', 'COLPAL', 'DFS', 'DNB']: possibly delisted; no timezone found
+['CTRA', 'CYBR']: possibly delisted; no price data found  (1d 2023-12-01 -> 2027-01-01)
+  450/1537
+$ERJ: possibly delisted; no price data found  (1d 2023-12-01 -> 2027-01-01)
+$EQC: possibly delisted; no timezone found
+$FNFV-V: possibly delisted; no timezone found
+$FNA: possibly delisted; no timezone found
+$ETRN: possibly delisted; no timezone found
+$GDEN: possibly delisted; no price data found  (1d 2023-12-01 -> 2027-01-01)
+$EPOKY: possibly delisted; no timezone found
+$EXAS: possibly delisted; no price data found  (1d 2023-12-01 -> 2027-01-01)
+$FI: possibly delisted; no price data found  (1d 2023-12-01 -> 2027-01-01)
+$GEHCV: possibly delisted; no timezone found
+$FEI: possibly delisted; no timezone found
+
+11 Failed downloads:
+['ERJ', 'GDEN', 'EXAS', 'FI']: possibly delisted; no price data found  (1d 2023-12-01 -> 2027-01-01)
+['EQC', 'FNFV-V', 'FNA', 'ETRN', 'EPOKY', 'GEHCV', 'FEI']: possibly delisted; no timezone found
+  600/1537
+$HIYS: possibly delisted; no price data found  (1d 2023-12-01 -> 2027-01-01)
+$IXNZF: possibly delisted; no timezone found
+$ITIP: possibly delisted; no timezone found
+$HOLX: possibly delisted; no timezone found
+$HCN: possibly delisted; no timezone found
+$HZNP: possibly delisted; no timezone found
+$HONAV: possibly delisted; no timezone found
+$ITCI: possibly delisted; no timezone found
+$GTLS: possibly delisted; no price data found  (1d 2023-12-01 -> 2027-01-01)
+$INST: possibly delisted; no timezone found
+$IRBT: possibly delisted; no price data found  (1d 2023-12-01 -> 2027-01-01)
+$IBDQ: possibly delisted; no price data found  (1d 2023-12-01 -> 2027-01-01)
+$HES: possibly delisted; no timezone found
+
+13 Failed downloads:
+['HIYS', 'GTLS', 'IRBT', 'IBDQ']: possibly delisted; no price data found  (1d 2023-12-01 -> 2027-01-01)
+['IXNZF', 'ITIP', 'HOLX', 'HCN', 'HZNP', 'HONAV', 'ITCI', 'INST', 'HES']: possibly delisted; no timezone found
+  750/1537
+$LSXMA: possibly delisted; no timezone found
+$MICRD: possibly delisted; no timezone found
+$MMC: possibly delisted; no timezone found
+$MASI: possibly delisted; no price data found  (1d 2023-12-01 -> 2027-01-01)
+$MAG: possibly delisted; no timezone found
+$JNPR: possibly delisted; no timezone found
+$K: possibly delisted; no price data found  (1d 2023-12-01 -> 2027-01-01)
+$LSXMK: possibly delisted; no timezone found
+
+8 Failed downloads:
+['LSXMA', 'MICRD', 'MMC', 'MAG', 'JNPR', 'LSXMK']: possibly delisted; no timezone found
+['MASI', 'K']: possibly delisted; no price data found  (1d 2023-12-01 -> 2027-01-01)
+  900/1537
+$MRO: possibly delisted; no timezone found
+$NGD: possibly delisted; no price data found  (1d 2023-12-01 -> 2027-01-01)
+$NYCB: possibly delisted; no timezone found
+$PETRY: possibly delisted; no timezone found
+$NS: possibly delisted; no timezone found
+$NSA: possibly delisted; no timezone found
+
+6 Failed downloads:
+['MRO', 'NYCB', 'PETRY', 'NS', 'NSA']: possibly delisted; no timezone found
+['NGD']: possibly delisted; no price data found  (1d 2023-12-01 -> 2027-01-01)
+  1050/1537
+$PYCR: possibly delisted; no timezone found
+$SEE: possibly delisted; no price data found  (1d 2023-12-01 -> 2027-01-01)
+$PXD: possibly delisted; no timezone found
+$PPBI: possibly delisted; no timezone found
+$PSTG: possibly delisted; no price data found  (1d 2023-12-01 -> 2027-01-01)
+
+5 Failed downloads:
+['PYCR', 'PXD', 'PPBI']: possibly delisted; no timezone found
+['SEE', 'PSTG']: possibly delisted; no price data found  (1d 2023-12-01 -> 2027-01-01)
+  1200/1537
+$SOHO: possibly delisted; no timezone found
+$SQ: possibly delisted; no timezone found
+$TCYMY: possibly delisted; no timezone found
+$SNV: possibly delisted; no price data found  (1d 2023-12-01 -> 2027-01-01)
+$SWTX: possibly delisted; no timezone found
+$SMCYY: possibly delisted; no timezone found
+$SNREY: possibly delisted; no timezone found
+$TCNNF: possibly delisted; no timezone found
+$SKX: possibly delisted; no timezone found
+$SNRE: possibly delisted; no timezone found
+$SSBK: possibly delisted; no timezone found
+$THR: possibly delisted; no price data found  (1d 2023-12-01 -> 2027-01-01)
+$TMHC: possibly delisted; no price data found  (1d 2023-12-01 -> 2027-01-01)
+
+13 Failed downloads:
+['SOHO', 'SQ', 'TCYMY', 'SWTX', 'SMCYY', 'SNREY', 'TCNNF', 'SKX', 'SNRE', 'SSBK']: possibly delisted; no timezone found
+['SNV', 'THR', 'TMHC']: possibly delisted; no price data found  (1d 2023-12-01 -> 2027-01-01)
+  1350/1537
+$TPX: possibly delisted; no timezone found
+$UHALB: possibly delisted; no timezone found
+$TPH: possibly delisted; no price data found  (1d 2023-12-01 -> 2027-01-01)
+$USOU: possibly delisted; no timezone found
+$UHID: possibly delisted; no timezone found
+$VMW: possibly delisted; no timezone found
+$WNRP: possibly delisted; no timezone found
+$WBA: possibly delisted; no timezone found
+$VRE: possibly delisted; no timezone found
+
+9 Failed downloads:
+['TPX', 'UHALB', 'USOU', 'UHID', 'VMW', 'WNRP', 'WBA', 'VRE']: possibly delisted; no timezone found
+['TPH']: possibly delisted; no price data found  (1d 2023-12-01 -> 2027-01-01)
+  1500/1537
+$X: possibly delisted; no timezone found
+$ZOOM: possibly delisted; no timezone found
+$XMEX: possibly delisted; no timezone found
+$WY-Z: possibly delisted; no timezone found
+
+21 Failed downloads:
+['X', 'ZOOM', 'XMEX', 'WY-Z']: possibly delisted; no timezone found
+['XLV', 'ZTO', 'XYZ', 'YUM', 'XIACF', 'XLP', 'WTW', 'ZM', 'ZS', 'WTRG', 'WYNN', 'WTSHF', 'ZBRA', 'XLU', 'XOM', 'XNGSY', 'XP']: YFRateLimitError('Too Many Requests. Rate limited. Try after a while.')
+  1650/1537
+price series kept: 1388 days: 773
 ===== rank =====
-AIPAC-funded sitting members: 399 of 539
-trade rows: 14556, matched to a sitting member: 95%
-price series: 1406
-copied buys simulated: 4620 from 70 members
+AIPAC-funded sitting members: 397 of 537
+trade rows: 14707, matched to a sitting member: 95%
+price series: 1388
+copied buys simulated: 4631 from 70 members
 
 members with >= 8 copyable buys: 45
 
-FOLLOW LIST: 18 members with positive copy record (max 50):
-                               name chamber        party    n  avg_ret  avg_excess    win      t  aipac_total
-bioguide                                                                                                     
-W000797    Debbie Wasserman Schultz   house     Democrat    8    0.793       0.614  0.500  1.083        29994
-F000485                 Clay Fuller   house   Republican  356    0.391       0.174  0.553  5.348        15000
-P000197                Nancy Pelosi   house     Democrat   20    0.209       0.128  0.300  1.092        11712
-K000398         Thomas H. Kean, Jr.   house   Republican   65    0.213       0.093  0.492  1.510        17494
-L000566             Robert E. Latta   house   Republican   15    0.261       0.114  0.867  3.638        22894
-C001047        Shelley Moore Capito  senate   Republican   24    0.273       0.084  0.458  0.808         9994
-W000802          Sheldon Whitehouse  senate     Democrat   14    0.278       0.091  0.500  0.846        11700
-K000383          Angus S. King, Jr.  senate  Independent   24    0.147       0.066  0.375  0.693         5000
-J000310               Julie Johnson   house     Democrat  101    0.070       0.043  0.396  2.563         5000
-T000490             David J. Taylor   house   Republican  122    0.072       0.041  0.582  2.923        19994
-S000250               Pete Sessions   house   Republican    9    0.527       0.064  0.444  0.672        27894
-B001319            Katie Boyd Britt  senate   Republican   12    0.052       0.050  0.417  1.433         5000
-N000189                Dan Newhouse   house   Republican   53    0.107       0.022  0.509  0.299        16994
-H001096          Harriet M. Hageman   house   Republican   52   -0.005       0.017  0.365  1.852        13994
-C001108                 James Comer   house   Republican   24    0.179       0.017  0.375  0.191        15894
-L000595                Julia Letlow   house   Republican  114    0.015       0.006  0.254  0.295        24994
-D000032               Byron Donalds   house   Republican   40    0.112       0.006  0.400  0.096        10000
-C001123   Gilbert Ray Cisneros, Jr.   house     Democrat  838    0.032       0.000  0.425  0.007         9994
+FOLLOW LIST: 17 members with positive copy record (max 50):
+                              name chamber        party    n  avg_ret  avg_excess    win      t  aipac_total
+bioguide                                                                                                    
+W000797   Debbie Wasserman Schultz   house     Democrat    8    0.812       0.599  0.500  1.054        29994
+F000485                Clay Fuller   house   Republican  356    0.470       0.199  0.548  5.347        15000
+P000197               Nancy Pelosi   house     Democrat   20    0.288       0.180  0.400  1.285        11712
+K000398        Thomas H. Kean, Jr.   house   Republican   65    0.247       0.099  0.446  1.530        17494
+C001047       Shelley Moore Capito  senate   Republican   28    0.321       0.105  0.500  1.168         9994
+K000383         Angus S. King, Jr.  senate  Independent   23    0.187       0.075  0.391  0.705         5000
+J000310              Julie Johnson   house     Democrat  100    0.073       0.042  0.390  2.363         5000
+B001319           Katie Boyd Britt  senate   Republican   11    0.084       0.061  0.455  1.478         5000
+C001108                James Comer   house   Republican   24    0.236       0.043  0.375  0.421        15894
+S000250              Pete Sessions   house   Republican    9    0.527       0.064  0.444  0.672        27894
+T000490            David J. Taylor   house   Republican  122    0.076       0.032  0.549  2.071        19994
+W000802         Sheldon Whitehouse  senate     Democrat   14    0.274       0.049  0.500  0.475        11700
+L000566            Robert E. Latta   house   Republican   15    0.240       0.041  0.733  1.310        22894
+D000032              Byron Donalds   house   Republican   40    0.155       0.026  0.400  0.334        10000
+L000595               Julia Letlow   house   Republican  114    0.036       0.006  0.237  0.260        24994
+H001096         Harriet M. Hageman   house   Republican   52    0.011       0.005  0.288  0.457        13994
+N000189               Dan Newhouse   house   Republican   52    0.117       0.004  0.481  0.058        16994
 
-avg excess per copied trade: all AIPAC-funded members +0.39% | top 50 +5.07% (in-sample, looks better by construction)
+avg excess per copied trade: all AIPAC-funded members +0.33% | top 50 +9.89% (in-sample, looks better by construction)
 
 OUT-OF-SAMPLE (ranked on filings to 2025-06-30, judged on filings after):
-  top 50 copies: n=1563, avg return +1.92%, avg excess vs SPY +0.02%, beat SPY 43%
-  everyone else: n=1063, avg return +1.22%, avg excess vs SPY -0.22%, beat SPY 22%
-  top 50: invested $7,815 -> $7,965 copying vs $7,964 if each $5 went into SPY instead
-  rest: invested $5,315 -> $5,380 copying vs $5,392 if each $5 went into SPY instead
+  top 50 copies: n=931, avg return +2.97%, avg excess vs SPY -0.97%, beat SPY 39%
+  everyone else: n=1707, avg return +2.91%, avg excess vs SPY -0.17%, beat SPY 30%
+  top 50: invested $4,655 -> $4,793 copying vs $4,838 if each $5 went into SPY instead
+  rest: invested $8,535 -> $8,783 copying vs $8,798 if each $5 went into SPY instead
 
-wrote data/follow.json with 18 members (top 50 + Pelosi until she leaves office)
-exit=0 finished Tue Dec 15 17:26:24 UTC 2026
+wrote data/follow.json with 17 members (top 50 + Pelosi until she leaves office)
+exit=1 finished Fri Jan  1 17:25:37 UTC 2027
