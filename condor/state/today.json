@@ -1,11 +1,13 @@
 {
  "date": "2027-01-01",
  "done_slots": [
-  "SPY-90"
+  "SPY-90",
+  "SPY-120"
  ],
  "open": [],
  "skips": {
-  "SPY-90": "no option expiring today"
+  "SPY-90": "no option expiring today",
+  "SPY-120": "no option expiring today"
  },
  "exp_today": {
   "SPY": false,
