@@ -76,8 +76,8 @@
     "qty": 0.05334186768488513,
     "cost": 10.0,
     "member": "Thomas H. Kean, Jr.",
-    "price": 185.94000244140625,
-    "value": 9.92
+    "price": null,
+    "value": null
    }
   },
   "TLN": {
@@ -136,8 +136,8 @@
   }
  },
  "start_cash": null,
- "invested_value": 111.36,
- "total_value": 111.36,
- "updated": "2027-01-02T13:23:24+00:00",
+ "invested_value": 111.44,
+ "total_value": 111.44,
+ "updated": "2027-01-02T13:39:06+00:00",
  "invested_cost": 115.0
 }
